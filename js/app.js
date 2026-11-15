@@ -81,11 +81,30 @@ function wireGlobal() {
   });
 }
 
+/* one address for the whole site: www.<domain> → <domain> (the server does this too; this covers a
+ * missing rule). Sign-in cookies and the Google / GitHub return trip only work on one host. */
+function canonicalHost() {
+  if (SINGLE) return false;
+  const want = (() => { try { return new URL(store.settings.siteUrl || '').hostname; } catch { return ''; } })();
+  if (want && !want.startsWith('www.') && location.hostname === 'www.' + want) {
+    location.replace(`${location.protocol}//${want}${location.pathname}${location.search}${location.hash}`);
+    return true;
+  }
+  return false;
+}
+/* older versions of the site may have left a service worker that serves stale pages: remove it */
+function dropOldServiceWorkers() {
+  try { navigator.serviceWorker?.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {}); } catch { /* ignore */ }
+}
+
 async function boot() {
   setupImageFallback();
+  dropOldServiceWorkers();
   watchLinks();
   // back from Google / GitHub (#access_token=…): finish before the router reads the address
-  const [, back] = await Promise.all([store.load(), finishSignIn().catch(() => null)]);
+  await store.load();
+  if (canonicalHost()) return;
+  const back = await finishSignIn().catch(() => null);
   const shownInPage = back?.error && (back.next === '/login' || back.next.startsWith('/admin'));
   if (back) history.replaceState(history.state, '', back.next + (shownInPage ? (back.next.includes('?') ? '&' : '?') + 'auth_error=' + encodeURIComponent(back.error) : ''));
   const session = getSession();

@@ -12,7 +12,7 @@ export { AUTH_ERRORS } from '../core/account.js';
 
 export async function serverStatus({ fresh = false } = {}) {
   const st = await account.load({ fresh });
-  if (st.mode === 'server' || st.mode === 'device') return { mode: st.mode, user: st.user, providers: st.providers || {}, features: st.features || {}, community: st.community || {} };
+  if (st.mode === 'server' || st.mode === 'device') return { mode: st.mode, user: st.user, providers: st.providers || {}, identity: st.identity || {}, features: st.features || {}, community: st.community || {} };
   return { mode: st.mode };
 }
 export function forget() { /* the account module refreshes itself; kept for older callers */ }

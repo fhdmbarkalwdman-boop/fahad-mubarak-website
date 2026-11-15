@@ -10,7 +10,7 @@
 // comes back with an access token in the address. It hands the token here once; Netlify Identity
 // confirms whose it is, and the site's own session cookie takes over. No OAuth secret is kept anywhere.
 import {
-  json, errorResponse, HttpError, body, clientIp, providers, identityUser, identityLogout,
+  json, errorResponse, HttpError, body, clientIp, identitySettings, identityUser, identityLogout,
   features, requireSameOrigin, limiter, audit, communitySettings, hashPassword, checkPassword,
   passwordProblem, effectiveRole, STAFF
 } from '../lib/core.mjs';
@@ -22,13 +22,19 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const JWT_RE = /^[\w-]{8,}\.[\w-]{8,}\.[\w-]{8,}$/;
 const httpsUrl = (s) => (typeof s === 'string' && /^https:\/\/[^\s"'<>]{4,400}$/.test(s) ? s : '');
 
-/* a Netlify Identity account → the profile userFromProvider expects. Only Google and GitHub are
- * accepted, and the e-mail counts as verified only once Identity has confirmed it. */
-function profileFromIdentity(iu) {
-  const provider = iu?.app_metadata?.provider;
-  if (!['google', 'github'].includes(provider)) throw new HttpError(400, 'bad_provider', 'سجّل الدخول عبر Google أو GitHub.');
+/* a Netlify Identity account → the profile userFromProvider expects.
+ * Netlify Identity records the provider only when the account is first created, so someone who first
+ * signed up there with e-mail and later uses Google keeps provider "email"; the button the visitor
+ * pressed (hint) only labels the link. The e-mail counts as verified only when Identity has confirmed
+ * it AND Identity does not auto-confirm addresses (if that setting can't be read, only accounts
+ * created by Google / GitHub count). */
+function profileFromIdentity(iu, { hint = '', autoconfirm = null } = {}) {
+  const real = iu?.app_metadata?.provider;
+  const social = ['google', 'github'].includes(real);
+  const provider = social ? real : (['google', 'github'].includes(hint) ? hint : 'google');
   const email = String(iu.email || '').trim().toLowerCase();
-  const verified = !!iu.confirmed_at && EMAIL_RE.test(email);
+  if (!iu.confirmed_at) throw new HttpError(403, 'unconfirmed', 'أكّد بريدك الإلكتروني أولًا من رسالة Netlify، ثم أعد المحاولة.');
+  const verified = EMAIL_RE.test(email) && (autoconfirm === false || (autoconfirm === null && social));
   const meta = iu.user_metadata || {};
   const login = provider === 'github' ? String(meta.user_name || meta.preferred_username || '').replace(/[^\w-]/g, '').slice(0, 40) : '';
   return {
@@ -44,19 +50,23 @@ export default async (req, context) => {
   try {
     /* ---- who am I ---- */
     if (action[0] === 'me' && req.method === 'GET') {
-      const [u, c, p] = await Promise.all([getSession(req), communitySettings(), providers(origin)]);
-      return json({ user: publicUser(u), providers: p, features: features(), community: { signup: c.signup, comments: c.comments, likes: c.likes, submissions: c.submissions, moderation: c.moderation } });
+      const [u, c, idt] = await Promise.all([getSession(req), communitySettings(), identitySettings(origin)]);
+      return json({
+        user: publicUser(u), providers: { google: idt.google, github: idt.github }, features: features(),
+        identity: { enabled: idt.enabled, signup: idt.signup },
+        community: { signup: c.signup, comments: c.comments, likes: c.likes, submissions: c.submissions, moderation: c.moderation }
+      });
     }
 
     /* ---- Google / GitHub: the token Netlify Identity gave the browser ---- */
     if (action[0] === 'identity' && req.method === 'POST') {
       requireSameOrigin(req);
-      const { token = '' } = await body(req, 8192);
+      const { token = '', provider: hint = '' } = await body(req, 8192);
       if (typeof token !== 'string' || token.length > 4096 || !JWT_RE.test(token)) throw new HttpError(400, 'invalid', 'رابط الدخول غير صالح. حاول مرة أخرى.');
       await limiter('identity-ip:' + clientIp(req, context), 30, 900).hit();
       const iu = await identityUser(origin, token);
       if (!iu?.id) throw new HttpError(401, 'expired', 'انتهت صلاحية محاولة الدخول. حاول مرة أخرى.');
-      const profile = profileFromIdentity(iu);
+      const profile = profileFromIdentity(iu, { hint: String(hint), autoconfirm: (await identitySettings(origin)).autoconfirm });
       const u = await userFromProvider(profile, { signupOpen: (await communitySettings()).signup });
       await identityLogout(origin, token); // the site's own session takes over from here
       const s = { ...u, role: effectiveRole(u) };

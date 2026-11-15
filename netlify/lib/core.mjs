@@ -156,17 +156,27 @@ async function timed(url, init = {}) {
   try { return await fetch(url, { ...init, signal: ctl.signal }); } finally { clearTimeout(t); }
 }
 let provCache = { until: 0, base: '', value: null };
-/** which of Google / GitHub are switched on (asked from Netlify Identity, kept a few minutes) */
-export async function providers(origin) {
+/** Netlify Identity on this site: switched on? which providers? registration open? e-mail auto-confirm?
+ *  (asked from /.netlify/identity/settings, kept a few minutes; autoconfirm null = unknown) */
+export async function identitySettings(origin) {
   const base = identityBase(origin);
   if (provCache.value && provCache.base === base && Date.now() < provCache.until) return provCache.value;
-  let value = { google: false, github: false }, ttl = 60_000;
+  let value = { enabled: false, google: false, github: false, signup: false, autoconfirm: null }, ttl = 60_000;
   try {
     const r = await timed(base + '/settings', { headers: { Accept: 'application/json' } });
-    if (r.ok) { const s = await r.json(); value = { google: !!s.external?.google, github: !!s.external?.github }; ttl = 300_000; }
+    if (r.ok) {
+      const s = await r.json();
+      value = { enabled: true, google: !!s.external?.google, github: !!s.external?.github, signup: !s.disable_signup, autoconfirm: typeof s.autoconfirm === 'boolean' ? s.autoconfirm : null };
+      ttl = 300_000;
+    }
   } catch { /* Identity off or unreachable: e-mail + password still work */ }
   provCache = { until: Date.now() + ttl, base, value };
   return value;
+}
+/** which of Google / GitHub are switched on */
+export async function providers(origin) {
+  const s = await identitySettings(origin);
+  return { google: s.google, github: s.github };
 }
 /** the Netlify Identity account an access token belongs to; null if the token is not valid */
 export async function identityUser(origin, token) {

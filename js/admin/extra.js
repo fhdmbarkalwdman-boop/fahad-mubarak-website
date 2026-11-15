@@ -4,7 +4,7 @@
  *   submissions  articles sent by members → reviewed → become posts in the working copy
  *   members      accounts and roles, community settings (owner)
  *   security     password, sign-out everywhere, activity log, set-up status */
-import { $, $$, esc, icon, fmtDate, relTime, fmtNum, slugify, uid, debounce } from '../core/util.js';
+import { $, $$, esc, icon, fmtDate, relTime, fmtNum, slugify, uid, debounce, copyText } from '../core/util.js';
 import { store } from '../core/store.js';
 import { api, account, ROLE_LABEL, PROVIDER_LABEL } from '../core/account.js';
 import { modal, confirmDialog, toast, busy } from '../core/ui.js';
@@ -515,7 +515,8 @@ const pwProblem = (p, c) => (p.length < 8 ? 'كلمة المرور 8 أحرف ع
 EXTRA_TABS.security = ({ st, me }) => {
   const server = st.mode === 'server', live = usable(st);
   const u = live ? (account.user || st.user || {}) : me;
-  const f = st.features || {}, p = st.providers || {};
+  const f = st.features || {}, p = st.providers || {}, idt = st.identity || {};
+  const apex = (() => { try { return new URL(W().settings.siteUrl || '').hostname.replace(/^www\./, ''); } catch { return ''; } })();
   const ok = (v) => (v ? `<span class="ok">${icon('check')} مفعّل</span>` : `<span class="no">${icon('close')} غير مفعّل</span>`);
   return {
     html: `${head('الأمان والدخول', 'حسابك، كلمة المرور، والأجهزة المسجّلة، وسجل النشاط.')}${deviceStrip(st)}
@@ -534,11 +535,27 @@ EXTRA_TABS.security = ({ st, me }) => {
       ${server ? `<section class="panel"><h2>${icon('shield')} حالة الإعداد على Netlify</h2><ul class="adm-check">
           <li>${ok(true)}<b>قاعدة البيانات (Netlify Blobs)</b><code>تلقائي</code></li>
           <li>${ok(f.password)}<b>دخول الإدارة بالبريد وكلمة المرور</b><code>ADMIN_EMAIL · ADMIN_PASSWORD_HASH</code></li>
-          <li>${ok(p.google)}<b>تسجيل الدخول عبر Google</b><code>Netlify › Identity › External providers</code></li>
-          <li>${ok(p.github)}<b>تسجيل الدخول عبر GitHub</b><code>Netlify › Identity › External providers</code></li>
+          <li>${ok(idt.enabled)}<b>Netlify Identity (وسيط Google وGitHub)</b><code>Netlify › Identity › Enable</code></li>
+          <li>${ok(idt.signup)}<b>تسجيل الأعضاء الجدد مفتوح</b><code>Identity › Registration › Open</code></li>
+          <li>${ok(p.google)}<b>تسجيل الدخول عبر Google</b><code>Identity › External providers › Google</code></li>
+          <li>${ok(p.github)}<b>تسجيل الدخول عبر GitHub</b><code>Identity › External providers › GitHub</code></li>
+          <li>${ok(location.hostname === apex)}<b>عنوان الموقع الموحّد</b><code dir="ltr">${esc(apex || location.hostname)}${apex ? ` ← www.${esc(apex)}` : ''}</code></li>
           <li>${ok(f.inbox)}<b>صندوق الرسائل</b><code>NETLIFY_API_TOKEN</code></li>
           <li>${ok(f.publish)}<b>النشر المباشر من اللوحة</b><code>GITHUB_PUBLISH_TOKEN · GITHUB_PUBLISH_REPO</code></li>
-        </ul>${!p.google || !p.github ? `<p class="muted small">${icon('info')} لتفعيل Google وGitHub: من لوحة Netlify افتح Identity واضغط Enable، ثم Registration › External providers وأضف Google وGitHub (الإعداد الافتراضي من Netlify يكفي، بلا مفاتيح أو أسرار). يبقى التسجيل «Open».</p>` : ''}</section>` : ''}
+        </ul>${!p.google || !p.github || !idt.signup ? `<p class="muted small">${icon('info')} لتفعيل Google وGitHub: من لوحة Netlify افتح Identity واضغط Enable، واجعل Registration «Open»، ثم External providers › Add provider › Google ثم GitHub واختر <b>Default configuration</b> (بلا مفاتيح أو أسرار). تظهر الأزرار خلال 5 دقائق.</p>` : ''}</section>
+      <section class="panel"><h2>${icon('key')} إن أردت تطبيقك الخاص في Google أو GitHub (اختياري)</h2>
+        <p class="muted small">بالإعداد الافتراضي تعمل Google وGitHub مباشرة ويظهر للزائر اسم «Netlify Identity». لإظهار اسم موقعك بدلًا منه أنشئ تطبيق OAuth واختر في Netlify «Use my own credentials». هذه القيم الصحيحة للنسخ:</p>
+        <ul class="copy-list">
+          ${[
+            ['Google › Authorized redirect URIs / GitHub › Authorization callback URL', 'https://identity.services.netlify.com/callback'],
+            ['Google › Authorized JavaScript origins', `https://${apex || location.hostname}`],
+            ['Google › Authorized JavaScript origins', `https://www.${apex || location.hostname}`],
+            ['Google › Authorized domains', apex || location.hostname],
+            ['GitHub › Homepage URL', `https://${apex || location.hostname}`]
+          ].map(([l, v]) => `<li><small>${esc(l)}</small><span><code dir="ltr">${esc(v)}</code><button type="button" class="btn btn-ghost btn-sm" data-copy-val="${esc(v)}">${icon('copy')} نسخ</button></span></li>`).join('')}
+        </ul>
+        <p class="muted small">${icon('alert')} إن ظهر في Google الخطأ <code dir="ltr">redirect_uri_mismatch</code> فاضغط «تفاصيل الخطأ» وانسخ قيمة <code dir="ltr">redirect_uri</code> المذكورة كما هي إلى Authorized redirect URIs. بعد الحفظ في Google انتظر بضع دقائق.</p>
+      </section>` : ''}
       ${live && me.role === 'owner' ? `<section class="panel"><h2>${icon('clock')} سجل النشاط</h2><div data-audit>${loading()}</div></section>` : ''}`,
     mount(root) {
       const form = $('[data-pwform]', root);
@@ -560,6 +577,12 @@ EXTRA_TABS.security = ({ st, me }) => {
           });
         });
       }
+      root.addEventListener('click', async (e) => {
+        const c = e.target.closest('[data-copy-val]');
+        if (!c) return;
+        const done = await copyText(c.dataset.copyVal);
+        toast(done ? 'نُسخت القيمة.' : 'تعذر النسخ؛ حدّد النص وانسخه يدويًا.', done ? 'success' : 'error');
+      });
       $('[data-everywhere]', root)?.addEventListener('click', async (e) => {
         if (!(await confirmDialog({ title: 'تسجيل الخروج من كل الأجهزة', message: 'سيُسجَّل خروجك من كل الأجهزة والمتصفحات، بما فيها هذا الجهاز.', confirmLabel: 'تسجيل الخروج' }))) return;
         busy(e.target.closest('button'), async () => { await logout(st.mode, { everywhere: true }); toast('سُجّل الخروج من كل الأجهزة.'); router.navigate('/admin', { force: true }); });

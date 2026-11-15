@@ -376,3 +376,9 @@ fieldset.field legend{margin-bottom:6px;font-weight:500}
 .set-jump a{flex:none;padding:6px 14px;border-radius:999px;color:var(--muted);font-size:.85rem;font-weight:500;white-space:nowrap}
 .set-jump a:hover{background:var(--surface-3);color:var(--ink)}
 .adm-form .panel[id^="set-"]{scroll-margin-top:70px}
+.copy-list{list-style:none;display:grid;gap:8px;margin:10px 0;padding:0}
+.copy-list li{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.copy-list small{color:var(--muted);font-size:.78rem}
+.copy-list span{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.copy-list code{overflow-wrap:anywhere;font-size:.85rem}
+.copy-list .btn{flex:none}

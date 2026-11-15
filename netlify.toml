@@ -15,6 +15,19 @@
 [functions]
   directory = "netlify/functions"
 
+# النطاق مع www يُحوَّل دائمًا إلى النطاق الأساسي (جلسة الدخول وعودة Google/GitHub على نطاق واحد)
+[[redirects]]
+  from = "https://www.alshanar01.sa/*"
+  to = "https://alshanar01.sa/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.alshanar01.sa/*"
+  to = "https://alshanar01.sa/:splat"
+  status = 301
+  force = true
+
 # صفحات تُضاف من لوحة التحكم بعد آخر نشر تُعرض عبر التطبيق. الملفات الموجودة تُقدَّم أولًا،
 # وأي رابط غير معروف يعرض صفحة 404 بحالة 404 صحيحة.
 [[redirects]]
