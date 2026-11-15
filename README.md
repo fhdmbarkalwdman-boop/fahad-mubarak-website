@@ -54,6 +54,16 @@
 3. **External providers ← Add provider**: أضف **Google** ثم **GitHub**، واختر *Use default configuration* لكل منهما.
 4. لا حاجة لنشر جديد: تظهر أزرار Google وGitHub في صفحة الدخول ولوحة التحكم تلقائيًا خلال دقائق.
 
+**اختياري — تطبيقك الخاص بدل «Netlify Identity» في شاشة Google/GitHub:** اختر في Netlify «Use my own credentials» وأدخل Client ID وClient secret. القيم المطلوبة عند Google أو GitHub (موجودة أيضًا للنسخ في **لوحة التحكم ← الأمان والدخول**):
+
+| أين | القيمة |
+|---|---|
+| Google › Authorized redirect URIs، وGitHub › Authorization callback URL | `https://identity.services.netlify.com/callback` |
+| Google › Authorized JavaScript origins | `https://alshanar01.sa` و`https://www.alshanar01.sa` |
+| Google › Authorized domains | `alshanar01.sa` |
+
+العنوان `www.alshanar01.sa` يُحوَّل دائمًا إلى `alshanar01.sa` (قاعدة في `netlify.toml`)، لأن جلسة الدخول وعودة Google/GitHub تعملان على نطاق واحد.
+
 كيف يعمل: يضغط الزائر «المتابعة باستخدام Google» ← تتحقق Netlify من حسابه ← يعود إلى الصفحة نفسها، ويحوّل الموقع ذلك إلى جلسته الخاصة (ملف تعريف `HttpOnly`). يُعتمد البريد فقط بعد أن تؤكده Netlify، فلا يمكن لأحد الوصول إلى حساب الإدارة ببريد غير موثّق. لإخفاء الأزرار مؤقتًا: **الإعدادات ← تسجيل الدخول والعضوية**.
 
 ### الصلاحيات
