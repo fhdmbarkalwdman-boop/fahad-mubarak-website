@@ -1,2 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /write
+Disallow: /api/
+
+Sitemap: https://alshanar01.sa/sitemap.xml

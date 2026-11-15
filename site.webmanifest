@@ -1,0 +1,28 @@
+{
+  "name": "فهد مبارك",
+  "short_name": "فهد مبارك",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0d0c",
+  "theme_color": "#0e9f7e",
+  "description": "الموقع الشخصي لفهد مبارك الدوسري: مشاريع وإنجازات ومقالات وتجارب في تطوير المواقع والذكاء الاصطناعي والروبوتات والأمن السيبراني.",
+  "icons": [
+    {
+      "src": "/media/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/media/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

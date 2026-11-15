@@ -1,0 +1,2221 @@
+{
+ "meta": {
+  "schema": 3,
+  "version": "2.02",
+  "updatedAt": "2026-11-10T07:00:00.000Z",
+  "generator": "fahad-mubarak-2.02"
+ },
+ "settings": {
+  "siteName": "فهد مبارك",
+  "fullName": "فهد مبارك الدوسري",
+  "nameEn": "Fahad Mubarak",
+  "tagline": "مهتم بالتقنية وتطوير المواقع والذكاء الاصطناعي",
+  "heroOverline": "أهلًا بك في مساحتي الرقمية",
+  "heroTitle": "أفكار تصنع أثرًا رقميًا.",
+  "heroText": "مساحة شخصية أجمع فيها مشاريعي وإنجازاتي وما أتعلمه في تطوير المواقع والذكاء الاصطناعي والروبوتات والأمن السيبراني.",
+  "heroNote": "فكرة جيدة اليوم، أثر أجمل غدًا.",
+  "bioShort": "أنا فهد مبارك الدوسري، طالب شغوف بالتقنية. أبني المواقع والمنصات الرقمية، وأجرّب أدوات الذكاء الاصطناعي، وأشارك في برمجة الروبوتات ضمن فريق روبومايند ستارز. أحب أن أحوّل ما أتعلمه إلى مشاريع حقيقية يستفيد منها الناس.",
+  "avatar": "",
+  "email": "fhdmbarkalwdman@gmail.com",
+  "socials": [
+   {
+    "id": "x",
+    "platform": "x",
+    "handle": "@fahdmbarl57",
+    "url": "https://x.com/fahdmbarl57"
+   },
+   {
+    "id": "instagram",
+    "platform": "instagram",
+    "handle": "@fahad_mbark__al_dosari",
+    "url": "https://www.instagram.com/fahad_mbark__al_dosari/"
+   }
+  ],
+  "contactMode": "mailto",
+  "primary": "#0e9f7e",
+  "defaultTheme": "auto",
+  "radius": "normal",
+  "hideEmpty": true,
+  "siteUrl": "https://alshanar01.sa",
+  "seoDescription": "الموقع الشخصي لفهد مبارك الدوسري: مشاريع وإنجازات ومقالات وتجارب في تطوير المواقع والذكاء الاصطناعي والروبوتات والأمن السيبراني.",
+  "ogImage": "/media/img/og-image.jpg",
+  "googleVerification": "zcwF5VnyjQbcCp30LYQqi0iDiqMfiDVsqyaATnltOBE",
+  "seoTitle": "",
+  "seoPages": {},
+  "footerText": "مساحة شخصية للأفكار والمشاريع والتجارب الرقمية، صُممت لتشارك ما يستحق المشاركة.",
+  "maintenance": {
+   "enabled": false,
+   "title": "الموقع قيد الصيانة",
+   "message": "أعمل حاليًا على تطوير الموقع لأقدّم تجربة أفضل. سأعود قريبًا بإذن الله."
+  },
+  "version": "2.02",
+  "versionDate": "2026-11-10"
+ },
+ "menu": [
+  {
+   "id": "home",
+   "label": "الرئيسية",
+   "path": "/",
+   "visible": true
+  },
+  {
+   "id": "g-me",
+   "label": "عنّي",
+   "visible": true,
+   "children": [
+    {
+     "id": "about",
+     "label": "من أنا",
+     "path": "/about",
+     "visible": true
+    },
+    {
+     "id": "cv",
+     "label": "سيرتي الذاتية",
+     "path": "/cv",
+     "visible": true
+    },
+    {
+     "id": "skills",
+     "label": "خبراتي ومهاراتي",
+     "path": "/skills",
+     "visible": true
+    },
+    {
+     "id": "interests",
+     "label": "اهتماماتي",
+     "path": "/interests",
+     "visible": true
+    },
+    {
+     "id": "goals",
+     "label": "أهدافي المستقبلية",
+     "path": "/goals",
+     "visible": true
+    },
+    {
+     "id": "learning",
+     "label": "ماذا أتعلم الآن؟",
+     "path": "/learning",
+     "visible": true
+    },
+    {
+     "id": "tools",
+     "label": "أدواتي المفضلة",
+     "path": "/tools",
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "g-work",
+   "label": "أعمالي",
+   "visible": true,
+   "children": [
+    {
+     "id": "achievements",
+     "label": "إنجازاتي",
+     "path": "/achievements",
+     "visible": true
+    },
+    {
+     "id": "projects",
+     "label": "مشاريعي",
+     "path": "/projects",
+     "visible": true
+    },
+    {
+     "id": "works",
+     "label": "أعمالي",
+     "path": "/works",
+     "visible": true
+    },
+    {
+     "id": "initiatives",
+     "label": "مبادراتي",
+     "path": "/initiatives",
+     "visible": true
+    },
+    {
+     "id": "certificates",
+     "label": "شهاداتي ودوراتي",
+     "path": "/certificates",
+     "visible": true
+    },
+    {
+     "id": "gallery",
+     "label": "معرض الصور",
+     "path": "/gallery",
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "g-content",
+   "label": "المحتوى",
+   "visible": true,
+   "children": [
+    {
+     "id": "articles",
+     "label": "مقالاتي",
+     "path": "/articles",
+     "visible": true
+    },
+    {
+     "id": "blog",
+     "label": "مدونتي",
+     "path": "/blog",
+     "visible": true
+    },
+    {
+     "id": "news",
+     "label": "أخباري",
+     "path": "/news",
+     "visible": true
+    },
+    {
+     "id": "library",
+     "label": "مكتبتي الرقمية",
+     "path": "/library",
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "g-topics",
+   "label": "المجالات",
+   "visible": true,
+   "children": [
+    {
+     "id": "tech",
+     "label": "التقنية والبرمجة",
+     "path": "/tech",
+     "visible": true
+    },
+    {
+     "id": "ai",
+     "label": "الذكاء الاصطناعي",
+     "path": "/ai",
+     "visible": true
+    },
+    {
+     "id": "cyber",
+     "label": "الأمن السيبراني",
+     "path": "/cybersecurity",
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": "services",
+   "label": "خدماتي",
+   "path": "/services",
+   "visible": true
+  },
+  {
+   "id": "contact",
+   "label": "تواصل معي",
+   "path": "/contact",
+   "visible": true
+  }
+ ],
+ "home": {
+  "sections": [
+   {
+    "id": "projects",
+    "visible": true,
+    "title": "مشاريع مختارة"
+   },
+   {
+    "id": "achievements",
+    "visible": true,
+    "title": "محطات وإنجازات"
+   },
+   {
+    "id": "about",
+    "visible": true,
+    "title": "من أنا"
+   },
+   {
+    "id": "skills",
+    "visible": true,
+    "title": "ما أعمل به"
+   },
+   {
+    "id": "current",
+    "visible": true,
+    "title": "قيد العمل الآن"
+   },
+   {
+    "id": "posts",
+    "visible": true,
+    "title": "آخر المقالات"
+   },
+   {
+    "id": "news",
+    "visible": true,
+    "title": "آخر الأخبار والتحديثات"
+   },
+   {
+    "id": "ambitions",
+    "visible": true,
+    "title": "طموحاتي"
+   },
+   {
+    "id": "updates",
+    "visible": true,
+    "title": "آخر تحديثات الموقع"
+   },
+   {
+    "id": "social",
+    "visible": true,
+    "title": "تابعني"
+   },
+   {
+    "id": "interests",
+    "visible": false,
+    "title": "اهتماماتي ومجالاتي"
+   },
+   {
+    "id": "stats",
+    "visible": false,
+    "title": "أرقام سريعة"
+   },
+   {
+    "id": "cta",
+    "visible": false,
+    "title": "لنتواصل"
+   }
+  ]
+ },
+ "pages": {
+  "about": {
+   "intro": "أهلًا، أنا فهد مبارك الدوسري. أحب التقنية وأحب أن أفهم كيف تُبنى الأشياء من الداخل؛ لذلك أقضي وقتي في تطوير المواقع والمنصات الرقمية، وتجربة أدوات الذكاء الاصطناعي، والمشاركة في برمجة الروبوتات. هذا الموقع مساحتي الخاصة التي أوثّق فيها ما أعمل عليه وما أتعلمه.",
+   "start": "بدأ اهتمامي بالتقنية من الفضول: كيف تعمل المواقع والتطبيقات التي أستخدمها كل يوم؟ تحوّل هذا السؤال مع الوقت إلى تجارب عملية في كتابة الأكواد وبناء الصفحات، ثم إلى مشاريع ومنصات أكبر أعمل عليها اليوم.",
+   "techInterests": "تطوير المواقع وواجهات المستخدم، والذكاء الاصطناعي والمساعدات الذكية، والأمن السيبراني، والروبوتات والبرمجة المرتبطة بالعتاد.",
+   "eduInterests": "التقنية التعليمية، وإعداد المحتوى التعليمي الرقمي، وتقديم الشروحات التقنية بأسلوب بسيط يفهمه الجميع.",
+   "vision": "أن أسهم في بناء حلول رقمية عربية مفيدة تجعل التعلم والوصول إلى المعلومة أسهل للجميع.",
+   "mission": "أتعلم باستمرار، وأحوّل ما أتعلمه إلى مشاريع حقيقية، وأشارك المعرفة مع غيري بأمانة ووضوح.",
+   "values": [
+    "الفضول والتعلم المستمر",
+    "الإتقان والاهتمام بالتفاصيل",
+    "الأمانة في عرض ما أنجزته فعلًا",
+    "العمل بروح الفريق",
+    "أن يكون لما أصنعه نفع حقيقي"
+   ],
+   "goals": "أن أطوّر مهاراتي البرمجية بعمق، وأن أطلق مشاريعي الرقمية بنسخ مستقرة يستفيد منها الناس، وأن أواصل المشاركة في مسابقات التقنية والروبوت.",
+   "future": "أتجه إلى التعمق في الذكاء الاصطناعي والأمن السيبراني، وإلى بناء منصات تعليمية عربية تجمع بين المحتوى الجيد والتجربة السهلة.",
+   "learningAreas": [
+    "البرمجة بـ JavaScript وPython",
+    "تطوير واجهات المستخدم",
+    "الذكاء الاصطناعي وواجهات API",
+    "أساسيات الأمن السيبراني",
+    "برمجة الروبوتات وArduino"
+   ]
+  },
+  "cv": {
+   "headline": "طالب مهتم بالتقنية وتطوير المواقع والذكاء الاصطناعي",
+   "education": "",
+   "languages": "العربية (اللغة الأم)",
+   "note": "هذه السيرة تُبنى تلقائيًا من محتوى الموقع، ويمكن تعديل بياناتها من لوحة التحكم."
+  },
+  "topics": {
+   "tech": {
+    "title": "التقنية والبرمجة",
+    "intro": "هنا أجمع كل ما يخص البرمجة وتطوير المواقع: المشاريع التي بنيتها، والمهارات التي أعمل عليها، والمصادر التي أتعلم منها.",
+    "points": [
+     "بناء المواقع بـ HTML وCSS وJavaScript",
+     "تجربة Python وC++ وArduino",
+     "رفع المواقع ونشرها عبر GitHub وNetlify",
+     "اختبار المواقع وتحسين تجربة المستخدم"
+    ],
+    "path": [
+     "أساسيات HTML وCSS",
+     "JavaScript وتفاعل الصفحات",
+     "إدارة المشاريع عبر GitHub",
+     "النشر والاستضافة",
+     "قواعد البيانات وتطوير الأنظمة"
+    ],
+    "tags": [
+     "برمجة",
+     "تطوير المواقع",
+     "تقنية",
+     "HTML",
+     "CSS",
+     "JavaScript",
+     "Python"
+    ]
+   },
+   "ai": {
+    "title": "الذكاء الاصطناعي",
+    "intro": "أستخدم أدوات الذكاء الاصطناعي في تطوير مشاريعي، وأعمل على رفيق – Rafiq AI كمساعد ذكي تفاعلي. هذه الصفحة تجمع مشاريعي ومصادري وما أكتبه في هذا المجال.",
+    "points": [
+     "استخدام أدوات الذكاء الاصطناعي في التطوير",
+     "هندسة الأوامر Prompt Engineering",
+     "استخدام واجهات API لنماذج الذكاء الاصطناعي",
+     "بناء أفكار المساعدات الذكية"
+    ],
+    "path": [
+     "فهم أساسيات الذكاء الاصطناعي",
+     "كتابة أوامر واضحة وفعالة",
+     "التعامل مع واجهات API",
+     "دمج النماذج في مشروع حقيقي",
+     "تقييم الإجابات وتحسينها"
+    ],
+    "tags": [
+     "ذكاء اصطناعي",
+     "AI",
+     "مساعد ذكي",
+     "Prompt Engineering"
+    ]
+   },
+   "cyber": {
+    "title": "الأمن السيبراني",
+    "intro": "الأمن السيبراني من المجالات التي أهتم بها وأتعلمها. أجمع هنا ما أتعلمه من مفاهيم وممارسات لحماية المواقع والبيانات.",
+    "points": [
+     "فهم أشهر الثغرات في تطبيقات الويب",
+     "كلمات المرور والمصادقة الآمنة",
+     "حماية البيانات والخصوصية",
+     "إعدادات الأمان في الاستضافة"
+    ],
+    "path": [
+     "أساسيات الشبكات والإنترنت",
+     "مفاهيم الأمن الأساسية",
+     "قائمة OWASP لأشهر مخاطر الويب",
+     "التطبيق العملي في بيئات تدريب آمنة",
+     "الشهادات المتخصصة لاحقًا"
+    ],
+    "tags": [
+     "أمن سيبراني",
+     "الأمن السيبراني",
+     "حماية",
+     "Security"
+    ]
+   }
+  },
+  "aboutSite": "هذا الموقع هو مساحتي الشخصية على الإنترنت. بنيته بـ HTML وCSS وJavaScript دون أطر عمل ضخمة، ويُنشر على Netlify. المحتوى المنشور محفوظ في ملف بيانات مع الموقع ليصل إليك بسرعة، أما حسابات الأعضاء والتعليقات والمقالات المقترحة فمحفوظة في قاعدة بيانات Netlify المدمجة، وتفضيلاتك (مثل الوضع الليلي والمفضلة) في متصفحك فقط.",
+  "privacy": "## خصوصيتك مهمة\nهذا موقع شخصي لا يستخدم أدوات تتبع ولا إعلانات ولا ملفات تعريف ارتباط تسويقية. تصفّح الموقع لا يحتاج حسابًا.\n\n## عند تسجيل الدخول\nتسجيل الدخول اختياري، ويتم بحساب Google أو GitHub. نحفظ في قاعدة بيانات الموقع (Netlify Blobs) ما يلزم فقط: اسمك، وبريدك الإلكتروني الموثّق، وصورة حسابك، وتاريخ انضمامك وآخر دخول. لا نطّلع على كلمة مرورك ولا نحفظها، ولا نطلب أي صلاحية أخرى على حسابك.\n\n## التعليقات والمقالات\nالتعليقات والإعجابات والمقالات التي ترسلها تُحفظ مرتبطة بحسابك. يظهر للزوار اسمك وصورتك ونص التعليق فقط، ولا يظهر بريدك لأحد غير إدارة الموقع. يُراجع صاحب الموقع التعليقات والمقالات قبل نشرها.\n\n## جلسة الدخول\nنستخدم ملف تعريف ارتباط واحدًا آمنًا (HttpOnly) لإبقائك مسجّلًا لمدة 30 يومًا، ويمكنك تسجيل الخروج من كل الأجهزة من صفحة «حسابي».\n\n## حذف بياناتك\nمن صفحة «حسابي» يمكنك تغيير اسمك أو حذف حسابك نهائيًا في أي وقت. عند الحذف تُزال بياناتك، وتبقى تعليقاتك المنشورة باسم «عضو سابق».\n\n## ما يُحفظ في متصفحك\nيحفظ الموقع بعض التفضيلات في متصفحك فقط، مثل الوضع الليلي وحجم الخط والمفضلة ومسودات الرسائل والتعليقات والمقالات حتى لا تضيع إذا حدّثت الصفحة. يمكنك حذفها بمسح بيانات الموقع من المتصفح.\n\n## نموذج التواصل\nعند إرسال رسالة يُفتح تطبيق البريد في جهازك لترسلها بنفسك، أو تُرسل عبر خدمة النماذج في Netlify إذا كانت مفعّلة. لا تُستخدم بياناتك إلا للرد عليك.\n\n## الاستضافة\nيُستضاف الموقع على Netlify التي قد تحتفظ بسجلات تقنية عامة لتشغيل الخدمة وحمايتها.\n\n## التواصل\nلأي استفسار حول الخصوصية استخدم صفحة «تواصل معي».",
+  "terms": "## شروط الاستخدام\nباستخدامك هذا الموقع فإنك توافق على الشروط التالية.\n\n## الحسابات\nيمكن لأي شخص التسجيل بحساب Google أو GitHub. أنت مسؤول عما يُنشر من حسابك، ويحق لإدارة الموقع إيقاف أي حساب يخالف هذه الشروط.\n\n## التعليقات\nالتعليق والرد والإعجاب متاحة للأعضاء المسجلين فقط. اكتب باحترام، ولا تنشر إساءة أو عنصرية أو إعلانات أو روابط مضللة أو بيانات شخصية لغيرك. قد تُراجع التعليقات قبل نشرها، ويحق للإدارة إخفاء أو حذف أي تعليق مخالف.\n\n## المقالات المقترحة\nعند إرسال مقال تؤكد أنه من كتابتك وأن لك حق نشره. يُراجع المقال قبل نشره، وقد يُعدَّل تنسيقه أو عنوانه قليلًا، ويُنشر باسمك. يمكنك طلب حذفه لاحقًا عبر صفحة «تواصل معي».\n\n## المحتوى\nالمحتوى المنشور في الموقع من نصوص وتصاميم ومشاريع يعود لصاحب الموقع ما لم يُذكر خلاف ذلك، والمقالات المقترحة تعود لكتّابها. يمكنك مشاركة الروابط والاقتباس القصير مع ذكر المصدر.\n\n## الروابط الخارجية\nقد يحتوي الموقع على روابط لمواقع أخرى، ولست مسؤولًا عن محتواها أو سياساتها.\n\n## دقة المعلومات\nأحرص على دقة ما أنشره، وأوضح حالة كل مشروع (مكتمل أو قيد التطوير أو فكرة مستقبلية) حتى لا يُفهم خلاف الواقع.\n\n## التعديلات\nقد تُحدّث هذه الشروط عند الحاجة، ويظهر تاريخ آخر تحديث في سجل الإصدارات."
+ },
+ "collections": {
+  "interests": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "web",
+    "title": "تطوير المواقع",
+    "description": "بناء مواقع ومنصات رقمية سهلة وسريعة.",
+    "icon": "code",
+    "order": 0
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "ai",
+    "title": "الذكاء الاصطناعي",
+    "description": "المساعدات الذكية ودمج النماذج في المشاريع.",
+    "icon": "spark",
+    "order": 1
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "cyber",
+    "title": "الأمن السيبراني",
+    "description": "حماية المواقع والبيانات وفهم الثغرات.",
+    "icon": "shield",
+    "order": 2
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "robotics",
+    "title": "الروبوتات",
+    "description": "برمجة الروبوتات والمشاركة في المسابقات.",
+    "icon": "cpu",
+    "order": 3
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "edtech",
+    "title": "التقنية التعليمية",
+    "description": "أدوات ومنصات تجعل التعلم أسهل وأمتع.",
+    "icon": "book",
+    "order": 4
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "design",
+    "title": "التصميم الرقمي",
+    "description": "واجهات واضحة وتجربة استخدام مريحة.",
+    "icon": "layout",
+    "order": 5
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "systems",
+    "title": "تطوير الأنظمة",
+    "description": "تنظيم البيانات والعمليات في أنظمة رقمية.",
+    "icon": "layers",
+    "order": 6
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "innovation",
+    "title": "الابتكار التقني",
+    "description": "تحويل الأفكار إلى حلول تقنية عملية.",
+    "icon": "bolt",
+    "order": 7
+   }
+  ],
+  "skills": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "html",
+    "name": "HTML",
+    "category": "dev",
+    "level": "practicing",
+    "note": "",
+    "order": 0
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "css",
+    "name": "CSS",
+    "category": "dev",
+    "level": "practicing",
+    "note": "",
+    "order": 1
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "js",
+    "name": "JavaScript",
+    "category": "dev",
+    "level": "practicing",
+    "note": "",
+    "order": 2
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "python",
+    "name": "Python",
+    "category": "dev",
+    "level": "learning",
+    "note": "",
+    "order": 3
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "cpp",
+    "name": "C++",
+    "category": "dev",
+    "level": "learning",
+    "note": "",
+    "order": 4
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "arduino",
+    "name": "Arduino",
+    "category": "dev",
+    "level": "learning",
+    "note": "",
+    "order": 5
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "ui",
+    "name": "تطوير واجهات المستخدم",
+    "category": "dev",
+    "level": "practicing",
+    "note": "",
+    "order": 6
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "webdev",
+    "name": "تطوير المواقع",
+    "category": "dev",
+    "level": "practicing",
+    "note": "",
+    "order": 7
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "db",
+    "name": "أساسيات قواعد البيانات",
+    "category": "dev",
+    "level": "basic",
+    "note": "",
+    "order": 8
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "github",
+    "name": "GitHub",
+    "category": "tools",
+    "level": "practicing",
+    "note": "",
+    "order": 9
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "netlify",
+    "name": "Netlify",
+    "category": "tools",
+    "level": "practicing",
+    "note": "",
+    "order": 10
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "pm",
+    "name": "إدارة المشاريع الرقمية",
+    "category": "tools",
+    "level": "practicing",
+    "note": "",
+    "order": 11
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "hosting",
+    "name": "استضافة المواقع",
+    "category": "tools",
+    "level": "practicing",
+    "note": "",
+    "order": 12
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "testing",
+    "name": "اختبار المواقع",
+    "category": "tools",
+    "level": "basic",
+    "note": "",
+    "order": 13
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "files",
+    "name": "إدارة الملفات والمشاريع",
+    "category": "tools",
+    "level": "practicing",
+    "note": "",
+    "order": 14
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "ai-tools",
+    "name": "استخدام أدوات الذكاء الاصطناعي",
+    "category": "ai",
+    "level": "practicing",
+    "note": "",
+    "order": 15
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "prompt",
+    "name": "هندسة الأوامر Prompt Engineering",
+    "category": "ai",
+    "level": "practicing",
+    "note": "",
+    "order": 16
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "api",
+    "name": "استخدام واجهات API",
+    "category": "ai",
+    "level": "basic",
+    "note": "",
+    "order": 17
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "assistants",
+    "name": "بناء أفكار المساعدات الذكية",
+    "category": "ai",
+    "level": "practicing",
+    "note": "",
+    "order": 18
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "ai-integration",
+    "name": "دمج أدوات الذكاء الاصطناعي في المشاريع",
+    "category": "ai",
+    "level": "basic",
+    "note": "",
+    "order": 19
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "i-cyber",
+    "name": "الأمن السيبراني",
+    "category": "interest",
+    "level": "learning",
+    "note": "",
+    "order": 20
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "i-robotics",
+    "name": "الروبوتات",
+    "category": "interest",
+    "level": "practicing",
+    "note": "",
+    "order": 21
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "i-edtech",
+    "name": "التقنية التعليمية",
+    "category": "interest",
+    "level": "practicing",
+    "note": "",
+    "order": 22
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "i-design",
+    "name": "التصميم الرقمي",
+    "category": "interest",
+    "level": "basic",
+    "note": "",
+    "order": 23
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "i-systems",
+    "name": "تطوير الأنظمة",
+    "category": "interest",
+    "level": "basic",
+    "note": "",
+    "order": 24
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "i-innovation",
+    "name": "الابتكار التقني",
+    "category": "interest",
+    "level": "practicing",
+    "note": "",
+    "order": 25
+   }
+  ],
+  "achievements": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "robot-bronze",
+    "title": "المركز الثالث والميدالية البرونزية في التصفيات الوطنية للروبوت",
+    "description": "حققت مع فريق روبومايند ستارز المركز الثالث والميدالية البرونزية في التصفيات الوطنية، وكانت مشاركتي في الجانب البرمجي للروبوت.",
+    "category": "robotics",
+    "kind": "achieved",
+    "progress": "done",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "/projects/robot",
+    "featured": true,
+    "award": true,
+    "order": 0
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "personal-site",
+    "title": "تطوير موقعي الشخصي وإطلاق الإصدار 2.02",
+    "description": "بنيت هذا الموقع بنفسي وأطوّره باستمرار، وصل الآن إلى الإصدار 2.02 بأقسام ولوحة تحكم جديدة.",
+    "category": "tech",
+    "kind": "achieved",
+    "progress": "done",
+    "date": "2026-11-10",
+    "image": "",
+    "certificate": "",
+    "link": "/projects/personal-site",
+    "featured": true,
+    "award": false,
+    "order": 1
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "websites",
+    "title": "تطوير المواقع الإلكترونية",
+    "description": "طوّرت عدة مواقع ومنصات باستخدام HTML وCSS وJavaScript، من التصميم إلى الرفع والنشر.",
+    "category": "tech",
+    "kind": "experience",
+    "progress": "ongoing",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "",
+    "featured": true,
+    "award": false,
+    "order": 2
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "platforms",
+    "title": "إنشاء المنصات الرقمية",
+    "description": "أعمل على منصات رقمية تعليمية وخدمية مثل منصة أتعلم ومنصة وصول.",
+    "category": "digital",
+    "kind": "experience",
+    "progress": "ongoing",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "/projects",
+    "featured": false,
+    "award": false,
+    "order": 3
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "systems",
+    "title": "تجربة تطوير الأنظمة الرقمية",
+    "description": "جرّبت بناء أنظمة تنظّم المحتوى والمستخدمين والبيانات، مثل لوحات التحكم وإدارة المحتوى.",
+    "category": "tech",
+    "kind": "experience",
+    "progress": "ongoing",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "",
+    "featured": false,
+    "award": false,
+    "order": 4
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "ai-dev",
+    "title": "استخدام أدوات الذكاء الاصطناعي في تطوير المشاريع",
+    "description": "أستخدم أدوات الذكاء الاصطناعي في التخطيط والبرمجة والاختبار، وأعمل على مشروع رفيق – Rafiq AI.",
+    "category": "tech",
+    "kind": "experience",
+    "progress": "ongoing",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "/projects/rafiq-ai",
+    "featured": true,
+    "award": false,
+    "order": 5
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "learning",
+    "title": "التعلم المستمر للبرمجة",
+    "description": "أواصل تعلم لغات وأدوات جديدة، وأطبّق ما أتعلمه مباشرة في مشاريعي.",
+    "category": "tech",
+    "kind": "experience",
+    "progress": "ongoing",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "",
+    "featured": false,
+    "award": false,
+    "order": 6
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "solutions",
+    "title": "تطوير أفكار وحلول تقنية",
+    "description": "أحوّل المشكلات التي ألاحظها إلى أفكار لحلول تقنية، وأبدأ بتجربتها عمليًا.",
+    "category": "digital",
+    "kind": "experience",
+    "progress": "ongoing",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "",
+    "featured": false,
+    "award": false,
+    "order": 7
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "hosting",
+    "title": "العمل على خدمات الاستضافة والنشر",
+    "description": "أرفع مواقعي وأديرها عبر GitHub وNetlify، وأتعامل مع إعدادات النشر والروابط.",
+    "category": "digital",
+    "kind": "experience",
+    "progress": "ongoing",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "",
+    "featured": false,
+    "award": false,
+    "order": 8
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "store",
+    "title": "المشاركة في تطوير حلول رقمية ومتجر إلكتروني",
+    "description": "شاركت في تطوير الحلول الرقمية والمتجر الإلكتروني لمشروع طيّب الطيور.",
+    "category": "digital",
+    "kind": "participation",
+    "progress": "ongoing",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "/projects/tayeb-altuyoor",
+    "featured": false,
+    "award": false,
+    "order": 9
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "edu-content",
+    "title": "إعداد المحتوى التعليمي الرقمي",
+    "description": "أعددت محتوى تعليميًا رقميًا، وطوّرت أفكارًا تعليمية تفاعلية.",
+    "category": "education",
+    "kind": "experience",
+    "progress": "ongoing",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "",
+    "featured": false,
+    "award": false,
+    "order": 10
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "presentations",
+    "title": "تقديم العروض والشروحات التقنية",
+    "description": "قدّمت عروضًا وشروحات تقنية لزملائي في المدرسة والأنشطة الطلابية.",
+    "category": "education",
+    "kind": "participation",
+    "progress": "done",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "",
+    "featured": false,
+    "award": false,
+    "order": 11
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "school",
+    "title": "المشاركة في المشاريع والأنشطة المدرسية",
+    "description": "شاركت في مشاريع وأنشطة مدرسية تقنية، منها مشروع متصفح النبلاء الذكي.",
+    "category": "activities",
+    "kind": "participation",
+    "progress": "done",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "/projects/nobles-browser",
+    "featured": false,
+    "award": false,
+    "order": 12
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "student-initiatives",
+    "title": "المشاركة في المبادرات الطلابية",
+    "description": "شاركت في مبادرات طلابية تهدف إلى نشر المعرفة التقنية وخدمة الزملاء.",
+    "category": "activities",
+    "kind": "participation",
+    "progress": "done",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "/initiatives",
+    "featured": false,
+    "award": false,
+    "order": 13
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "robomind",
+    "title": "المشاركة ضمن فريق روبومايند ستارز",
+    "description": "عضو في فريق روبومايند ستارز للروبوت، وأشارك في برمجة الروبوت.",
+    "category": "robotics",
+    "kind": "participation",
+    "progress": "ongoing",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "/projects/robot",
+    "featured": false,
+    "award": false,
+    "order": 14
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "robot-comps",
+    "title": "المشاركة في مسابقات الروبوت",
+    "description": "شاركت مع الفريق في مسابقات الروبوت، ومنها التصفيات الوطنية.",
+    "category": "robotics",
+    "kind": "participation",
+    "progress": "done",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "",
+    "featured": false,
+    "award": false,
+    "order": 15
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "robot-programming",
+    "title": "برمجة الروبوتات",
+    "description": "تعلمت برمجة الروبوتات وطبّقتها عمليًا ضمن الفريق.",
+    "category": "robotics",
+    "kind": "experience",
+    "progress": "ongoing",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "",
+    "featured": false,
+    "award": false,
+    "order": 16
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "tech-comps",
+    "title": "المشاركة في المسابقات التقنية",
+    "description": "أحرص على المشاركة في المسابقات التقنية لأتعلم وأختبر مهاراتي.",
+    "category": "activities",
+    "kind": "participation",
+    "progress": "done",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "",
+    "featured": false,
+    "award": false,
+    "order": 17
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "team-projects",
+    "title": "المشاريع الجماعية والمشاركات الإبداعية",
+    "description": "عملت ضمن فرق في مشاريع جماعية، وشاركت بأفكار إبداعية في الأنشطة المختلفة.",
+    "category": "activities",
+    "kind": "participation",
+    "progress": "done",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "",
+    "featured": false,
+    "award": false,
+    "order": 18
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "goal-rafiq",
+    "title": "إطلاق نسخة مستقرة من رفيق – Rafiq AI",
+    "description": "هدف أعمل عليه: أن يصبح رفيق مساعدًا ذكيًا مستقرًا يستفيد منه المستخدمون.",
+    "category": "tech",
+    "kind": "goal",
+    "progress": "planned",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "/projects/rafiq-ai",
+    "featured": false,
+    "award": false,
+    "order": 19
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "goal-cyber",
+    "title": "الحصول على شهادات متخصصة في الأمن السيبراني",
+    "description": "هدف مستقبلي ضمن خطتي للتعمق في الأمن السيبراني.",
+    "category": "tech",
+    "kind": "goal",
+    "progress": "planned",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "",
+    "featured": false,
+    "award": false,
+    "order": 20
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "goal-robot",
+    "title": "المشاركة في مسابقات روبوت قادمة",
+    "description": "أطمح إلى مواصلة المشاركة مع الفريق وتحقيق نتائج أعلى.",
+    "category": "robotics",
+    "kind": "goal",
+    "progress": "planned",
+    "date": "",
+    "image": "",
+    "certificate": "",
+    "link": "",
+    "featured": false,
+    "award": false,
+    "order": 21
+   }
+  ],
+  "projects": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "subtitle": "مساعد ذكي تفاعلي بالعربية",
+    "description": "رفيق مساعد ذكي أعمل عليه ليكون رفيقًا يوميًا للمستخدم: يجيب عن أسئلته، ويقدّم المعلومات بوضوح، ويساعده في إنجاز مهامه. الفكرة أن تصبح تقنيات الذكاء الاصطناعي في متناول الجميع بواجهة عربية بسيطة وتجربة سهلة.\n\nالمشروع ما زال قيد التطوير، وأعمل على تحسين جودة الإجابات وإضافة الخصائص تدريجيًا.",
+    "category": "ai",
+    "stage": "in-progress",
+    "role": "فكرة المشروع وتطويره",
+    "tech": [
+     "HTML",
+     "CSS",
+     "JavaScript",
+     "واجهات API لنماذج الذكاء الاصطناعي",
+     "Netlify"
+    ],
+    "goals": [
+     "تقديم مساعد ذكي بواجهة عربية سهلة",
+     "تسهيل الوصول إلى المعلومة بسرعة ووضوح",
+     "مساعدة المستخدم في تنفيذ مهامه اليومية",
+     "الاستفادة من نماذج الذكاء الاصطناعي الحديثة بشكل عملي"
+    ],
+    "features": [
+     "واجهة محادثة تفاعلية",
+     "إجابات واضحة ومختصرة",
+     "دعم كامل للغة العربية",
+     "يعمل من المتصفح على الجوال والكمبيوتر"
+    ],
+    "functions": [
+     "الإجابة عن الأسئلة العامة",
+     "تقديم المعلومات والشروحات",
+     "المساعدة في تنفيذ المهام",
+     "الاستفادة من نماذج الذكاء الاصطناعي عبر واجهات API"
+    ],
+    "stages": [
+     {
+      "title": "الفكرة والتخطيط",
+      "state": "done",
+      "note": "تحديد هدف المساعد وجمهوره."
+     },
+     {
+      "title": "بناء النسخة التجريبية ونشرها",
+      "state": "done",
+      "note": "نسخة تجريبية منشورة على Netlify."
+     },
+     {
+      "title": "تحسين الإجابات وإضافة الخصائص",
+      "state": "current",
+      "note": "العمل جارٍ حاليًا."
+     },
+     {
+      "title": "الإطلاق بنسخة مستقرة",
+      "state": "next",
+      "note": "هدف قادم."
+     }
+    ],
+    "images": [],
+    "cover": "",
+    "demoUrl": "https://rafiq-ai.netlify.app",
+    "repoUrl": "",
+    "startDate": "",
+    "endDate": "",
+    "featured": true,
+    "id": "rafiq-ai",
+    "slug": "rafiq-ai",
+    "title": "رفيق – Rafiq AI",
+    "summary": "مشروع ذكاء اصطناعي يهدف إلى تقديم مساعد ذكي تفاعلي يساعد المستخدمين في الإجابة عن الأسئلة وتقديم المعلومات وتنفيذ المهام، مستفيدًا من تقنيات ونماذج الذكاء الاصطناعي.",
+    "order": 0
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "subtitle": "منصة تعليمية رقمية",
+    "description": "أتعلم منصة تعليمية أعمل عليها لتنظيم العملية التعليمية رقميًا؛ بحيث يجد المعلم والطالب المحتوى والواجبات والاختبارات في مكان واحد منظم وسهل الاستخدام.",
+    "category": "education",
+    "stage": "in-progress",
+    "role": "تطوير المنصة",
+    "tech": [
+     "HTML",
+     "CSS",
+     "JavaScript"
+    ],
+    "goals": [
+     "تنظيم المحتوى التعليمي",
+     "تسهيل إدارة الواجبات والاختبارات",
+     "إدارة المستخدمين والصلاحيات"
+    ],
+    "features": [
+     "تنظيم المحتوى التعليمي",
+     "الواجبات",
+     "الاختبارات",
+     "إدارة المستخدمين"
+    ],
+    "functions": [],
+    "stages": [],
+    "images": [],
+    "cover": "",
+    "demoUrl": "",
+    "repoUrl": "",
+    "startDate": "",
+    "endDate": "",
+    "featured": true,
+    "id": "atallam",
+    "slug": "atallam",
+    "title": "منصة أتعلم",
+    "summary": "منصة تعليمية رقمية لتنظيم العملية التعليمية: المحتوى والواجبات والاختبارات والمستخدمين في مكان واحد.",
+    "order": 1
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "subtitle": "محتوى وأنشطة تعليمية للأطفال",
+    "description": "وصول مشروع رقمي تعليمي موجّه للأطفال، يقدّم لهم محتوى وأنشطة مناسبة لأعمارهم بطريقة ممتعة وآمنة.",
+    "category": "education",
+    "stage": "in-progress",
+    "role": "تطوير المشروع",
+    "tech": [],
+    "goals": [
+     "تقديم محتوى تعليمي مناسب للأطفال",
+     "أنشطة تفاعلية ممتعة",
+     "تجربة آمنة وسهلة"
+    ],
+    "features": [
+     "محتوى مناسب للأطفال",
+     "أنشطة تعليمية"
+    ],
+    "functions": [],
+    "stages": [],
+    "images": [],
+    "cover": "",
+    "demoUrl": "",
+    "repoUrl": "",
+    "startDate": "",
+    "endDate": "",
+    "featured": false,
+    "id": "wusool",
+    "slug": "wusool",
+    "title": "منصة وصول",
+    "summary": "مشروع رقمي تعليمي يهتم بتقديم المحتوى والأنشطة المناسبة للأطفال.",
+    "order": 2
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "subtitle": "الإصدار 2.02",
+    "description": "الموقع الذي تتصفحه الآن. بنيته وأطوّره بنفسي ليكون مساحة شاملة لأعمالي وإنجازاتي ومشاريعي واهتماماتي، مع لوحة تحكم لإدارة المحتوى. وصل في هذا التحديث إلى الإصدار 2.02.",
+    "category": "web",
+    "stage": "in-progress",
+    "role": "التصميم والتطوير والنشر",
+    "tech": [
+     "HTML",
+     "CSS",
+     "JavaScript",
+     "Netlify"
+    ],
+    "goals": [],
+    "features": [
+     "أقسام للمشاريع والإنجازات والمقالات",
+     "وضع ليلي ونهاري",
+     "بحث شامل في الموقع",
+     "لوحة تحكم لإدارة المحتوى",
+     "متوافق مع الجوال والآيباد والكمبيوتر"
+    ],
+    "functions": [],
+    "stages": [
+     {
+      "title": "الإصدارات الأولى",
+      "state": "done",
+      "note": ""
+     },
+     {
+      "title": "الإصدار 2.0",
+      "state": "done",
+      "note": "إعادة بناء الموقع بملفات منظمة."
+     },
+     {
+      "title": "الإصدار 2.02",
+      "state": "done",
+      "note": "أقسام جديدة ولوحة تحكم وإصلاحات شاملة."
+     },
+     {
+      "title": "التطوير المستمر",
+      "state": "current",
+      "note": ""
+     }
+    ],
+    "images": [],
+    "cover": "",
+    "demoUrl": "https://alshanar01.sa",
+    "repoUrl": "",
+    "startDate": "",
+    "endDate": "",
+    "featured": true,
+    "id": "personal-site",
+    "slug": "personal-site",
+    "title": "موقعي الشخصي",
+    "summary": "مشروع تطوير موقع شخصي شامل لعرض الأعمال والإنجازات والمشاريع والاهتمامات.",
+    "order": 3
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "subtitle": "حلول رقمية ومتجر إلكتروني",
+    "description": "مشاركتي في هذا المشروع كانت في تطوير الحلول الرقمية والمتجر الإلكتروني، بما يسهّل على العملاء التصفح والطلب.",
+    "category": "ecommerce",
+    "stage": "in-progress",
+    "role": "المشاركة في التطوير",
+    "tech": [
+     "HTML",
+     "CSS",
+     "JavaScript",
+     "Netlify"
+    ],
+    "goals": [],
+    "features": [],
+    "functions": [],
+    "stages": [],
+    "images": [],
+    "cover": "",
+    "demoUrl": "https://tayebaltuyoor.netlify.app",
+    "repoUrl": "",
+    "startDate": "",
+    "endDate": "",
+    "featured": false,
+    "id": "tayeb-altuyoor",
+    "slug": "tayeb-altuyoor",
+    "title": "طيّب الطيور",
+    "summary": "شاركت في تطوير الحلول الرقمية والمتجر الإلكتروني لطيّب الطيور.",
+    "order": 4
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "subtitle": "مشروع تقني مدرسي",
+    "description": "متصفح النبلاء الذكي مشروع تقني عملت عليه ضمن الأنشطة المدرسية.",
+    "category": "school",
+    "stage": "in-progress",
+    "role": "المشاركة في المشروع",
+    "tech": [],
+    "goals": [],
+    "features": [],
+    "functions": [],
+    "stages": [],
+    "images": [],
+    "cover": "",
+    "demoUrl": "",
+    "repoUrl": "",
+    "startDate": "",
+    "endDate": "",
+    "featured": false,
+    "id": "nobles-browser",
+    "slug": "nobles-browser",
+    "title": "متصفح النبلاء الذكي",
+    "summary": "مشروع تقني مدرسي.",
+    "order": 5
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "subtitle": "فريق روبومايند ستارز",
+    "description": "أشارك ضمن فريق روبومايند ستارز في الجانب البرمجي للروبوت. شارك الفريق في مسابقات الروبوت وحقق المركز الثالث والميدالية البرونزية في التصفيات الوطنية.",
+    "category": "robotics",
+    "stage": "completed",
+    "role": "البرمجة ضمن الفريق",
+    "tech": [],
+    "goals": [],
+    "features": [],
+    "functions": [],
+    "stages": [
+     {
+      "title": "الانضمام إلى الفريق والتدريب",
+      "state": "done",
+      "note": ""
+     },
+     {
+      "title": "برمجة الروبوت",
+      "state": "done",
+      "note": ""
+     },
+     {
+      "title": "التصفيات الوطنية: المركز الثالث والميدالية البرونزية",
+      "state": "done",
+      "note": ""
+     }
+    ],
+    "images": [],
+    "cover": "",
+    "demoUrl": "",
+    "repoUrl": "",
+    "startDate": "",
+    "endDate": "",
+    "featured": true,
+    "id": "robot",
+    "slug": "robot",
+    "title": "مشروع الروبوت",
+    "summary": "المشاركة البرمجية ضمن فريق روبومايند ستارز للروبوت.",
+    "order": 6
+   }
+  ],
+  "works": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "category": "websites",
+    "description": "تصميم وتطوير الموقع الشخصي بإصداره الجديد.",
+    "image": "",
+    "link": "https://alshanar01.sa",
+    "date": "2026-11-10",
+    "project": "personal-site",
+    "id": "w-site",
+    "title": "موقعي الشخصي 2.02",
+    "order": 0
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "category": "interfaces",
+    "description": "واجهة المساعد الذكي التفاعلي.",
+    "image": "",
+    "link": "https://rafiq-ai.netlify.app",
+    "date": "",
+    "project": "rafiq-ai",
+    "id": "w-rafiq",
+    "title": "واجهة رفيق – Rafiq AI",
+    "order": 1
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "category": "websites",
+    "description": "مشاركة في تطوير المتجر الإلكتروني والحلول الرقمية.",
+    "image": "",
+    "link": "https://tayebaltuyoor.netlify.app",
+    "date": "",
+    "project": "tayeb-altuyoor",
+    "id": "w-tayeb",
+    "title": "متجر طيّب الطيور",
+    "order": 2
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "category": "education",
+    "description": "منصة تعليمية لتنظيم المحتوى والواجبات والاختبارات.",
+    "image": "",
+    "link": "",
+    "date": "",
+    "project": "atallam",
+    "id": "w-atallam",
+    "title": "منصة أتعلم",
+    "order": 3
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "category": "robotics",
+    "description": "العمل البرمجي ضمن فريق الروبوت.",
+    "image": "",
+    "link": "",
+    "date": "",
+    "project": "robot",
+    "id": "w-robot",
+    "title": "برمجة روبوت روبومايند ستارز",
+    "order": 4
+   }
+  ],
+  "posts": [],
+  "gallery": [],
+  "certificates": [],
+  "news": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "n-v202",
+    "title": "إطلاق الإصدار 2.02 من موقعي",
+    "category": "site",
+    "date": "2026-11-10",
+    "pinned": true,
+    "body": "أطلقت اليوم الإصدار 2.02 من موقعي الشخصي بهوية وتصميم جديدين بالكامل، ويضم أقسامًا جديدة للإنجازات والمشاريع والمهارات والمقالات والمكتبة الرقمية، مع لوحة تحكم أشمل وإصلاحات كثيرة في التمرير والنماذج والتنقل.",
+    "link": "/versions"
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "n-rafiq",
+    "title": "صفحة جديدة لمشروع رفيق – Rafiq AI",
+    "category": "project",
+    "date": "2026-11-10",
+    "body": "أضفت صفحة مستقلة لمشروع رفيق – Rafiq AI تعرض أهدافه ومميزاته ومراحل تطويره ورابط تجربته.",
+    "link": "/projects/rafiq-ai"
+   }
+  ],
+  "library": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "mdn",
+    "title": "MDN Web Docs",
+    "type": "learning",
+    "url": "https://developer.mozilla.org/ar/",
+    "description": "المرجع الأشهر لتقنيات الويب: HTML وCSS وJavaScript.",
+    "tags": [
+     "HTML",
+     "CSS",
+     "JavaScript",
+     "برمجة"
+    ],
+    "file": "",
+    "fileName": "",
+    "order": 0
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "hsoub-wiki",
+    "title": "موسوعة حسوب",
+    "type": "learning",
+    "url": "https://wiki.hsoub.com/",
+    "description": "توثيق عربي مجاني للغات البرمجة وتقنيات الويب.",
+    "tags": [
+     "برمجة",
+     "تطوير المواقع"
+    ],
+    "file": "",
+    "fileName": "",
+    "order": 1
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "satr",
+    "title": "منصة سطر",
+    "type": "learning",
+    "url": "https://satr.codes/",
+    "description": "منصة عربية لتعلم البرمجة بمسارات تفاعلية.",
+    "tags": [
+     "برمجة",
+     "Python"
+    ],
+    "file": "",
+    "fileName": "",
+    "order": 2
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "freecodecamp",
+    "title": "freeCodeCamp",
+    "type": "learning",
+    "url": "https://www.freecodecamp.org/",
+    "description": "مسارات مجانية عملية لتعلم تطوير الويب والبرمجة.",
+    "tags": [
+     "برمجة",
+     "JavaScript"
+    ],
+    "file": "",
+    "fileName": "",
+    "order": 3
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "cs50",
+    "title": "CS50 من جامعة هارفارد",
+    "type": "learning",
+    "url": "https://cs50.harvard.edu/x/",
+    "description": "مقدمة قوية ومجانية في علوم الحاسب والبرمجة.",
+    "tags": [
+     "برمجة",
+     "Python",
+     "C++"
+    ],
+    "file": "",
+    "fileName": "",
+    "order": 4
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "python-docs",
+    "title": "توثيق Python الرسمي",
+    "type": "tutorial",
+    "url": "https://docs.python.org/3/",
+    "description": "التوثيق والدروس الرسمية للغة Python.",
+    "tags": [
+     "Python",
+     "برمجة"
+    ],
+    "file": "",
+    "fileName": "",
+    "order": 5
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "arduino-docs",
+    "title": "توثيق Arduino",
+    "type": "tutorial",
+    "url": "https://docs.arduino.cc/",
+    "description": "شروحات ومراجع برمجة لوحات Arduino والمشاريع الإلكترونية.",
+    "tags": [
+     "Arduino",
+     "روبوت"
+    ],
+    "file": "",
+    "fileName": "",
+    "order": 6
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "github-docs",
+    "title": "توثيق GitHub",
+    "type": "tool",
+    "url": "https://docs.github.com/",
+    "description": "كل ما يخص إدارة المستودعات والتعاون على المشاريع.",
+    "tags": [
+     "GitHub",
+     "تقنية"
+    ],
+    "file": "",
+    "fileName": "",
+    "order": 7
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "netlify-docs",
+    "title": "توثيق Netlify",
+    "type": "tool",
+    "url": "https://docs.netlify.com/",
+    "description": "نشر المواقع واستضافتها وإعداداتها على Netlify.",
+    "tags": [
+     "Netlify",
+     "تطوير المواقع"
+    ],
+    "file": "",
+    "fileName": "",
+    "order": 8
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "webdev",
+    "title": "web.dev",
+    "type": "site",
+    "url": "https://web.dev/",
+    "description": "إرشادات Google لبناء مواقع سريعة وسهلة الوصول.",
+    "tags": [
+     "تطوير المواقع",
+     "أداء"
+    ],
+    "file": "",
+    "fileName": "",
+    "order": 9
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "elements-ai",
+    "title": "Elements of AI",
+    "type": "ai",
+    "url": "https://www.elementsofai.com/",
+    "description": "دورة مجانية تشرح أساسيات الذكاء الاصطناعي بلغة بسيطة.",
+    "tags": [
+     "ذكاء اصطناعي",
+     "AI"
+    ],
+    "file": "",
+    "fileName": "",
+    "order": 10
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "ml-crash",
+    "title": "Machine Learning Crash Course",
+    "type": "ai",
+    "url": "https://developers.google.com/machine-learning/crash-course",
+    "description": "دورة Google المجانية في أساسيات تعلم الآلة.",
+    "tags": [
+     "ذكاء اصطناعي",
+     "AI"
+    ],
+    "file": "",
+    "fileName": "",
+    "order": 11
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "owasp",
+    "title": "OWASP Top 10",
+    "type": "learning",
+    "url": "https://owasp.org/www-project-top-ten/",
+    "description": "أشهر المخاطر الأمنية في تطبيقات الويب وكيف تتجنبها.",
+    "tags": [
+     "أمن سيبراني",
+     "Security"
+    ],
+    "file": "",
+    "fileName": "",
+    "order": 12
+   }
+  ],
+  "initiatives": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "i-students",
+    "title": "المبادرات الطلابية",
+    "description": "المشاركة في مبادرات طلابية تهدف إلى نشر المعرفة التقنية وخدمة الزملاء داخل المدرسة.",
+    "role": "مشارك",
+    "state": "participation",
+    "date": "",
+    "link": "",
+    "order": 0
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "i-explain",
+    "title": "الشروحات والعروض التقنية",
+    "description": "تقديم شروحات وعروض تقنية مبسّطة تساعد الزملاء على فهم الأدوات والمفاهيم الرقمية.",
+    "role": "مقدّم",
+    "state": "participation",
+    "date": "",
+    "link": "",
+    "order": 1
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "i-content",
+    "title": "المحتوى التعليمي الرقمي",
+    "description": "إعداد محتوى تعليمي رقمي وتطوير أفكار تعليمية تفاعلية تجعل التعلم أسهل وأمتع.",
+    "role": "معدّ محتوى",
+    "state": "ongoing",
+    "date": "",
+    "link": "",
+    "order": 2
+   }
+  ],
+  "services": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "s-web",
+    "title": "تصميم وتطوير المواقع التعريفية",
+    "description": "موقع شخصي أو صفحة تعريفية لمشروعك، سريع ومتوافق مع الجوال.",
+    "icon": "code",
+    "order": 0
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "s-deploy",
+    "title": "رفع المواقع ونشرها",
+    "description": "المساعدة في رفع موقعك على GitHub ونشره عبر Netlify وربط الإعدادات.",
+    "icon": "upload",
+    "order": 1
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "s-edu",
+    "title": "إعداد محتوى تعليمي رقمي",
+    "description": "تحويل الدروس والأفكار إلى محتوى رقمي واضح وتفاعلي.",
+    "icon": "book",
+    "order": 2
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "s-ai",
+    "title": "الاستفادة من أدوات الذكاء الاصطناعي",
+    "description": "أفكار عملية لاستخدام أدوات الذكاء الاصطناعي في الدراسة والمشاريع.",
+    "icon": "spark",
+    "order": 3
+   }
+  ],
+  "faq": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "faq-1",
+    "question": "من هو فهد مبارك؟",
+    "answer": "أنا فهد مبارك الدوسري، طالب مهتم بالتقنية وتطوير المواقع والذكاء الاصطناعي والروبوتات. يمكنك قراءة المزيد في صفحة «من أنا».",
+    "order": 0
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "faq-2",
+    "question": "ما هو مشروع رفيق – Rafiq AI؟",
+    "answer": "رفيق مساعد ذكي تفاعلي أعمل عليه، يساعد المستخدمين في الإجابة عن الأسئلة وتقديم المعلومات وتنفيذ المهام. تجد تفاصيله ورابط تجربته في صفحة المشروع.",
+    "order": 1
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "faq-3",
+    "question": "كيف أتواصل معك؟",
+    "answer": "من صفحة «تواصل معي» عبر النموذج أو البريد الإلكتروني، أو من خلال حساباتي في منصات التواصل.",
+    "order": 2
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "faq-4",
+    "question": "هل تُحفظ بياناتي عند زيارة الموقع؟",
+    "answer": "لا يستخدم الموقع أدوات تتبع. تُحفظ تفضيلاتك (مثل الوضع الليلي والمفضلة) في متصفحك فقط. وإذا سجّلت الدخول نحفظ اسمك وبريدك وصورة حسابك فقط، ويمكنك حذف حسابك في أي وقت. التفاصيل في صفحة «سياسة الخصوصية».",
+    "order": 3
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "faq-5",
+    "question": "كيف أعلّق أو أشارك مقالًا؟",
+    "answer": "سجّل الدخول بحساب Google أو GitHub من صفحة «تسجيل الدخول»، ثم علّق أسفل أي مقال أو مشروع أو خبر، أو أرسل مقالك من صفحة «اكتب مقالًا». تُراجع التعليقات والمقالات قبل نشرها.",
+    "order": 4
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "faq-6",
+    "question": "هل كل المشاريع المعروضة مكتملة؟",
+    "answer": "لا. تظهر حالة كل مشروع بوضوح: مكتمل أو قيد التطوير أو متوقف مؤقتًا أو فكرة مستقبلية.",
+    "order": 5
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "faq-7",
+    "question": "هل يمكنني الاستفادة من مكتبتك الرقمية؟",
+    "answer": "نعم، المكتبة الرقمية تجمع مصادر مجانية ومفيدة لتعلم البرمجة والذكاء الاصطناعي والأمن السيبراني.",
+    "order": 6
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "faq-8",
+    "question": "هل يعمل الموقع على الجوال؟",
+    "answer": "نعم، الموقع مصمم ليعمل على الجوال والآيباد والكمبيوتر، ويدعم الوضعين الليلي والنهاري.",
+    "order": 7
+   }
+  ],
+  "goals": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "g-1",
+    "title": "تعميق مهاراتي في JavaScript وPython",
+    "description": "الوصول إلى مستوى أبني به مشاريع أكبر وأكثر تنظيمًا.",
+    "category": "tech",
+    "horizon": "near",
+    "progress": "planned",
+    "order": 0
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "g-2",
+    "title": "إطلاق نسخة مستقرة من رفيق – Rafiq AI",
+    "description": "تحسين الإجابات والخصائص حتى يصبح جاهزًا لاستخدام أوسع.",
+    "category": "project",
+    "horizon": "near",
+    "progress": "planned",
+    "order": 1
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "g-3",
+    "title": "تطوير منصة أتعلم ومنصة وصول",
+    "description": "إكمال الخصائص الأساسية وتجربتها مع مستخدمين حقيقيين.",
+    "category": "project",
+    "horizon": "near",
+    "progress": "planned",
+    "order": 2
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "g-4",
+    "title": "التعمق في الأمن السيبراني",
+    "description": "تعلم المفاهيم والممارسات، ثم الحصول على شهادات متخصصة مستقبلًا.",
+    "category": "learning",
+    "horizon": "far",
+    "progress": "planned",
+    "order": 3
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "g-5",
+    "title": "المشاركة في مسابقات روبوت قادمة",
+    "description": "مواصلة العمل مع الفريق والسعي إلى نتائج أعلى.",
+    "category": "robotics",
+    "horizon": "far",
+    "progress": "planned",
+    "order": 4
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "g-6",
+    "title": "نشر مقالات وشروحات تقنية بالعربية",
+    "description": "مشاركة ما أتعلمه ليستفيد منه غيري.",
+    "category": "content",
+    "horizon": "far",
+    "progress": "planned",
+    "order": 5
+   }
+  ],
+  "learning": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "l-1",
+    "title": "JavaScript المتقدمة",
+    "description": "تنظيم الأكواد في وحدات، والتعامل مع البيانات والتخزين في المتصفح.",
+    "category": "dev",
+    "link": "",
+    "order": 0
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "l-2",
+    "title": "Python",
+    "description": "الأساسيات وكتابة برامج صغيرة لحل مشكلات عملية.",
+    "category": "dev",
+    "link": "",
+    "order": 1
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "l-3",
+    "title": "واجهات API للذكاء الاصطناعي",
+    "description": "كيف أربط نماذج الذكاء الاصطناعي بمشاريعي مثل رفيق.",
+    "category": "ai",
+    "link": "",
+    "order": 2
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "l-4",
+    "title": "أساسيات الأمن السيبراني",
+    "description": "أشهر الثغرات في تطبيقات الويب وطرق الحماية منها.",
+    "category": "cyber",
+    "link": "",
+    "order": 3
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "l-5",
+    "title": "تجربة المستخدم وسهولة الوصول",
+    "description": "تصميم واجهات واضحة يستطيع الجميع استخدامها.",
+    "category": "design",
+    "link": "",
+    "order": 4
+   }
+  ],
+  "tools": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "t-1",
+    "title": "GitHub",
+    "description": "لحفظ مشاريعي وإدارة الإصدارات.",
+    "category": "dev",
+    "link": "https://github.com/",
+    "order": 0
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "t-2",
+    "title": "Netlify",
+    "description": "لنشر مواقعي واستضافتها.",
+    "category": "dev",
+    "link": "https://www.netlify.com/",
+    "order": 1
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "t-3",
+    "title": "Arduino",
+    "description": "لبرمجة اللوحات الإلكترونية والتجارب العملية.",
+    "category": "hardware",
+    "link": "https://www.arduino.cc/",
+    "order": 2
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "t-4",
+    "title": "أدوات الذكاء الاصطناعي",
+    "description": "للمساعدة في التخطيط والبرمجة والتعلم.",
+    "category": "ai",
+    "link": "",
+    "order": 3
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "t-5",
+    "title": "أدوات المطور في المتصفح",
+    "description": "لاختبار المواقع وتتبع الأخطاء وتحسين الأداء.",
+    "category": "dev",
+    "link": "",
+    "order": 4
+   }
+  ],
+  "pages": [],
+  "changelog": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "v-2.02",
+    "version": "2.02",
+    "date": "2026-11-10",
+    "title": "الإصدار النهائي: تحديث شامل ومجتمع للأعضاء",
+    "items": [
+     "هوية بصرية جديدة بالكامل: ألوان زمردية وكهرمانية، خط Readex Pro، شعار جديد، صفحة رئيسية بتصميم Bento، شريط تنقل عائم، وتذييل جديد.",
+     "قائمة رئيسية منظمة في مجموعات (عنّي، أعمالي، المحتوى، المجالات) مع التحكم في ترتيبها وإظهارها من لوحة التحكم.",
+     "صفحة رئيسية جديدة بأقسام قابلة لإعادة الترتيب والإخفاء: الإنجازات، المشاريع الحالية، المهارات، المقالات، الأخبار، الطموحات وتحديثات الموقع.",
+     "أقسام جديدة: الإنجازات بعرض زمني وبحث وتصفية، المشاريع بصفحة مستقلة لكل مشروع، المهارات، الأعمال، المقالات والمدونة، الأخبار، معرض الصور، الشهادات والدورات، المكتبة الرقمية، المبادرات والخدمات.",
+     "صفحة مستقلة لمشروع رفيق – Rafiq AI بأهدافه ومميزاته ومراحل تطويره ورابط التجربة.",
+     "صفحات إضافية: السيرة الذاتية، الأهداف المستقبلية، ماذا أتعلم الآن، الأدوات المفضلة، الاهتمامات، إصدارات الموقع، الأسئلة الشائعة، حول الموقع، وصفحات للتقنية والذكاء الاصطناعي والأمن السيبراني.",
+     "لوحة تحكم جديدة للمالك ولوحة للمحرر بصلاحيات محدودة، مع معاينة قبل الاعتماد ومسودات تلقائية وسلة محذوفات ونسخ احتياطي واستيراد وتصدير.",
+     "حسابات للزوار داخل الموقع نفسه: إنشاء حساب بالبريد وكلمة المرور، أو المتابعة بحساب Google أو GitHub دون الانتقال لموقع آخر، وصفحة «حسابي» بالإشعارات والتعليقات والمقالات.",
+     "تصميم جديد لتسجيل الدخول: صفحة دخول فاخرة، ونافذة دخول سريعة عند التعليق والإعجاب، ومؤشر لقوة كلمة المرور وتنبيه زر الأحرف الكبيرة.",
+     "تطوير المقالات: مقال مميز، سلاسل مقالات بأجزاء مرقّمة، مستوى القارئ، المصادر والمراجع، شريط تقدّم القراءة، زر «استمع»، نسخ الشيفرات، بطاقة الكاتب، وخلاصة RSS.",
+     "إعدادات متقدمة: المقالات والقراءة، تسجيل الدخول والعضوية، والحركة والتأثيرات، مع شريط تنقل سريع بين أقسام الإعدادات.",
+     "مجتمع الموقع: التعليقات والإعجابات واقتراح المقالات متاحة للأعضاء المسجلين فقط، مع ردود صاحب الموقع ومراجعة قبل النشر.",
+     "دخول لوحة التحكم بالبريد الإلكتروني وكلمة المرور (مع بقاء Google وGitHub)، ولوحة مخفية عن الزوار، وحماية من محاولات التخمين، وسجل نشاط.",
+     "قاعدة بيانات مدمجة في Netlify (Netlify Blobs) للحسابات والتعليقات والمقالات المقترحة، دون خدمات خارجية أو مدفوعة.",
+     "صفحة «الظهور في جوجل» في لوحة التحكم: معاينة نتيجة البحث وبطاقة المشاركة لكل صفحة، وتعديل العنوان والوصف، وفحص شامل لمحركات البحث.",
+     "لوحة تحكم متجاوبة مع الجوال والأجهزة اللوحية بقائمة أقسام جديدة.",
+     "المحتوى في ملف بيانات JSON مع نسخة عمل على جهاز المالك (LocalStorage وIndexedDB)، وحزمة نشر جاهزة لـ Netlify، ونسخة «ملف HTML واحد» تعمل دون خادم.",
+     "روابط واضحة لكل صفحة بدل روابط # مع دعم الروابط القديمة، وعنوان ووصف وصورة مشاركة مستقلة لكل صفحة، وخريطة موقع sitemap.xml.",
+     "إصلاح القفز المفاجئ أثناء التمرير، واختفاء النص أثناء الكتابة، وتجمد بعض الصفحات، ومشاكل النوافذ المنبثقة والقائمة الجانبية على الجوال.",
+     "بحث شامل في الموقع، ومفضلة للزوار، وتجربة قراءة محسّنة مع فهرس للمقال وحجم خط قابل للتعديل.",
+     "تحسين الأداء: خط واحد مضغوط WOFF2 بدل خطين، وتحميل كسول للصور، وضغط الصور المرفوعة تلقائيًا، وتحميل لوحة التحكم عند الحاجة فقط."
+    ]
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "v-2.0.1",
+    "version": "2.0.1",
+    "date": "2026-11-08",
+    "title": "تحسين تحديث الملفات",
+    "items": [
+     "إضافة رقم إصدار لملفات التنسيق والبرمجة حتى تصل التحديثات للزوار مباشرة."
+    ]
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "v-2.0",
+    "version": "2.0",
+    "date": "2026-11-08",
+    "title": "إعادة بناء الموقع",
+    "items": [
+     "تقسيم الموقع إلى ملفات منظمة للتنسيق والبرمجة.",
+     "نظام دخول وأدوار للمالك والمحرر، ووضع الصيانة.",
+     "خطوط محلية وترويسات أمان على Netlify."
+    ]
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "v-early",
+    "version": "الإصدارات الأولى",
+    "date": "2026-11-06",
+    "title": "البدايات",
+    "items": [
+     "إطلاق الموقع الشخصي على Netlify.",
+     "مزامنة المحتوى بين الأجهزة وإضافة التحقق من Google Search Console."
+    ]
+   }
+  ]
+ }
+}

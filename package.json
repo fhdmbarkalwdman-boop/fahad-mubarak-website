@@ -1,0 +1,10 @@
+{
+  "name": "fahad-mubarak-site",
+  "version": "2.0.2",
+  "private": true,
+  "description": "موقع فهد مبارك — الإصدار 2.02 (Netlify: موقع ثابت + دوال + Netlify Blobs)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "build": "node netlify/build/prerender.mjs" },
+  "dependencies": { "@netlify/blobs": "^11.1.9" }
+}

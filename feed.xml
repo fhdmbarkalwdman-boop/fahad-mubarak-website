@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>فهد مبارك — المقالات</title>
+    <link>https://alshanar01.sa</link>
+    <description>الموقع الشخصي لفهد مبارك الدوسري: مشاريع وإنجازات ومقالات وتجارب في تطوير المواقع والذكاء الاصطناعي والروبوتات والأمن السيبراني.</description>
+    <language>ar</language>
+    <lastBuildDate>Tue, 10 Nov 2026 07:00:00 GMT</lastBuildDate>
+    <atom:link href="https://alshanar01.sa/feed.xml" rel="self" type="application/rss+xml"/>
+
+  </channel>
+</rss>
