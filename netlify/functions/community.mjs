@@ -21,6 +21,7 @@
 //   GET    /api/admin/users      POST /api/admin/users/<uid> { role?, status? }   DELETE /api/admin/users/<uid>
 //   GET    /api/admin/settings   POST /api/admin/settings { … }
 //   GET    /api/admin/audit
+import { siteData } from '../lib/content.mjs';
 import { db } from '../lib/db.mjs';
 import {
   json, errorResponse, HttpError, body, requireSameOrigin, limiter, audit, communitySettings, COMMUNITY_DEFAULTS,
@@ -38,16 +39,7 @@ const cKey = (type, id) => `comments/${type}/${id}`;
 const lKey = (type, id) => `likes/${type}/${id}`;
 const sKey = (sid) => `sub/${sid}`;
 
-/* ---------- the published site: is this item real and visible? ---------- */
-let siteCache = { at: 0, data: null };
-async function siteData(origin) {
-  if (siteCache.data && Date.now() - siteCache.at < 60_000) return siteCache.data;
-  try {
-    const r = await fetch(origin + '/data/site.json', { headers: { Accept: 'application/json' } });
-    if (r.ok) siteCache = { at: Date.now(), data: await r.json() };
-  } catch { /* keep the last copy */ }
-  return siteCache.data;
-}
+/* ---------- the published site (the deploy's file or what the control panel published, the newer one) ---------- */
 async function findTarget(origin, type, id) {
   if (!TYPES[type] || !ID_RE.test(String(id || ''))) throw new HttpError(400, 'bad_target', 'عنصر غير معروف.');
   const data = await siteData(origin);

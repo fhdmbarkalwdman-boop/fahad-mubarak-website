@@ -33,7 +33,7 @@ export function pathFor(col, it) {
 
 /* ---------- small pieces ---------- */
 export const badge = (text, tone = 'muted', ic = '') => `<span class="badge badge-${tone}">${ic ? icon(ic) : ''}${esc(text)}</span>`;
-export const stageBadge = (stage) => { const s = PROJECT_STAGE[stage] || PROJECT_STAGE['in-progress']; return badge(s.label, s.tone, s.icon); };
+export const stageBadge = (stage) => { const s = PROJECT_STAGE[stage]; return s ? badge(s.label, s.tone, s.icon) : ''; };
 export const tag = (t) => `<span class="tag">${esc(t)}</span>`;
 
 function hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -174,8 +174,10 @@ export function achievementItem(a, { linkTitle = true } = {}) {
       <div class="ach-meta">${badge(kind.single, kind.tone)}<span class="muted small">${esc(ACH_CAT[a.category] || '')}</span>${a.progress ? `<span class="muted small">· ${esc(ACH_PROGRESS[a.progress] || '')}</span>` : ''}</div>
       <h3>${linkTitle && a.link ? `<a href="${esc(safeUrl(a.link))}">${esc(a.title)}</a>` : esc(a.title)}</h3>
       ${a.description ? `<p>${esc(a.description)}</p>` : ''}
+      ${a.issuer ? `<p class="ach-issuer muted small">${icon('flag')} الجهة: ${esc(a.issuer)}</p>` : ''}
+      ${(a.proofs || []).length ? `<div class="ach-proofs" aria-label="الشهادات والإثباتات">${a.proofs.slice(0, 6).map((ref, i) => `<button type="button" class="ach-proof" data-proof="${esc(a.id)}" data-i="${i}" aria-label="عرض الإثبات ${i + 1}">${media(ref, { seed: a.id + i, label: a.title, alt: 'إثبات: ' + a.title })}</button>`).join('')}</div>` : ''}
       <div class="ach-foot">
-        <span class="muted small">${icon('calendar')} ${a.date ? esc(fmtDate(a.date)) : 'بدون تاريخ محدد'}</span>
+        ${a.date ? `<span class="muted small">${icon('calendar')} ${esc(fmtDate(a.date))}</span>` : ''}
         ${a.certificate ? `<button type="button" class="link-btn small" data-cert-view="${esc(a.id)}">${icon('award')} عرض الشهادة</button>` : ''}
         ${a.image ? `<button type="button" class="link-btn small" data-ach-img="${esc(a.id)}">${icon('image')} الصورة</button>` : ''}
         ${a.link ? `<a class="link-btn small" href="${esc(safeUrl(a.link))}"${isExternal(a.link) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${icon('link')} الرابط</a>` : ''}

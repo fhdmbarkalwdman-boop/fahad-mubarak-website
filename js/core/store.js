@@ -25,15 +25,15 @@ export const COLLECTIONS = [
 /* never leave the owner's browser */
 export const LOCAL_ONLY = ['messages'];
 
-const HOME_SECTIONS = ['about', 'interests', 'stats', 'achievements', 'current', 'projects', 'skills', 'posts', 'news', 'ambitions', 'updates', 'social', 'cta'];
+const HOME_SECTIONS = ['release', 'play', 'about', 'interests', 'stats', 'achievements', 'current', 'projects', 'skills', 'posts', 'news', 'ambitions', 'updates', 'social', 'cta'];
 
 const DEFAULT_SETTINGS = {
   siteName: 'فهد مبارك', fullName: 'فهد مبارك الدوسري', nameEn: 'Fahad Mubarak', tagline: '',
   heroOverline: 'أهلًا بك في مساحتي الرقمية', heroTitle: 'أفكار تصنع أثرًا رقميًا.', heroText: '', heroNote: '',
-  bioShort: '', avatar: '', email: '', socials: [], contactMode: 'mailto', primary: '#0e9f7e',
+  bioShort: '', avatar: '', email: '', socials: [], contactMode: 'mailto', primary: '#0c8577',
   defaultTheme: 'auto', radius: 'normal', hideEmpty: true, siteUrl: '', seoDescription: '', ogImage: '',
   footerText: '', maintenance: { enabled: false, title: 'الموقع قيد الصيانة', message: '' },
-  version: '2.02', versionDate: ''
+  version: '2.03', versionDate: ''
 };
 
 /* ---------- safe storage ---------- */
@@ -58,7 +58,7 @@ export const safeSS = {
 export function normalize(raw) {
   const src = raw && typeof raw === 'object' ? raw : {};
   const out = {
-    meta: { schema: 3, version: '2.02', updatedAt: nowISO(), ...(src.meta || {}) },
+    meta: { schema: 3, version: '2.03', updatedAt: nowISO(), ...(src.meta || {}) },
     settings: { ...DEFAULT_SETTINGS, ...(src.settings || {}) },
     menu: Array.isArray(src.menu) && src.menu.length ? src.menu : [
       { id: 'home', label: 'الرئيسية', path: '/', visible: true },
@@ -134,7 +134,27 @@ const contentSig = (data) => {
 /* ---------- the store ---------- */
 const listeners = new Set();
 
+/* the content published from the control panel, or null (no functions on this deploy, nothing
+ * published that way, offline). Never blocks the page for long. */
+async function fetchPublished() {
+  if (SINGLE) return null;
+  const nofn = Number(safeSS.get('fm:nofn') || 0); // a deploy without functions (known from a 404 in the last 10 minutes)
+  if (nofn && Date.now() - nofn < 600_000) return null;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+    const res = await fetch('/api/content', { signal: ctrl.signal, credentials: 'same-origin', cache: 'no-cache', headers: { Accept: 'application/json' } });
+    clearTimeout(timer);
+    const isJson = (res.headers.get('content-type') || '').includes('application/json');
+    if (res.status === 404 && !isJson) safeSS.set('fm:nofn', String(Date.now()));
+    if (!res.ok || !isJson) return null;
+    const j = await res.json();
+    return j && typeof j === 'object' ? j : null;
+  } catch { return null; }
+}
+
 export const store = {
+  publishedRev: '',
   published: null,
   work: null,
   workMeta: { basedOn: '', savedAt: '', lastExportAt: '' },
@@ -153,6 +173,9 @@ export const store = {
       this.loadWork();
       return this;
     }
+    // what the control panel published (Netlify Blobs) — fetched alongside the deploy's file;
+    // the newer of the two is what visitors see
+    const fromPanel = fetchPublished();
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 8000);
@@ -161,9 +184,14 @@ export const store = {
       clearTimeout(timer);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       data = await res.json();
-      safeLS.set(K.pubCache, JSON.stringify(data));
     } catch (e) {
       this.loadError = e && e.name === 'AbortError' ? 'انتهت مهلة تحميل المحتوى' : String(e && e.message || e);
+    }
+    const pub = await fromPanel;
+    this.publishedRev = pub?.rev || '';
+    if (pub?.data && (!data || String(pub.data.meta?.updatedAt || '') > String(data.meta?.updatedAt || ''))) { data = pub.data; this.loadError = ''; }
+    if (data) safeLS.set(K.pubCache, JSON.stringify(data));
+    else {
       const cached = safeLS.get(K.pubCache);
       if (cached) { try { data = JSON.parse(cached); this.fromCache = true; } catch { data = null; } }
     }
@@ -285,8 +313,15 @@ export const store = {
   /* ---------- export ---------- */
   exportPublishable() {
     const d = publishable(this.work || this.published);
-    d.meta = { ...d.meta, schema: 3, version: d.settings.version || '2.02', updatedAt: nowISO(), generator: 'fahad-mubarak-2.02' };
+    d.meta = { ...d.meta, schema: 3, version: d.settings.version || '2.03', updatedAt: nowISO(), generator: 'fahad-mubarak-2.03' };
     return d;
+  },
+  /** after a one-click publish: what was sent is now what visitors see */
+  setPublished(data, rev = '') {
+    this.published = normalize(data);
+    this.publishedRev = rev;
+    safeLS.set(K.pubCache, JSON.stringify(data));
+    this.markExported(data.meta?.updatedAt || nowISO());
   },
   markExported(updatedAt) {
     this.workMeta.lastExportAt = updatedAt;

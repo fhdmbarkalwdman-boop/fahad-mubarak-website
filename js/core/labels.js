@@ -20,6 +20,7 @@ export const ACH_PROGRESS = { done: 'مكتمل', ongoing: 'مستمر', planned
 
 export const SKILL_CAT = { dev: 'البرمجة والتطوير', tools: 'الأدوات التقنية', ai: 'الذكاء الاصطناعي', interest: 'مجالات الاهتمام' };
 export const SKILL_LEVEL = {
+  beginner: { label: 'مبتدئ', step: 1 },
   learning: { label: 'أتعلمه حاليًا', step: 1 },
   basic: { label: 'أساسيات', step: 2 },
   practicing: { label: 'أستخدمه في مشاريعي', step: 3 },
@@ -64,3 +65,10 @@ export const COLLECTION_LABEL = {
   pages: 'الصفحات المخصصة', changelog: 'سجل الإصدارات', messages: 'الرسائل',
   settings: 'إعدادات الموقع', menu: 'القوائم', home: 'أقسام الرئيسية', pagesText: 'نصوص الصفحات'
 };
+
+/* 2.03: store, contests, question of the day */
+export const SERVICE_AVAIL = { available: { label: 'متاحة', tone: 'success' }, limited: { label: 'متاحة بعدد محدود', tone: 'warning' }, unavailable: { label: 'غير متاحة حاليًا', tone: 'muted' } };
+export const ORDER_STATUS = { new: { label: 'جديد', tone: 'accent' }, contacted: { label: 'تم التواصل', tone: 'info' }, in_progress: { label: 'قيد التنفيذ', tone: 'warning' }, done: { label: 'مكتمل', tone: 'success' }, cancelled: { label: 'ملغي', tone: 'muted' } };
+export const CONTEST_STATE = { upcoming: { label: 'قادمة', tone: 'info' }, active: { label: 'نشطة', tone: 'success' }, ended: { label: 'منتهية', tone: 'muted' } };
+export const CONTEST_KIND = { internal: 'مسابقة داخلية', external: 'مسابقة خارجية' };
+export const QUESTION_TYPE = { single: 'اختيار واحد', multi: 'اختيار متعدد', truefalse: 'صح أو خطأ', text: 'إجابة قصيرة' };

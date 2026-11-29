@@ -1,19 +1,23 @@
 @charset "UTF-8";
 /* ============================================================
-   فهد مبارك — 2.02 · base.css
-   الهوية الجديدة: زمردي + كهرماني على ورق دافئ، خط Readex Pro، أشكال دائرية ناعمة
+   فهد مبارك — 2.03 · base.css
+   الهوية: زمردي عميق + كهرماني على ورق دافئ، وبنفسجي للأقسام التفاعلية (2.03)، خط Readex Pro
    ============================================================ */
 @font-face{font-family:'Readex Pro';src:url(/fonts/ReadexPro-var.woff2) format('woff2-variations'),url(/fonts/ReadexPro-var.woff2) format('woff2');font-style:normal;font-weight:300 700;font-display:swap}
 
 :root{
   color-scheme:light;
-  --brand:#0e9f7e;
+  --brand:#0c8577;
   --brand-deep:color-mix(in srgb,var(--brand) 78%,#00241b);
   --brand-ink:var(--brand-deep);
   --brand-soft:color-mix(in srgb,var(--brand) 11%,var(--surface));
   --brand-tint:color-mix(in srgb,var(--brand) 18%,transparent);
   --sun:#f0a020; --sun-ink:#9a5d00;
   --sun-soft:color-mix(in srgb,var(--sun) 16%,var(--surface));
+  /* 2.03: the interactive sections (contests, question of the day, what's new) */
+  --play:#6c5ce7; --play-ink:#4b3fc4;
+  --play-soft:color-mix(in srgb,var(--play) 11%,var(--surface));
+  --grad-new:linear-gradient(125deg,var(--brand-deep) 0%,color-mix(in srgb,var(--brand) 55%,var(--play)) 55%,var(--play) 100%);
   --ink:#111513; --text:#222a26; --muted:#5d6760; --muted-2:#8a938c;
   --bg:#f4f2ec; --surface:#fff; --surface-2:#faf9f5; --surface-3:#efece4;
   --line:#e5e1d6; --line-strong:#d3cec0;
@@ -37,6 +41,8 @@
   --brand-soft:color-mix(in srgb,var(--brand) 16%,var(--surface));
   --brand-tint:color-mix(in srgb,var(--brand) 28%,transparent);
   --sun:#ffbf47; --sun-ink:#ffcf73;
+  --play:#8f84ff; --play-ink:#b7afff;
+  --play-soft:color-mix(in srgb,var(--play) 16%,var(--surface));
   --ink:#f0f5f2; --text:#d9e3de; --muted:#9aa8a1; --muted-2:#76847d;
   --bg:#0a0d0c; --surface:#111614; --surface-2:#141a18; --surface-3:#1b2320;
   --line:#222c28; --line-strong:#304039;

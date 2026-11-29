@@ -3,14 +3,17 @@
 import { $, $$, esc, icon, fmtDate, byOrder, byDateDesc, debounce, isEmail, copyText, highlight, matches, fmtNum } from '../core/util.js';
 import { store } from '../core/store.js';
 import { prefs } from '../core/prefs.js';
-import { pageHead, sectionHead, empty, badge, chips, socialLinks, pathFor, projectCard, postCard, workCard, libraryCard } from '../core/components.js';
+import { pageHead, sectionHead, empty, badge, chips, socialLinks, pathFor, projectCard, postCard, workCard, libraryCard, media } from '../core/components.js';
 import { renderMarkdown, paragraphs } from '../core/md.js';
-import { busy, toast, confirmDialog } from '../core/ui.js';
+import { busy, toast, confirmDialog, modal } from '../core/ui.js';
 import { search, groupCounts, TYPES } from '../core/search.js';
 import { router } from '../core/router.js';
 import { visibleMenu } from '../core/layout.js';
 import { STATIC_PAGES } from '../core/seo.js';
 import { SINGLE } from '../core/env.js';
+import { account, api } from '../core/account.js';
+import { SERVICE_AVAIL } from '../core/labels.js';
+import { cleanOrder, whatsappText, waNumber } from '../core/playlogic.js';
 
 const LIMITS = { name: [2, 80], email: [5, 120], subject: [3, 150], message: [10, 3000] };
 
@@ -27,16 +30,103 @@ function validate(data) {
 }
 
 export const views = {
-  services() {
+  services({ query }) {
     const list = store.visible('services', byOrder);
+    const shop = { whatsapp: '', mode: 'both', ...(store.settings.shop || {}) };
+    const wa = waNumber(shop.whatsapp);
+    const priceHTML = (x) => {
+      const after = Number(x.priceAfter), before = Number(x.priceBefore);
+      if (x.priceAfter !== '' && x.priceAfter != null && after >= 0 && !isNaN(after)) {
+        const off = before > after ? Math.round((1 - after / before) * 100) : 0;
+        return `<div class="svc-price"><b>${fmtNum(after)} <small>ر.س</small></b>${off ? `<s>${fmtNum(before)} ر.س</s><span class="badge badge-danger">خصم ${fmtNum(off)}٪</span>` : ''}</div>`;
+      }
+      return x.price ? `<div class="svc-price"><b class="is-text">${esc(x.price)}</b></div>` : '';
+    };
+    const card = (x, i) => {
+      const av = SERVICE_AVAIL[x.availability];
+      const can = x.orderable !== false && x.availability !== 'unavailable' && (wa || shop.mode !== 'whatsapp');
+      const inc = (x.includes || []).filter(Boolean);
+      return `<article class="svc-card${x.availability === 'unavailable' ? ' is-off' : ''}" id="svc-${esc(x.id)}">
+        ${x.image ? `<div class="svc-media">${media(x.image, { seed: x.id, label: x.title })}</div>` : `<div class="service-icon">${icon(x.icon || ['code', 'upload', 'book', 'spark'][i % 4])}</div>`}
+        <div class="svc-body">
+          <div class="svc-head"><h2>${esc(x.title)}</h2>${av ? badge(av.label, av.tone) : ''}</div>
+          ${x.description ? `<p>${esc(x.description)}</p>` : ''}
+          ${priceHTML(x)}
+          ${x.duration ? `<p class="svc-line">${icon('clock')}<span><small>مدة التنفيذ</small>${esc(x.duration)}</span></p>` : ''}
+          ${inc.length ? `<div class="svc-inc"><small>تشمل الخدمة</small><ul>${inc.map((t) => `<li>${icon('check')} ${esc(t)}</li>`).join('')}</ul></div>` : ''}
+        </div>
+        ${can ? `<div class="svc-foot"><button type="button" class="btn btn-primary" data-order="${esc(x.id)}">${icon('send')} اطلب الخدمة</button></div>` : ''}
+      </article>`;
+    };
     return {
-      title: 'خدماتي',
-      description: 'كيف يمكنني مساعدتك: مواقع تعريفية، نشر المواقع، محتوى تعليمي رقمي، وأدوات الذكاء الاصطناعي.',
-      html: `${pageHead({ eyebrow: 'الخدمات', title: 'خدماتي', desc: 'مجالات يمكنني المساعدة فيها بناءً على ما أتقنه وأعمل عليه. لكل طلب تفاصيله؛ تواصل معي لنتفق على ما يناسب.' })}
+      title: 'المتجر والخدمات', noindex: !list.length,
+      description: STATIC_PAGES['/services'].desc,
+      html: `${pageHead({ eyebrow: 'المتجر', title: 'المتجر والخدمات', desc: 'خدمات برمجية أنفّذها بنفسي. اختر الخدمة واطلبها عبر واتساب أو من نموذج الطلب هنا، ونتفق على التفاصيل والسعر حسب حجم مشروعك.' })}
       <section class="section-tight"><div class="container stack-lg">
-        ${list.length ? `<div class="grid grid-2">${list.map((x, i) => `<article class="service-card"><div class="service-icon">${icon(x.icon || ['code', 'upload', 'book', 'spark'][i % 4])}</div><h2 style="font-size:1.2rem;margin-bottom:8px">${esc(x.title)}</h2><p>${esc(x.description)}</p><a class="card-link" href="/contact?subject=${encodeURIComponent(x.title)}">اطلب هذه الخدمة ${icon('arrow-left')}</a></article>`).join('')}</div>` : empty({ title: 'لا توجد خدمات مضافة حاليًا' })}
-        <div class="cta-banner"><div><h2>لديك طلب مختلف؟</h2><p>أخبرني بفكرتك وسأرد عليك بما أستطيع تقديمه بوضوح.</p></div><a class="btn btn-light btn-lg" href="/contact">تواصل معي ${icon('arrow-left')}</a></div>
-      </div></section>`
+        ${list.length ? `<div class="svc-grid">${list.map(card).join('')}</div>` : empty({ title: 'لا توجد خدمات مضافة حاليًا', ic: 'target' })}
+        <div class="cta-banner"><div><h2>لديك طلب مختلف؟</h2><p>أخبرني بفكرتك وسأرد عليك بما أستطيع تقديمه بوضوح.</p></div><div class="actions">${wa && shop.mode !== 'internal' ? `<a class="btn btn-light btn-lg" href="https://wa.me/${wa}" target="_blank" rel="noopener noreferrer" data-native>${icon('message')} واتساب</a>` : ''}<a class="btn btn-light btn-lg" href="/contact">تواصل معي ${icon('arrow-left')}</a></div></div>
+      </div></section>`,
+      async mount(root) {
+        const openOrder = async (id) => {
+          const x = list.find((s) => s.id === id);
+          if (!x) return;
+          await account.load();
+          const internal = account.mode === 'server' && shop.mode !== 'whatsapp';
+          const viaWa = !!wa && shop.mode !== 'internal';
+          if (!internal && !viaWa) { toast('الطلب غير متاح حاليًا. تواصل معي من صفحة التواصل.', 'error'); return; }
+          const u = account.user;
+          const f = (name, label, type, extra = '', req = false) => `<label class="field${type === 'textarea' ? ' full' : ''}"><span>${label}${req ? ' <span class="req" aria-hidden="true">*</span>' : ''}</span>${type === 'textarea' ? `<textarea class="input" name="${name}" rows="5" maxlength="2000" ${extra}></textarea>` : `<input class="input" type="${type}" name="${name}" ${extra}>`}</label>`;
+          modal({
+            title: `طلب خدمة: ${x.title}`, size: 'md', className: 'order-modal',
+            body: `<form class="order-form" data-order-form novalidate>
+              <p class="muted small">${icon('info')} اكتب فكرتك باختصار، وسأتواصل معك لنتفق على التفاصيل والسعر. ${x.price ? `السعر: ${esc(x.price)}.` : ''}</p>
+              <div class="form-grid">
+                ${f('name', 'الاسم', 'text', `maxlength="80" autocomplete="name" value="${esc(u?.name || '')}"`, true)}
+                ${f('phone', 'رقم الجوال', 'tel', 'maxlength="16" autocomplete="tel" dir="ltr" inputmode="tel" placeholder="05xxxxxxxx"')}
+                ${internal ? f('email', 'البريد الإلكتروني', 'email', `maxlength="120" autocomplete="email" dir="ltr" value="${esc(u?.email || '')}"`) : ''}
+                ${f('details', 'تفاصيل الطلب', 'textarea', 'placeholder="ما الذي تحتاجه؟ ومتى؟ وأي روابط أو أمثلة تساعدني على الفهم."', true)}
+              </div>
+              <label class="hp" aria-hidden="true">لا تملأ هذا الحقل<input name="website" tabindex="-1" autocomplete="off"></label>
+              <p class="err" data-err role="alert"></p>
+              <div class="order-ways">
+                ${viaWa ? `<button type="button" class="btn btn-wa" data-way="wa">${icon('message')} إرسال عبر واتساب</button>` : ''}
+                ${internal ? `<button type="button" class="btn btn-primary" data-way="site">${icon('send')} إرسال الطلب من الموقع</button>` : ''}
+              </div>
+              <p class="muted small">${viaWa ? 'واتساب: يُفتح التطبيق والرسالة جاهزة لترسلها بنفسك. ' : ''}${internal ? 'من الموقع: يصل الطلب إلى لوحة التحكم وتتابع حالته من «حسابي» إن كنت مسجلًا.' : ''}</p>
+              ${!internal && account.mode !== 'server' ? '<p class="muted small">نموذج الطلب الداخلي يعمل في الموقع المنشور؛ في هذه النسخة يمكنك الطلب عبر واتساب.</p>' : ''}
+            </form>`,
+            onMount(dlg, m) {
+              const close = () => m.close();
+              const form = $('[data-order-form]', dlg);
+              const err = $('[data-err]', form);
+              const get = () => ({ serviceId: x.id, serviceTitle: x.title, name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email ? form.email.value.trim() : '', details: form.details.value.trim(), website: form.website.value });
+              form.addEventListener('click', (e) => {
+                const b = e.target.closest('[data-way]');
+                if (!b) return;
+                let o;
+                const input = get();
+                try { o = cleanOrder(input); } catch (ex) { err.textContent = ex.message; return; }
+                err.textContent = '';
+                if (b.dataset.way === 'wa') {
+                  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(whatsappText(o))}`, '_blank', 'noopener');
+                  close();
+                  return;
+                }
+                busy(b, async () => {
+                  try {
+                    const r = await api('/api/shop/orders', { method: 'POST', body: { ...o, website: input.website } });
+                    close();
+                    modal({ title: 'وصل طلبك', body: `<div class="order-done">${icon('check')}<p>شكرًا لك! وصل طلبك وسأتواصل معك قريبًا.</p><p class="muted">رقم الطلب: <b dir="ltr">${esc(r.ref)}</b></p>${account.user ? '<p class="muted small">تتابع حالة الطلب من صفحة «حسابي».</p>' : ''}</div>`, actions: [{ label: 'حسنًا', kind: 'btn-primary' }] });
+                  } catch (ex) { err.textContent = ex.message; }
+                });
+              });
+            }
+          });
+        };
+        root.addEventListener('click', (e) => { const b = e.target.closest('[data-order]'); if (b) openOrder(b.dataset.order); });
+        const pre = query.get('order');
+        if (pre && list.some((s) => s.id === pre)) openOrder(pre);
+      }
     };
   },
 

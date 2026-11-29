@@ -1,7 +1,7 @@
-/* admin.js — لوحة التحكم (الإصدار 2.02).
+/* admin.js — لوحة التحكم (الإصدار 2.03).
  * Owner: everything. Editor: limited collections, cannot publish (sends a contribution file).
  * All edits go to the local working copy; nothing reaches visitors until it is published. */
-import { $, $$, esc, icon, uid, clone, debounce, fmtDate, relTime, fmtNum, bytes, nowISO, safeImageRef } from '../core/util.js';
+import { $, $$, esc, icon, uid, clone, debounce, fmtDate, fmtDateTime, relTime, fmtNum, bytes, nowISO, safeImageRef } from '../core/util.js';
 import { store, safeLS, COLLECTIONS } from '../core/store.js';
 import { media } from '../core/media.js';
 import { router } from '../core/router.js';
@@ -16,13 +16,14 @@ import { renderFields, readForm, validate, showErrors, mountWidgets, getPath } f
 import { serverStatus, logout, AUTH_ERRORS, forget, passwordLogin } from './auth.js';
 import { socialButtons, mountSocial, authField, wirePasswordHelpers } from '../core/authui.js';
 import { EXTRA_TABS, navCounts, communityPanel } from './extra.js';
-import { buildPackage, downloadDataOnly, publishDirect, exportBackup, parseImport, restoreMedia, exportContribution, exportSingleHtml } from './publish.js';
+import { PLAY_TABS, PLAY_NAV } from './play-admin.js';
+import { buildPackage, downloadDataOnly, publishDirect, exportBackup, parseImport, restoreMedia, exportContribution, exportSingleHtml, publishNow, contentStatus, restoreVersion, stopPanelVersion } from './publish.js';
 import { SINGLE } from '../core/env.js';
 
 /* admin stylesheet, loaded on first visit only (the single-file build has it inline) */
 if (!SINGLE && !document.querySelector('link[data-admin-css]')) {
   const l = document.createElement('link');
-  l.rel = 'stylesheet'; l.href = '/css/admin.css?v=2.02'; l.dataset.adminCss = '';
+  l.rel = 'stylesheet'; l.href = '/css/admin.css?v=2.03'; l.dataset.adminCss = '';
   document.head.append(l);
 }
 
@@ -40,6 +41,7 @@ const NAV = [
     const key = c === 'pages-custom' ? 'pages' : c;
     return [c, c === 'pages-custom' ? 'صفحات مخصصة' : SCHEMAS[key].label, SCHEMAS[key].icon, EDITOR_COLLECTIONS.includes(key) ? '' : 'owner'];
   }) },
+  { group: 'التفاعل والمتجر', items: PLAY_NAV },
   { group: 'المجتمع', items: [['comments', 'التعليقات', 'message'], ['submissions', 'مقالات الأعضاء', 'send'], ['members', 'الأعضاء', 'users', 'owner']] },
   { group: 'الإدارة', items: [['messages', 'الرسائل', 'mail', 'owner'], ['settings', 'الإعدادات', 'settings', 'owner'], ['data', 'البيانات والنسخ', 'archive', 'owner'], ['security', 'الأمان والدخول', 'shield']] }
 ];
@@ -240,7 +242,7 @@ function draftBanner(root, key, current, apply) {
 }
 
 /* ================= tabs ================= */
-const TABS = { ...EXTRA_TABS };
+const TABS = { ...EXTRA_TABS, ...PLAY_TABS };
 
 /* ---------- dashboard ---------- */
 TABS.dashboard = () => {
@@ -483,12 +485,13 @@ TABS.home = () => {
 /* ---------- menu ---------- */
 TABS.menu = () => {
   let menu = clone(W().menu);
-  const PATHS = [['/', 'الرئيسية'], ...Object.entries({ '/about': 'من أنا', '/cv': 'سيرتي الذاتية', '/skills': 'خبراتي ومهاراتي', '/interests': 'اهتماماتي', '/goals': 'أهدافي المستقبلية', '/learning': 'ماذا أتعلم الآن؟', '/tools': 'أدواتي المفضلة', '/achievements': 'إنجازاتي', '/projects': 'مشاريعي', '/works': 'أعمالي', '/initiatives': 'مبادراتي', '/certificates': 'شهاداتي ودوراتي', '/gallery': 'معرض الصور', '/articles': 'مقالاتي', '/blog': 'مدونتي', '/news': 'أخباري', '/library': 'مكتبتي الرقمية', '/tech': 'التقنية والبرمجة', '/ai': 'الذكاء الاصطناعي', '/cybersecurity': 'الأمن السيبراني', '/services': 'خدماتي', '/contact': 'تواصل معي', '/faq': 'الأسئلة الشائعة', '/versions': 'إصدارات الموقع', '/about-site': 'حول الموقع' }), ...live('pages').map((p) => [`/p/${p.slug}`, p.title])];
+  const PATHS = [['/', 'الرئيسية'], ...Object.entries({ '/about': 'من أنا', '/cv': 'سيرتي الذاتية', '/skills': 'خبراتي ومهاراتي', '/interests': 'اهتماماتي', '/goals': 'أهدافي المستقبلية', '/learning': 'ماذا أتعلم الآن؟', '/tools': 'أدواتي المفضلة', '/achievements': 'إنجازاتي', '/projects': 'مشاريعي', '/works': 'أعمالي', '/initiatives': 'مبادراتي', '/certificates': 'شهاداتي ودوراتي', '/gallery': 'معرض الصور', '/articles': 'مقالاتي', '/blog': 'مدونتي', '/news': 'أخباري', '/library': 'مكتبتي الرقمية', '/tech': 'التقنية والبرمجة', '/ai': 'الذكاء الاصطناعي', '/cybersecurity': 'الأمن السيبراني', '/services': 'المتجر والخدمات', '/contests': 'المسابقات', '/daily': 'سؤال اليوم', '/contact': 'تواصل معي', '/faq': 'الأسئلة الشائعة', '/versions': 'إصدارات الموقع', '/about-site': 'حول الموقع' }), ...live('pages').map((p) => [`/p/${p.slug}`, p.title])];
   const row = (m, gi, ci, n) => `<li class="adm-menu-row${m.visible === false ? ' is-off' : ''}" data-g="${gi}"${ci != null ? ` data-c="${ci}"` : ''}>
     <label class="switch"><input type="checkbox" data-vis${m.visible !== false ? ' checked' : ''} aria-label="إظهار"><span class="switch-ui"></span></label>
     ${icon(m.icon || PATH_ICON[m.path] || GROUP_ICON[m.id] || 'compass')}
     <input class="input input-sm" data-label value="${esc(m.label)}" aria-label="اسم العنصر">
     <span class="muted small adm-path" dir="ltr">${m.children ? 'مجموعة' : esc(m.path || '')}</span>
+    <button type="button" class="chip chip-xs${m.isNew ? ' is-active' : ''}" data-isnew aria-pressed="${!!m.isNew}" title="شارة «جديد» تظهر بجانب العنصر أثناء فترة رسالة التحديث">جديد</button>
     <span class="adm-row-tools">
       ${ci != null ? `<select class="input input-sm" data-move-to aria-label="نقل إلى مجموعة"><option value="">نقل إلى…</option>${menu.map((g, k) => g.children && k !== gi ? `<option value="${k}">${esc(g.label)}</option>` : '').join('')}<option value="top">القائمة الرئيسية</option></select>` : ''}
       <button type="button" class="icon-btn" data-mv="-1" aria-label="لأعلى"${n.first ? ' disabled' : ''}>${icon('chevron-up')}</button>
@@ -524,6 +527,7 @@ TABS.menu = () => {
       tree.addEventListener('click', async (e) => {
         const li = e.target.closest('li[data-g]'); if (!li) return;
         const { arr, i, item } = at(li);
+        if (e.target.closest('[data-isnew]')) { item.isNew = !item.isNew; if (!item.isNew) delete item.isNew; draw(); form.dispatchEvent(new Event('input')); return; }
         const mv = e.target.closest('[data-mv]');
         if (mv) { const j = i + Number(mv.dataset.mv); if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; draw(); form.dispatchEvent(new Event('input')); }
         if (e.target.closest('[data-rm]')) {
@@ -609,6 +613,7 @@ TABS.socials = () => {
       box.addEventListener('change', onEdit);
       box.addEventListener('click', (e) => {
         const r = e.target.closest('[data-i]'); if (!r) return; const i = Number(r.dataset.i);
+        if (e.target.closest('[data-isnew]')) { item.isNew = !item.isNew; if (!item.isNew) delete item.isNew; draw(); form.dispatchEvent(new Event('input')); return; }
         const mv = e.target.closest('[data-mv]');
         if (mv) { const j = i + Number(mv.dataset.mv); if (j >= 0 && j < rows.length) { [rows[i], rows[j]] = [rows[j], rows[i]]; draw(); form.dispatchEvent(new Event('input')); } }
         if (e.target.closest('[data-rm]')) { rows.splice(i, 1); draw(); form.dispatchEvent(new Event('input')); }
@@ -785,6 +790,7 @@ async function importContribution(p) {
 TABS.publish = (ctx) => {
   const diff = store.diff(), stale = store.isStale();
   const direct = ctx.st.mode === 'server' && ctx.st.features?.publish;
+  const oneClick = ctx.st.mode === 'server';
   return {
     html: `${head('النشر', SINGLE ? 'نزّل نسخة محدّثة من ملف الموقع تتضمن تعديلاتك.' : 'انقل تعديلاتك من هذا الجهاز إلى الموقع المنشور.')}
       ${stale ? `<section class="panel adm-danger"><h2>${icon('alert')} الموقع المنشور تغيّر</h2><p>نُشرت نسخة أحدث من الموقع بعد بدء تعديلاتك (ربما من جهاز آخر). النشر الآن سيستبدلها بنسختك.</p><div class="actions"><button type="button" class="btn btn-outline" data-keep>الإبقاء على نسختي</button><button type="button" class="btn btn-danger" data-adopt>اعتماد النسخة المنشورة (تجاهل تعديلاتي)</button></div></section>` : ''}
@@ -799,19 +805,62 @@ TABS.publish = (ctx) => {
             <li>للنشر على الإنترنت: من Netlify › Deploys اسحب مجلدًا فيه الملف باسم <code>index.html</code> وأفلته.</li>
             <li>إن كنت تستخدم النسخة متعددة الملفات من GitHub: استخدم «ملف البيانات فقط» وضعه في <code>data/site.json</code>.</li>
           </ol></details></section>` : ''}
-      ${direct ? `<section class="panel adm-publish"><h2>${icon('upload')} النشر المباشر</h2><p class="muted small">يحفظ التغييرات في مستودع GitHub، فيعيد Netlify بناء الموقع خلال دقيقة تقريبًا.</p>
+      ${oneClick ? `<section class="panel adm-publish adm-oneclick"><h2>${icon('upload')} النشر بنقرة واحدة</h2>
+          <p class="muted small">تُحفظ تعديلاتك وصورك في تخزين الموقع نفسه (Netlify Blobs)، وتظهر للزوار فورًا دون GitHub أو مفاتيح. نسخك السابقة محفوظة ويمكن استعادتها.</p>
+          <div class="actions" style="margin-top:12px"><button type="button" class="btn btn-primary btn-lg" data-oneclick${diff.length || stale ? '' : ' disabled'}>${icon('upload')} نشر الآن</button></div>
+          <div data-oneclick-status aria-live="polite"></div>
+          <details class="adm-howto" data-versions><summary>النسخ المنشورة السابقة</summary><div data-versions-list><p class="muted small">…</p></div></details></section>` : ''}
+      ${direct ? `<section class="panel adm-publish"><h2>${icon('upload')} ${oneClick ? 'أو: ' : ''}النشر عبر GitHub</h2><p class="muted small">يحفظ التغييرات في مستودع GitHub، فيعيد Netlify بناء الموقع خلال دقيقة تقريبًا.</p>
           <label class="field"><span>وصف التحديث (اختياري)</span><input class="input" data-msg placeholder="مثال: إضافة مشروع جديد"></label>
-          <div class="actions" style="margin-top:12px"><button type="button" class="btn btn-primary btn-lg" data-direct${diff.length ? '' : ' disabled'}>${icon('upload')} نشر الآن</button></div><div data-direct-status aria-live="polite"></div></section>` : ''}
-      ${SINGLE ? '' : `<section class="panel"><h2>${icon('download')} ${direct ? 'أو: ' : ''}حزمة الموقع الكاملة (ZIP)</h2>
+          <div class="actions" style="margin-top:12px"><button type="button" class="btn ${oneClick ? 'btn-outline' : 'btn-primary btn-lg'}" data-direct${diff.length ? '' : ' disabled'}>${icon('upload')} نشر الآن</button></div><div data-direct-status aria-live="polite"></div></section>` : ''}
+      ${SINGLE ? '' : `<section class="panel"><h2>${icon('download')} ${direct || oneClick ? 'أو: ' : ''}حزمة الموقع الكاملة (ZIP)</h2>
         <p class="muted small">ملف واحد فيه الموقع كاملًا بتعديلاتك وصورك، جاهز للرفع على Netlify.</p>
-        <div class="actions"><button type="button" class="btn ${direct ? 'btn-outline' : 'btn-primary btn-lg'}" data-zip>${icon('download')} تنزيل حزمة الموقع</button><button type="button" class="btn btn-ghost" data-json>${icon('file')} ملف البيانات فقط (site.json)</button></div>
+        <div class="actions"><button type="button" class="btn ${direct || oneClick ? 'btn-outline' : 'btn-primary btn-lg'}" data-zip>${icon('download')} تنزيل حزمة الموقع</button><button type="button" class="btn btn-ghost" data-json>${icon('file')} ملف البيانات فقط (site.json)</button></div>
         <div data-zip-status aria-live="polite"></div>
         <details class="adm-howto"><summary>كيف أرفع الحزمة؟</summary><ol>
           <li><b>إذا كان الموقع مربوطًا بـ GitHub:</b> فك الضغط وارفع الملفات المتغيرة (data/site.json ومجلد media/uploads) إلى المستودع، وسينشر Netlify تلقائيًا.</li>
           <li><b>إذا كنت تنشر يدويًا:</b> من Netlify › Deploys اسحب المجلد بعد فك الضغط وأفلته. ملاحظة: الرفع اليدوي لا يشغّل الدوال، فيتوقف تسجيل الدخول عبر Google وGitHub.</li>
         </ol></details></section>`}`,
     mount(root) {
+      const vbox = $('[data-versions-list]', root);
+      const versions = async () => {
+        if (!vbox) return;
+        try {
+          const v = await contentStatus();
+          vbox.innerHTML = `${v.rev ? `<p class="small">${icon('check')} المنشور الآن من اللوحة: <b>${esc(fmtDateTime(v.publishedAt))}</b>${v.by ? ` · ${esc(v.by)}` : ''}</p>` : '<p class="muted small">لم يُنشر شيء من اللوحة بعد؛ الزوار يرون ملف النشر الأصلي.</p>'}
+            ${v.history.length ? `<ul class="adm-versions">${v.history.map((h) => `<li><span>${esc(fmtDateTime(h.publishedAt))}${h.by ? ` · ${esc(h.by)}` : ''}</span><button type="button" class="btn btn-ghost btn-sm" data-restore="${esc(h.rev)}">${icon('refresh')} استعادة</button></li>`).join('')}</ul>` : ''}
+            ${v.rev ? `<button type="button" class="btn btn-ghost btn-sm danger" data-stop>${icon('close')} إيقاف نسخة اللوحة والعودة لملف النشر</button>` : ''}
+            <p class="muted small">${v.rebuild ? 'بعد كل نشر يُعاد بناء صفحات محركات البحث تلقائيًا.' : 'تظهر التعديلات للزوار فورًا. عناوين الصفحات المُعدّة لمحركات البحث تتحدّث مع النشر التالي للموقع على Netlify.'}</p>`;
+        } catch (err) { vbox.innerHTML = `<p class="err small">${esc(err.message)}</p>`; }
+      };
+      $('[data-versions]', root)?.addEventListener('toggle', (e) => { if (e.target.open) versions(); });
       root.addEventListener('click', async (e) => {
+        const oc = e.target.closest('[data-oneclick]');
+        if (oc) {
+          if (!(await confirmDialog({ title: 'النشر الآن', message: 'ستظهر تعديلاتك لكل الزوار فورًا. تبقى النسخة الحالية محفوظة ويمكنك استعادتها.', confirmLabel: 'نشر' }))) return;
+          busy(oc, async () => {
+            const st = $('[data-oneclick-status]', root);
+            try {
+              const r = await publishNow((m) => { st.innerHTML = `<p class="muted small">${esc(m)}</p>`; });
+              st.innerHTML = `<div class="form-status ok">${icon('check')}<span>تم النشر! التعديلات ظاهرة للزوار الآن${r.uploaded ? ` (رُفع ${fmtNum(r.uploaded)} ملف)` : ''}.</span></div>${r.missing ? `<div class="form-status err">${icon('alert')}<span>${fmtNum(r.missing)} من الصور غير موجودة على هذا الجهاز فلم تُرفع؛ أعد رفعها من العنصر نفسه ثم انشر.</span></div>` : ''}`;
+              toast('تم النشر.');
+              setTimeout(() => router.refresh(), 1200);
+            } catch (err) { st.innerHTML = `<div class="form-status err">${icon('alert')}<span>تعذر النشر: ${esc(err.message)}</span></div>`; }
+          });
+          return;
+        }
+        const rs = e.target.closest('[data-restore]');
+        if (rs) {
+          if (!(await confirmDialog({ title: 'استعادة نسخة سابقة', message: 'ستصبح هذه النسخة هي المنشورة للزوار الآن، وتُحفظ النسخة الحالية في السجل. تعديلاتك غير المنشورة على هذا الجهاز لا تتأثر.', confirmLabel: 'استعادة' }))) return;
+          busy(rs, async () => { try { await restoreVersion(rs.dataset.restore); toast('استُعيدت النسخة. حدّث الصفحة لتراها.'); versions(); } catch (err) { toast(err.message, 'error'); } });
+          return;
+        }
+        const sp = e.target.closest('[data-stop]');
+        if (sp) {
+          if (!(await confirmDialog({ title: 'العودة لملف النشر', message: 'سيرى الزوار محتوى ملف النشر الأصلي (data/site.json) بدل نسخة اللوحة. تبقى نسخة اللوحة في السجل ويمكن استعادتها.', confirmLabel: 'متابعة', danger: true }))) return;
+          busy(sp, async () => { try { await stopPanelVersion(); toast('عاد الموقع إلى ملف النشر.'); versions(); } catch (err) { toast(err.message, 'error'); } });
+          return;
+        }
         if (e.target.closest('[data-keep]')) { store.keepWorkAsBase(); toast('ستُعتمد نسختك عند النشر.'); router.refresh(); }
         if (e.target.closest('[data-adopt]')) {
           if (!(await confirmDialog({ title: 'اعتماد النسخة المنشورة', message: 'ستُستبدل تعديلاتك على هذا الجهاز بالنسخة المنشورة. تُحفظ نقطة استعادة أولًا.', confirmLabel: 'اعتماد', danger: true }))) return;

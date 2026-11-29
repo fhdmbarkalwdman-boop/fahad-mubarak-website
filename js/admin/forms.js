@@ -63,7 +63,7 @@ function control(f, v, ctx) {
     case 'date':
       return `<div class="date-row"><input class="input" type="date" id="${id}" name="${esc(f.name)}" value="${esc(/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : '')}"${req} dir="ltr"><button type="button" class="btn btn-ghost btn-sm" data-date-today="${esc(f.name)}">اليوم</button><button type="button" class="btn btn-ghost btn-sm" data-date-clear="${esc(f.name)}">مسح</button></div>`;
     case 'color':
-      return `<div class="color-row"><input class="input" type="color" id="${id}" name="${esc(f.name)}" value="${esc(/^#[0-9a-f]{6}$/i.test(v || '') ? v : '#0e9f7e')}"><div class="swatches">${['#0e9f7e', '#2458ef', '#7c3aed', '#e0457b', '#ea580c', '#0f766e', '#334155'].map((c) => `<button type="button" class="swatch" style="background:${c}" data-swatch="${c}" aria-label="${c}"></button>`).join('')}</div></div>`;
+      return `<div class="color-row"><input class="input" type="color" id="${id}" name="${esc(f.name)}" value="${esc(/^#[0-9a-f]{6}$/i.test(v || '') ? v : '#0c8577')}"><div class="swatches">${['#0c8577', '#0e9f7e', '#2458ef', '#7c3aed', '#e0457b', '#ea580c', '#0f766e', '#334155'].map((c) => `<button type="button" class="swatch" style="background:${c}" data-swatch="${c}" aria-label="${c}"></button>`).join('')}</div></div>`;
     case 'url':
       return `<input class="input" type="text" inputmode="url" id="${id}" name="${esc(f.name)}" value="${esc(v ?? '')}" dir="ltr" placeholder="${f.allowPath ? 'https://… أو /projects/…' : 'https://…'}"${req}>`;
     case 'slug':
@@ -137,10 +137,12 @@ export function validate(fields, values, { collection, id } = {}) {
     const v = getPath(values, f.name);
     const empty = v == null || v === '' || (Array.isArray(v) && !v.length);
     if (f.required && empty) { errors[f.name] = 'هذا الحقل مطلوب.'; continue; }
+    if (f.requiredOnPublish && empty && values.status === 'published') { errors[f.name] = 'مطلوب قبل النشر (يمكنك حفظه مسودة).'; continue; }
     if (empty) continue;
     if (f.max && typeof v === 'string' && v.length > f.max) errors[f.name] = `الحد الأقصى ${f.max} حرف.`;
     if (f.type === 'url' && !safeUrl(v, { allowRelative: !!f.allowPath })) errors[f.name] = f.allowPath ? 'اكتب رابطًا يبدأ بـ https:// أو مسارًا داخليًا يبدأ بـ /' : 'اكتب رابطًا كاملًا يبدأ بـ https://';
     if (f.type === 'date' && !/^\d{4}-\d{2}-\d{2}$/.test(v)) errors[f.name] = 'تاريخ غير صالح.';
+    if (f.numeric && !/^\d{1,9}(\.\d{1,2})?$/.test(String(v).trim())) errors[f.name] = 'اكتب رقمًا فقط (مثل 150).';
     if (f.type === 'slug') {
       if (!validSlug(v)) errors[f.name] = 'استخدم أحرفًا إنجليزية صغيرة وأرقامًا وشرطات فقط، مثل: my-project';
       else if (collection && store.col(collection, store.ensureWork()).some((x) => x.slug === v && String(x.id) !== String(id) && !x.deletedAt)) errors[f.name] = 'هذا الرابط مستخدم في عنصر آخر.';

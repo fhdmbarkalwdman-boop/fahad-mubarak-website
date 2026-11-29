@@ -1,6 +1,7 @@
 /* publish.js — getting the working copy onto the live site, plus backups.
+ *   publishNow()     one click: content + new uploads to the site's own storage (Netlify Blobs) — live at once
  *   buildPackage()   complete site folder as a ZIP (works with any Netlify deploy method)
- *   publishDirect()  one commit to the GitHub repo through /api/publish (Netlify rebuilds itself)
+ *   publishDirect()  one commit to the GitHub repo through /api/publish (needs a GitHub token; optional)
  *   exportSingleHtml() the single-file build: a new copy of this very page with the content inside
  *   backup / restore full JSON backups with every uploaded image embedded */
 import { store, mediaKeys, normalize } from '../core/store.js';
@@ -54,7 +55,7 @@ export async function buildPackage(onProgress = () => {}) {
   zip.add('data/files.json', JSON.stringify({ ...manifest, generated: nowISO() }, null, 1));
   onProgress('ضغط الحزمة…');
   const blob = zip.blob();
-  downloadBlob(`fahad-mubarak-site-${data.settings.version || '2.02'}-${stamp()}.zip`, blob);
+  downloadBlob(`fahad-mubarak-site-${data.settings.version || '2.03'}-${stamp()}.zip`, blob);
   store.markExported(data.meta.updatedAt);
   return { files: zip.files.length, size: blob.size };
 }
@@ -89,7 +90,7 @@ export async function exportSingleHtml() {
   };
   const html = shell.replace(/\{\{([A-Z]+)\}\}/g, (m, k) => (k in values ? values[k] : m));
   const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-  downloadBlob(`fahad-mubarak-${data.settings.version || '2.02'}-${stamp()}.html`, blob);
+  downloadBlob(`fahad-mubarak-${data.settings.version || '2.03'}-${stamp()}.html`, blob);
   store.markExported(data.meta.updatedAt);
   return { size: blob.size, media: Object.keys(assets).length, missing };
 }
@@ -99,6 +100,54 @@ export function downloadDataOnly() {
   downloadText('site.json', JSON.stringify(data, null, 1));
   return data;
 }
+
+/* ---------- one-click publish (Netlify Blobs through /api/content) ---------- */
+async function cjson(path, { method = 'GET', body, raw, type } = {}) {
+  const res = await fetch(path, {
+    method, credentials: 'same-origin', cache: 'no-store',
+    headers: { 'X-Requested-With': 'fm', Accept: 'application/json', ...(raw ? { 'Content-Type': type || 'application/octet-stream' } : body ? { 'Content-Type': 'application/json' } : {}) },
+    body: raw || (body ? JSON.stringify(body) : undefined)
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(j.message || `HTTP ${res.status}`); e.status = res.status; e.code = j.error; throw e; }
+  return j;
+}
+/** an uploaded file (idb:<key>) → stored on the site → its public address */
+export async function uploadToSite(ref) {
+  const key = String(ref || '').replace(/^idb:/, '');
+  const rec = await media.get(key);
+  if (!rec) throw new Error('الملف غير موجود على هذا الجهاز؛ ارفعه من جديد.');
+  const r = await cjson('/api/content/media?key=' + encodeURIComponent(key), { method: 'POST', raw: rec.blob, type: rec.type });
+  return r.url;
+}
+/** for data kept on the server (contests, questions): local images become site addresses */
+export async function serverImage(ref) {
+  return /^idb:/.test(ref || '') ? uploadToSite(ref) : (ref || '');
+}
+export const contentStatus = () => cjson('/api/content/status');
+export async function publishNow(onProgress = () => {}) {
+  const data = store.exportPublishable();
+  onProgress('التحقق من الملفات المرفوعة…');
+  const { keys } = await cjson('/api/content/media');
+  const have = new Set(keys);
+  const need = [...uploadPaths(data)].filter((k) => !have.has(k));
+  let n = 0, missing = 0;
+  for (const key of need) {
+    onProgress(`رفع الصور والملفات ${++n}/${need.length}…`);
+    try { await uploadToSite('idb:' + key); }
+    catch (e) { if (/غير موجود/.test(e.message)) missing++; else throw e; }
+  }
+  onProgress('نشر المحتوى…');
+  const r = await cjson('/api/content/publish', { method: 'POST', body: { siteJson: JSON.stringify(data), expectRev: store.publishedRev } });
+  data.meta = { ...data.meta, updatedAt: r.updatedAt, rev: r.rev };
+  store.setPublished(data, r.rev);
+  return { ...r, uploaded: need.length - missing, missing };
+}
+export async function restoreVersion(rev) {
+  const r = await cjson('/api/content/restore', { method: 'POST', body: { rev } });
+  return r;
+}
+export const stopPanelVersion = () => cjson('/api/content', { method: 'DELETE' });
 
 /* ---------- direct publish (GitHub commit through the Netlify Function) ---------- */
 const api = async (path, body) => {
@@ -148,7 +197,7 @@ export async function exportBackup({ withMedia = true } = {}) {
       if (rec) embedded[key] = { name: rec.name, type: rec.type, data: await media.toDataURL('idb:' + key) };
     }
   }
-  const payload = { kind: 'fahad-mubarak-backup', version: '2.02', exportedAt: nowISO(), data: work, media: embedded };
+  const payload = { kind: 'fahad-mubarak-backup', version: '2.03', exportedAt: nowISO(), data: work, media: embedded };
   downloadText(`fahad-mubarak-backup-${stamp()}.json`, JSON.stringify(payload));
   return { media: Object.keys(embedded).length };
 }

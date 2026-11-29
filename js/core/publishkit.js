@@ -1,7 +1,7 @@
 /* publishkit.js — the files derived from the content (per-page HTML shells, 404, sitemap, robots,
  * web manifest). Shared by the build script and the admin "publish package", so both always produce
  * the same thing. Environment-agnostic (no DOM). */
-import { applyShell, metaForPath, allPaths, sitemapXML, feedXML, STATIC_PAGES } from './seo.js';
+import { applyShell, metaForPath, allPaths, sitemapXML, feedXML, robotsTXT, STATIC_PAGES } from './seo.js';
 
 const routeFile = (path) => (path === '/' ? 'index.html' : path.replace(/^\//, '') + '/index.html');
 
@@ -16,11 +16,10 @@ export function generatedFiles(data, template) {
   out['404.html'] = applyShell(template, { path: '/404', title: 'الصفحة غير موجودة', description: 'الصفحة التي تبحث عنها غير موجودة.', noindex: true }, data);
   out['sitemap.xml'] = sitemapXML(data, data.meta?.updatedAt);
   out['feed.xml'] = feedXML(data, data.meta?.updatedAt);
-  const base = (data.settings.siteUrl || '').replace(/\/$/, '');
-  out['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /write\nDisallow: /api/\n${base ? `\nSitemap: ${base}/sitemap.xml\n` : ''}`;
+  out['robots.txt'] = robotsTXT(data);
   out['site.webmanifest'] = JSON.stringify({
     name: data.settings.siteName, short_name: data.settings.siteName, lang: 'ar', dir: 'rtl', start_url: '/', display: 'standalone',
-    background_color: '#0a0d0c', theme_color: '#0e9f7e', description: data.settings.seoDescription,
+    background_color: '#0a0d0c', theme_color: data.settings.primary || '#0c8577', description: data.settings.seoDescription,
     icons: [{ src: '/media/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/media/img/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }]
   }, null, 2);
   return out;

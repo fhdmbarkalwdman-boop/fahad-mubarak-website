@@ -11,7 +11,7 @@ import { modal, confirmDialog, toast, busy } from '../core/ui.js';
 import { badge } from '../core/components.js';
 import { renderMarkdown } from '../core/md.js';
 import { avatarHTML, logoMark, visibleMenu } from '../core/layout.js';
-import { metaForPath, allPaths, pageTitle, STATIC_PAGES } from '../core/seo.js';
+import { metaForPath, allPaths, pageTitle, STATIC_PAGES, verificationCodes } from '../core/seo.js';
 import { router } from '../core/router.js';
 import { changePassword, logout } from './auth.js';
 import { SINGLE, assetURL } from '../core/env.js';
@@ -130,7 +130,7 @@ EXTRA_TABS.seo = ({ query }) => {
         <section class="panel"><h2>${icon('settings')} إعدادات محركات البحث</h2>
           <form data-seo-settings class="stack" novalidate>
             <label class="field"><span>عنوان الموقع (للروابط الكاملة وخريطة الموقع)</span><input class="input" name="siteUrl" dir="ltr" inputmode="url" value="${esc(d0.settings.siteUrl || '')}" placeholder="https://alshanar01.sa"></label>
-            <label class="field"><span>رمز التحقق من Google Search Console</span><input class="input" name="googleVerification" dir="ltr" value="${esc(d0.settings.googleVerification || '')}" placeholder="مثل zcwF5Vny…"><small class="hint">من Search Console › إضافة موقع › «علامة HTML»: انسخ قيمة content فقط.</small></label>
+            <label class="field"><span>رموز التحقق من Google Search Console</span><textarea class="input" name="googleVerification" dir="ltr" rows="2" placeholder='&lt;meta name="google-site-verification" content="…" /&gt;'>${esc(verificationCodes(d0.settings.googleVerification).join('\n'))}</textarea><small class="hint">من Search Console › «علامة HTML»: الصق الوسم كاملًا أو قيمة content فقط. يمكن إضافة أكثر من رمز (سطر لكل رمز)؛ تُضاف كما هي داخل &lt;head&gt; في كل الصفحات.</small></label>
             <label class="field"><span>صورة المشاركة الافتراضية</span><input class="input" name="ogImage" dir="ltr" value="${esc(d0.settings.ogImage || '')}" placeholder="/media/img/og-image.jpg"></label>
             <div class="actions"><button class="btn btn-primary" type="submit">${icon('save')} حفظ</button></div>
           </form></section>
@@ -245,11 +245,11 @@ EXTRA_TABS.seo = ({ query }) => {
       $('[data-seo-settings]', root).addEventListener('submit', (e) => {
         e.preventDefault();
         const f = e.currentTarget;
-        const url = f.siteUrl.value.trim().replace(/\/$/, ''), code = f.googleVerification.value.trim().replace(/^.*content=["']?([\w-]+).*$/, '$1');
+        const url = f.siteUrl.value.trim().replace(/\/$/, ''), raw = f.googleVerification.value.trim(), codes = verificationCodes(raw);
         if (url && !/^https:\/\/[\w.-]+\.[a-z]{2,}$/i.test(url)) { toast('عنوان الموقع يجب أن يبدأ بـ https:// دون مسار.', 'error'); return; }
-        if (code && !/^[\w-]{10,100}$/.test(code)) { toast('رمز التحقق غير صحيح؛ انسخ قيمة content فقط.', 'error'); return; }
-        store.setSettings({ siteUrl: url, googleVerification: code, ogImage: f.ogImage.value.trim() });
-        f.googleVerification.value = code;
+        if (raw && !codes.length) { toast('رمز التحقق غير صحيح؛ الصق وسم meta كاملًا أو قيمة content.', 'error'); return; }
+        store.setSettings({ siteUrl: url, googleVerification: codes.join(' '), ogImage: f.ogImage.value.trim() });
+        f.googleVerification.value = codes.join('\n');
         toast('حُفظت الإعدادات. تظهر بعد النشر.');
         update(); tools();
       });

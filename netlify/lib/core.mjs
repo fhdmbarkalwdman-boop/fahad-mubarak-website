@@ -95,7 +95,7 @@ export function cookie(name, value, { maxAge, path = '/', httpOnly = true, sameS
 }
 const NO_STORE = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 export function json(data, status = 200, headers = {}) {
-  const h = new Headers({ 'Content-Type': 'application/json; charset=utf-8', ...NO_STORE });
+  const h = new Headers({ 'Content-Type': 'application/json; charset=utf-8', 'X-Robots-Tag': 'noindex', ...NO_STORE });
   Object.entries(headers).forEach(([k, v]) => (Array.isArray(v) ? v.forEach((x) => h.append(k, x)) : h.set(k, v)));
   return new Response(JSON.stringify(data), { status, headers: h });
 }

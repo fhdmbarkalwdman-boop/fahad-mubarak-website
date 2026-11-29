@@ -120,11 +120,12 @@ export const views = {
           </aside>
           <div class="account-main">
             <section class="panel" id="notifications"><div class="panel-head"><h2>${icon('bolt')} الإشعارات ${unread ? `<span class="count-pill">${fmtNum(unread)}</span>` : ''}</h2>${unread ? '<button type="button" class="link-btn" data-read>تحديد الكل كمقروء</button>' : ''}</div>
-              ${data.notifications.length ? `<ul class="notif-list">${data.notifications.map((n) => `<li class="${n.read ? '' : 'is-unread'}">${icon(n.kind === 'reply' ? 'message' : n.kind === 'submission' ? 'edit' : 'check')}<span>${n.link ? `<a href="${esc(n.link)}">${esc(n.text)}</a>` : esc(n.text)}<small>${esc(relTime(n.at))}</small></span></li>`).join('')}</ul>` : `<p class="muted">لا توجد إشعارات بعد. ستصلك هنا الردود على تعليقاتك ونتائج مراجعة مقالاتك.</p>`}
+              ${data.notifications.length ? `<ul class="notif-list">${data.notifications.map((n) => `<li class="${n.read ? '' : 'is-unread'}">${icon(n.kind === 'reply' ? 'message' : n.kind === 'submission' ? 'edit' : n.kind === 'win' ? 'award' : n.kind === 'order' ? 'target' : 'check')}<span>${n.link ? `<a href="${esc(n.link)}">${esc(n.text)}</a>` : esc(n.text)}<small>${esc(relTime(n.at))}</small></span></li>`).join('')}</ul>` : `<p class="muted">لا توجد إشعارات بعد. ستصلك هنا الردود على تعليقاتك ونتائج مراجعة مقالاتك.</p>`}
             </section>
             <section class="panel"><div class="panel-head"><h2>${icon('edit')} مقالاتي</h2><a class="link-btn" href="/write">${icon('plus')} مقال جديد</a></div>
               ${data.submissions.length ? `<ul class="mine-list">${data.submissions.map((s) => `<li><span><b>${esc(s.title)}</b><small>أُرسل ${esc(relTime(s.at))}${s.note ? ` · ملاحظة: ${esc(s.note)}` : ''}</small></span>${badge(...(SUB[s.status] || SUB.pending))}${s.status === 'approved' && s.postSlug ? `<a class="link-btn" href="/articles/${esc(s.postSlug)}">عرض</a>` : ''}</li>`).join('')}</ul>` : `<p class="muted">لم ترسل مقالات بعد. لديك فكرة تستحق المشاركة؟ <a href="/write">اكتبها الآن</a>.</p>`}
             </section>
+            <section class="panel" id="orders" data-my-orders hidden><div class="panel-head"><h2>${icon('target')} طلباتي</h2><a class="link-btn" href="/services">${icon('plus')} طلب خدمة</a></div><div data-orders-list></div></section>
             <section class="panel"><h2>${icon('message')} تعليقاتي</h2>
               ${data.comments.length ? `<ul class="mine-list">${data.comments.map((c) => `<li><span><a href="${esc(c.path || '#')}#c-${esc(c.cid)}"><b>${esc(c.title || 'تعليق')}</b></a><small>${esc(c.excerpt)} · ${esc(relTime(c.at))}</small></span>${badge(...(CST[c.status] || CST.pending))}</li>`).join('')}</ul>` : '<p class="muted">لم تعلّق بعد.</p>'}
             </section>
@@ -173,6 +174,14 @@ export const views = {
             try { const r = await api('/api/account', { method: 'POST', body: { name } }); account.setUser(r.user); $('[data-name]', root).textContent = r.user.name; toast('حُفظ الاسم.'); } catch (ex) { toast(ex.message, 'error'); }
           });
         });
+        // «طلباتي»: orders sent from the store's form while signed in (shown when there are any)
+        api('/api/shop/orders').then(({ orders }) => {
+          const sec = $('[data-my-orders]', root);
+          if (!sec || !orders.length) return;
+          const OS = { new: ['جديد', 'accent'], contacted: ['تم التواصل', 'info'], in_progress: ['قيد التنفيذ', 'warning'], done: ['مكتمل', 'success'], cancelled: ['ملغي', 'muted'] };
+          $('[data-orders-list]', sec).innerHTML = `<ul class="mine-list">${orders.map((o) => `<li><span><b>${esc(o.serviceTitle || 'طلب خدمة')}</b><small dir="auto">رقم الطلب <span dir="ltr">#${esc(o.ref)}</span> · ${esc(relTime(o.at))}${o.updatedAt ? ` · آخر تحديث ${esc(relTime(o.updatedAt))}` : ''}</small></span>${badge(...(OS[o.status] || OS.new))}</li>`).join('')}</ul>`;
+          sec.hidden = false;
+        }).catch(() => {});
         // seen: mark as read after a moment on the page
         if (unread) setTimeout(() => { if (root.isConnected) api('/api/account/read', { method: 'POST' }).then(() => account.load({ fresh: true })).catch(() => {}); }, 4000);
       }

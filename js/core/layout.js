@@ -12,6 +12,7 @@ import { socialLinks } from './components.js';
 import { search, groupCounts, TYPES } from './search.js';
 import { router, normalizePath } from './router.js';
 import { here } from './env.js';
+import { newPill, releaseActive } from './announce.js';
 
 const pub = (d, c) => (d.collections[c] || []).filter((x) => x.status === 'published' && !x.deletedAt);
 const COUNTERS = {
@@ -41,9 +42,9 @@ export const PATH_ICON = {
   '/': 'home', '/about': 'user', '/cv': 'file', '/skills': 'code', '/interests': 'heart', '/goals': 'flag', '/learning': 'book', '/tools': 'wrench',
   '/achievements': 'award', '/projects': 'layers', '/works': 'grid', '/initiatives': 'users', '/certificates': 'star', '/gallery': 'image',
   '/articles': 'edit', '/blog': 'message', '/news': 'bolt', '/library': 'archive', '/tech': 'code', '/ai': 'spark', '/cybersecurity': 'shield',
-  '/services': 'target', '/contact': 'mail', '/faq': 'info', '/versions': 'refresh', '/about-site': 'info'
+  '/services': 'target', '/contests': 'award', '/daily': 'message', '/contact': 'mail', '/faq': 'info', '/versions': 'refresh', '/about-site': 'info'
 };
-export const GROUP_ICON = { 'g-me': 'user', 'g-work': 'layers', 'g-content': 'edit', 'g-topics': 'compass' };
+export const GROUP_ICON = { 'g-me': 'user', 'g-work': 'layers', 'g-content': 'edit', 'g-topics': 'compass', 'g-play': 'bolt' };
 const iconFor = (m) => m.icon || PATH_ICON[m.path] || GROUP_ICON[m.id] || 'compass';
 
 /* menu after visibility + auto-hide of empty sections */
@@ -73,7 +74,7 @@ const themeSeg = (cls = '') => {
 
 function navLink(m, cls = 'side-link') {
   const n = countFor(m.path);
-  return `<a class="${cls}" href="${esc(m.path)}" data-path="${esc(m.path)}">${icon(iconFor(m))}<span class="side-text">${esc(m.label)}</span>${n ? `<span class="side-n">${n}</span>` : ''}</a>`;
+  return `<a class="${cls}" href="${esc(m.path)}" data-path="${esc(m.path)}">${icon(iconFor(m))}<span class="side-text">${esc(m.label)}</span>${newPill(m)}${n && !newPill(m) ? `<span class="side-n">${n}</span>` : ''}</a>`;
 }
 
 /* ---------- the visitor's account (sign-in button or avatar) ----------
@@ -110,13 +111,13 @@ function renderSidebar() {
       if (!m.children) return navLink(m);
       const hasActive = m.children.some((c) => isActive(c.path, cur));
       const open = hasActive || groupState[m.id] !== false;
-      return `<details class="side-group" data-group="${esc(m.id)}"${open ? ' open' : ''}><summary>${esc(m.label)}${icon('chevron-down')}</summary><div class="side-items">${m.children.map((c) => navLink(c)).join('')}</div></details>`;
+      return `<details class="side-group" data-group="${esc(m.id)}"${open ? ' open' : ''}><summary>${esc(m.label)}${newPill(m)}${icon('chevron-down')}</summary><div class="side-items">${m.children.map((c) => navLink(c)).join('')}</div></details>`;
     }).join('')}</nav>
     <div class="side-foot">
       <a class="side-cta" href="/contact"><span>${icon('message')}</span><b>لديك فكرة أو سؤال؟</b><small>تواصل معي مباشرة</small></a>
       ${themeSeg('seg-compact')}
       <div class="side-account" data-account-slot="side"></div>
-      <div class="side-meta"><a href="/versions" class="version-pill">v${esc(s.version || '2.02')}</a><a href="/sitemap" class="side-admin">${icon('map')}خريطة الموقع</a></div>
+      <div class="side-meta"><a href="/versions" class="version-pill">v${esc(s.version || '2.03')}</a><a href="/sitemap" class="side-admin">${icon('map')}خريطة الموقع</a></div>
     </div>`;
 }
 
@@ -147,8 +148,9 @@ function renderDrawer() {
     <div class="drawer-account" data-account-slot="drawer"></div>
     <button type="button" class="drawer-search" data-search-open>${icon('search')}<span>ابحث في الموقع…</span></button>
     <nav class="launcher" aria-label="كل الصفحات">
-      ${singles.length ? `<div class="launch-row">${singles.map((m) => `<a class="launch-pill" href="${esc(m.path)}" data-path="${esc(m.path)}" data-drawer-close>${icon(iconFor(m))}${esc(m.label)}</a>`).join('')}</div>` : ''}
-      ${menu.filter((m) => m.children).map((g) => `<section class="launch-group"><h2>${icon(iconFor(g))}${esc(g.label)}</h2><div class="launch-grid">${g.children.map((c) => `<a class="launch-tile" href="${esc(c.path)}" data-path="${esc(c.path)}" data-drawer-close>${icon(iconFor(c))}<span>${esc(c.label)}</span></a>`).join('')}</div></section>`).join('')}
+      ${releaseActive() ? `<a class="launch-release" href="/versions" data-drawer-close>${icon('spark')}<span><b>${esc(s.release.title)}</b><small>اكتشف ما الجديد في الموقع</small></span>${icon('arrow-left')}</a>` : ''}
+      ${singles.length ? `<div class="launch-row">${singles.map((m) => `<a class="launch-pill${m.isNew && releaseActive() ? ' is-new' : ''}" href="${esc(m.path)}" data-path="${esc(m.path)}" data-drawer-close>${icon(iconFor(m))}${esc(m.label)}${newPill(m)}</a>`).join('')}</div>` : ''}
+      ${menu.filter((m) => m.children).map((g) => `<section class="launch-group${g.isNew && releaseActive() ? ' is-new' : ''}"><h2>${icon(iconFor(g))}${esc(g.label)}${newPill(g)}</h2><div class="launch-grid">${g.children.map((c) => `<a class="launch-tile" href="${esc(c.path)}" data-path="${esc(c.path)}" data-drawer-close>${icon(iconFor(c))}<span>${esc(c.label)}</span>${newPill(c)}</a>`).join('')}</div></section>`).join('')}
     </nav>
     <div class="drawer-foot">${themeSeg()}${socialLinks(s.socials, { size: 'socials-sm' })}<div class="drawer-links"><a href="/faq" data-drawer-close>الأسئلة الشائعة</a><a href="/sitemap" data-drawer-close>خريطة الموقع</a><a href="/privacy" data-drawer-close>الخصوصية</a></div></div>`;
 }
@@ -177,7 +179,7 @@ function renderFooter() {
     </div>
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} ${esc(s.fullName || s.siteName)}. جميع الحقوق محفوظة.</span>
-      <span><a href="/versions" class="version-pill">الإصدار ${esc(s.version || '2.02')}</a>${s.versionDate ? ` · آخر تحديث ${esc(fmtDate(s.versionDate))}` : ''}</span>
+      <span><a href="/versions" class="version-pill">الإصدار ${esc(s.version || '2.03')}</a>${s.versionDate ? ` · آخر تحديث ${esc(fmtDate(s.versionDate))}` : ''}</span>
     </div>
   </div>`;
 }
@@ -228,7 +230,7 @@ export function applyFontScale(v = prefs.get('fontScale') || 1) {
 }
 export function applySettings() {
   const s = store.settings;
-  const p = /^#[0-9a-f]{6}$/i.test(s.primary || '') ? s.primary : '#0e9f7e';
+  const p = /^#[0-9a-f]{6}$/i.test(s.primary || '') ? s.primary : '#0c8577';
   const root = document.documentElement.style;
   root.setProperty('--brand', p);
   root.setProperty('--radius-scale', s.radius === 'sharp' ? '0.55' : s.radius === 'round' ? '1.35' : '1');

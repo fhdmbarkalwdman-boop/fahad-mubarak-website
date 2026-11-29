@@ -1,9 +1,11 @@
 /* home.js — the home page. Section order/visibility/titles come from data.home.sections. */
-import { esc, icon, fmtDate, byOrder, byDateDesc, safeImageRef, fmtNum } from '../core/util.js';
+import { $, esc, icon, fmtDate, byOrder, byDateDesc, safeImageRef, fmtNum } from '../core/util.js';
 import { store } from '../core/store.js';
 import { prefs } from '../core/prefs.js';
 import { sectionHead, projectCard, postCard, newsCard, socialLinks, badge, pathFor, stageBadge, progressSteps } from '../core/components.js';
 import { ACH_KIND, SKILL_LEVEL } from '../core/labels.js';
+import { releaseActive } from '../core/announce.js';
+import { account, api } from '../core/account.js';
 
 export function avatar(s, cls = 'avatar') {
   const ref = safeImageRef(s.avatar);
@@ -53,7 +55,34 @@ function hero(s) {
   </div></section>`;
 }
 
+/* «ما الجديد»: the front of the home page while the release window is open */
+function releaseBand(sec, s) {
+  const r = s.release || {};
+  if (!releaseActive(r)) return '';
+  const jarvis = store.get('projects', 'jarvis');
+  const tiles = [
+    ['/contests', 'award', 'المسابقات', 'داخلية بنتائج فورية وفائزين، وخارجية برابط مشاركة'],
+    ['/daily', 'message', 'سؤال اليوم', 'أجب بحسابك وادخل السحب على الفائز'],
+    store.visible('services').length ? ['/services', 'target', 'المتجر والخدمات', 'اطلب خدمتك عبر واتساب أو من الموقع'] : null,
+    jarvis && jarvis.status === 'published' ? [pathFor('projects', jarvis), 'spark', jarvis.title, 'مشروع جديد في قسم المشاريع'] : null
+  ].filter(Boolean);
+  return `<section class="release-band" aria-labelledby="release-band-title"><div class="container">
+    <div class="release-card">
+      <div class="release-copy">
+        <span class="release-kicker">${icon('bolt')} جديد${r.id ? ` · الإصدار ${esc(r.id)}` : ''}</span>
+        <h2 id="release-band-title">${esc(sec.title && sec.title !== 'ما الجديد' ? sec.title : r.title)}</h2>
+        ${r.text ? `<p>${esc(r.text)}</p>` : ''}
+        <div class="actions"><button type="button" class="btn btn-light" data-release-open>${icon('spark')} ما الجديد؟</button><a class="btn btn-ghost-light" href="/versions">سجل الإصدارات</a></div>
+      </div>
+      <div class="release-tiles">${tiles.map(([h, ic, t, d]) => `<a class="release-tile" href="${esc(h)}"><span class="release-tile-ic">${icon(ic)}</span><b>${esc(t)}</b><small>${esc(d)}</small></a>`).join('')}</div>
+    </div>
+  </div></section>`;
+}
+
 const SECTIONS = {
+  release: () => '', // drawn above the hero (releaseBand)
+  /* live: the open question of the day and the running contests (hidden when there are none) */
+  play: (sec) => `<section class="section-tight home-play" data-home-play hidden data-title="${esc(sec.title || 'شارك وتفاعل')}"></section>`,
   about(sec, s) {
     const interests = store.visible('interests', byOrder).slice(0, 6);
     return `<section class="section"><div class="container about-grid">
@@ -106,7 +135,7 @@ const SECTIONS = {
     const list = store.visible('skills', byOrder).filter((x) => x.category !== 'interest').sort((a, b) => (SKILL_LEVEL[b.level]?.step || 0) - (SKILL_LEVEL[a.level]?.step || 0)).slice(0, 14);
     if (!list.length) return '';
     return `<section class="section section-soft"><div class="container">${sectionHead({ eyebrow: 'الخبرات', title: sec.title || 'أبرز المهارات', link: ['/skills', 'كل المهارات'] })}
-      <div class="skill-cloud">${list.map((x) => `<span class="skill-pill">${esc(x.name)}<span class="dots" aria-label="${esc(SKILL_LEVEL[x.level]?.label || '')}">${[1, 2, 3, 4].map((n) => `<i class="${n <= (SKILL_LEVEL[x.level]?.step || 1) ? 'on' : ''}"></i>`).join('')}</span></span>`).join('')}</div></div></section>`;
+      <div class="skill-cloud">${list.map((x) => `<span class="skill-pill">${esc(x.name)}${SKILL_LEVEL[x.level] ? `<span class="dots" aria-label="${esc(SKILL_LEVEL[x.level].label)}">${[1, 2, 3, 4].map((n) => `<i class="${n <= SKILL_LEVEL[x.level].step ? 'on' : ''}"></i>`).join('')}</span>` : ''}</span>`).join('')}</div></div></section>`;
   },
   posts(sec) {
     const list = store.visible('posts').sort(byDateDesc('publishedAt')).slice(0, 3);
@@ -144,12 +173,43 @@ const SECTIONS = {
   }
 };
 
+async function fillPlay(root) {
+  const box = $('[data-home-play]', root);
+  if (!box) return;
+  await account.load();
+  if (!account.live) return;
+  const [daily, contests] = await Promise.all([
+    api('/api/play/daily').then((r) => r.current).catch(() => null),
+    api('/api/play/contests').then((r) => r.contests.filter((c) => c.state !== 'ended').slice(0, 3)).catch(() => [])
+  ]);
+  if (!box.isConnected || (!daily && !contests.length)) return;
+  const CS = { active: ['نشطة', 'success'], upcoming: ['قادمة', 'info'] };
+  box.innerHTML = `<div class="container">${sectionHead({ eyebrow: 'التفاعل', title: box.dataset.title, desc: 'شارك بحسابك؛ النتائج والفائزون يُعلنون هنا.' })}
+    <div class="home-play-grid">
+      ${daily ? `<a class="play-tile play-daily" href="/daily"><span class="play-tile-kicker">${icon('message')} سؤال اليوم</span><b>${esc(daily.text)}</b><span class="play-tile-go">${daily.answered ? `${icon('check')} أجبت عن هذا السؤال` : `أجب الآن ${icon('arrow-left')}`}</span></a>` : ''}
+      ${contests.map((c) => `<a class="play-tile" href="/contests/${encodeURIComponent(c.id)}"><span class="play-tile-kicker">${icon('award')} ${c.kind === 'external' ? 'مسابقة خارجية' : 'مسابقة'} ${badge(...CS[c.state])}</span><b>${esc(c.title)}</b><span class="play-tile-go">${c.state === 'active' ? 'شارك الآن' : 'التفاصيل'} ${icon('arrow-left')}</span></a>`).join('')}
+    </div></div>`;
+  box.hidden = false;
+}
+
 export const views = {
   home() {
     const s = store.settings;
-    const body = store.data.home.sections.filter((x) => x.visible !== false).map((sec) => {
+    const secs = store.data.home.sections.filter((x) => x.visible !== false);
+    const rel = secs.find((x) => x.id === 'release');
+    const body = secs.map((sec) => {
       try { return SECTIONS[sec.id] ? SECTIONS[sec.id](sec, s) : ''; } catch (e) { console.error('[home]', sec.id, e); return ''; }
     }).join('');
-    return { title: '', description: s.seoDescription || s.heroText, html: hero(s) + body };
+    let top = '';
+    try { top = rel ? releaseBand(rel, s) : ''; } catch (e) { console.error('[home] release', e); }
+    return {
+      title: '', description: s.seoDescription || s.heroText, html: top + hero(s) + body,
+      mount(root) {
+        root.addEventListener('click', (e) => {
+          if (e.target.closest('[data-release-open]')) import('../core/announce.js').then(({ releaseModal }) => releaseModal().result.then((v) => { if (v === 'versions') import('../core/router.js').then(({ router }) => router.navigate('/versions')); }));
+        });
+        fillPlay(root).catch(() => {});
+      }
+    };
   }
 };

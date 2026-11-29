@@ -1,8 +1,9 @@
+# robots.txt — فهد مبارك (https://alshanar01.sa)
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /account
-Disallow: /write
 Disallow: /api/
+Disallow: /.netlify/
+Disallow: /netlify/
 
 Sitemap: https://alshanar01.sa/sitemap.xml

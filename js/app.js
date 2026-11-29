@@ -1,5 +1,5 @@
 /* app.js — entry point. Loads content, draws the shell, starts the router and wires the global
- * interactions (favourites, share, copy link). Version 2.02. */
+ * interactions (favourites, share, copy link). Version 2.03. */
 import { $, esc, icon, copyText } from './core/util.js';
 import { store } from './core/store.js';
 import { prefs } from './core/prefs.js';
@@ -11,7 +11,7 @@ import { media } from './core/media.js';
 import { SINGLE, here, shareURL, watchLinks } from './core/env.js';
 import { account, finishSignIn } from './core/account.js';
 
-export const VERSION = '2.02';
+export const VERSION = '2.03';
 
 function maintenanceView() {
   const m = store.settings.maintenance || {};
@@ -148,6 +148,8 @@ async function boot() {
   if (resolveLegacyItem()) { router.start(); return; }
   await router.start();
   document.documentElement.classList.add('is-ready');
+  // «ما الجديد» (during the release window) then سؤال اليوم (when one is open)
+  if (!back) import('./core/announce.js').then(({ entryPopups }) => entryPopups(router)).catch(() => {});
   if (back?.user) toast(`أهلًا ${back.user.name}، تم تسجيل دخولك.`, 'success');
   else if (back?.error && !shownInPage) toast(back.message || 'تعذر تسجيل الدخول.', 'error');
 }

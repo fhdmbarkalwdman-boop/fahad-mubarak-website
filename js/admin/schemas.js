@@ -3,13 +3,14 @@
  * image, images, file, date, url, bool, slug, stages, icon, ref. */
 import {
   PROJECT_STAGE, PROJECT_CAT, ACH_KIND, ACH_CAT, ACH_PROGRESS, SKILL_CAT, SKILL_LEVEL, WORK_CAT, POST_KIND, POST_CAT, POST_LEVEL,
-  NEWS_CAT, LIB_TYPE, CERT_TYPE, INIT_STATE, GOAL_HORIZON, TOOL_CAT, LEARN_CAT
+  NEWS_CAT, LIB_TYPE, CERT_TYPE, INIT_STATE, GOAL_HORIZON, TOOL_CAT, LEARN_CAT, SERVICE_AVAIL
 } from '../core/labels.js';
 
 const opts = (o) => Object.entries(o).map(([v, l]) => [v, typeof l === 'string' ? l : (l.single || l.label)]);
 export const ICON_CHOICES = ['code', 'spark', 'shield', 'cpu', 'book', 'layout', 'layers', 'bolt', 'globe', 'upload', 'wrench', 'target', 'heart', 'star', 'award', 'users', 'user', 'image', 'grid', 'edit', 'message', 'mail', 'flag', 'compass', 'archive', 'file', 'home', 'info', 'refresh'];
 
 const T = (name, label, extra = {}) => ({ name, label, type: 'text', ...extra });
+const NONE = ['', '— غير محدد —'];
 
 export const SCHEMAS = {
   projects: {
@@ -22,9 +23,10 @@ export const SCHEMAS = {
       T('subtitle', 'وصف قصير تحت الاسم', { max: 120 }),
       { name: 'summary', label: 'نبذة عن المشروع', type: 'textarea', rows: 3, required: true, max: 400 },
       { name: 'description', label: 'وصف تفصيلي', type: 'textarea', rows: 6 },
-      { name: 'stage', label: 'حالة المشروع', type: 'select', options: opts(PROJECT_STAGE), def: 'in-progress', hint: 'لا تعرض مشروعًا على أنه مكتمل قبل اكتماله فعلًا.' },
+      { name: 'stage', label: 'حالة المشروع', type: 'select', options: [NONE, ...opts(PROJECT_STAGE)], def: 'in-progress', hint: 'لا تعرض مشروعًا على أنه مكتمل قبل اكتماله فعلًا. «غير محدد» يخفي الحالة.' },
       { name: 'category', label: 'التصنيف', type: 'select', options: opts(PROJECT_CAT), def: 'web' },
       T('role', 'دوري في المشروع'),
+      { name: 'team', label: 'فريق المشروع والمسؤولون', type: 'list', hint: 'سطر لكل شخص: الاسم — الدور (مثل: عبدالله مبارك — المسؤول عن المشروع).' },
       { name: 'featured', label: 'مشروع مميز (يظهر أولًا في الرئيسية)', type: 'bool' },
       { name: 'cover', label: 'صورة الغلاف', type: 'image' },
       { name: 'images', label: 'صور ولقطات المشروع', type: 'images' },
@@ -48,10 +50,12 @@ export const SCHEMAS = {
       { name: 'description', label: 'الوصف', type: 'textarea', rows: 3, max: 600 },
       { name: 'kind', label: 'النوع', type: 'select', options: opts(ACH_KIND), def: 'participation', hint: '«إنجاز محقق» فقط لما تحقق فعلًا بنتيجة واضحة. الأفكار والمشاريع الجارية «تجارب ومشاريع»، وما لم يتحقق بعد «أهداف مستقبلية».' },
       { name: 'category', label: 'التصنيف', type: 'select', options: opts(ACH_CAT), def: 'tech' },
-      { name: 'progress', label: 'حالة الإنجاز', type: 'select', options: opts(ACH_PROGRESS), def: 'done' },
+      { name: 'progress', label: 'حالة الإنجاز', type: 'select', options: [NONE, ...opts(ACH_PROGRESS)], def: 'done' },
+      T('issuer', 'الجهة (المنظِّمة أو المانحة)', { max: 160, hint: 'اختياري: اتركه فارغًا إن لم تكن متأكدًا.' }),
       { name: 'date', label: 'التاريخ', type: 'date', hint: 'اتركه فارغًا إن لم تتأكد من التاريخ؛ لا تضع تاريخًا تقريبيًا.' },
       { name: 'image', label: 'صورة', type: 'image' },
       { name: 'certificate', label: 'صورة الشهادة (اختيارية)', type: 'image' },
+      { name: 'proofs', label: 'صور الشهادات والإثباتات', type: 'images', hint: 'ارفع صورة أو أكثر (شهادة، خطاب، صورة من الحدث). تظهر في صفحة الإنجازات ويمكن تكبيرها.' },
       { name: 'link', label: 'رابط المشروع أو التفاصيل', type: 'url', allowPath: true },
       { name: 'featured', label: 'إظهاره في الرئيسية', type: 'bool' },
       { name: 'award', label: 'جائزة موثّقة (يظهر في صفحة الشهادات)', type: 'bool' }
@@ -64,7 +68,7 @@ export const SCHEMAS = {
     fields: [
       T('name', 'اسم المهارة', { required: true, max: 80 }),
       { name: 'category', label: 'التصنيف', type: 'select', options: opts(SKILL_CAT), def: 'dev' },
-      { name: 'level', label: 'المستوى', type: 'select', options: Object.entries(SKILL_LEVEL).map(([k, v]) => [k, v.label]), def: 'learning', hint: 'اختر مستواك الحقيقي اليوم؛ «متمكّن منه» لما تثبته أعمالك.' },
+      { name: 'level', label: 'المستوى', type: 'select', options: [NONE, ...Object.entries(SKILL_LEVEL).map(([k, v]) => [k, v.label])], def: '', hint: 'اختياري: اتركه «غير محدد» إن لم تحدده؛ لا يظهر حينها.' },
       T('note', 'ملاحظة (اختيارية)')
     ]
   },
@@ -90,12 +94,12 @@ export const SCHEMAS = {
       T('title', 'العنوان', { required: true, max: 160 }),
       { name: 'slug', label: 'الرابط المختصر', type: 'slug', from: 'title' },
       { name: 'kind', label: 'النوع', type: 'select', options: opts(POST_KIND), def: 'article', hint: 'المقال يظهر في «مقالاتي»، والتدوينة في «مدونتي».' },
-      { name: 'category', label: 'التصنيف', type: 'select', options: opts(POST_CAT), def: 'tech' },
-      { name: 'excerpt', label: 'مقتطف قصير', type: 'textarea', rows: 2, max: 300 },
-      { name: 'body', label: 'نص المقال', type: 'markdown', required: true },
-      { name: 'cover', label: 'صورة المقال', type: 'image' },
+      { name: 'category', label: 'التصنيف', type: 'select', options: [NONE, ...opts(POST_CAT)], def: '' },
+      { name: 'excerpt', label: 'الملخص', type: 'textarea', rows: 2, max: 300 },
+      { name: 'body', label: 'نص المقال', type: 'markdown', requiredOnPublish: true, hint: 'يمكن حفظ المقال مسودةً دون نص؛ النص مطلوب عند النشر.' },
+      { name: 'cover', label: 'صورة الغلاف', type: 'image' },
       { name: 'tags', label: 'الوسوم', type: 'tags' },
-      { name: 'publishedAt', label: 'تاريخ النشر', type: 'date', defToday: true },
+      { name: 'publishedAt', label: 'تاريخ النشر', type: 'date', hint: 'إن تركته فارغًا يُوضع تاريخ اليوم عند النشر.' },
       T('author', 'الكاتب'),
       { type: 'section', name: '_display', label: 'العرض والقراءة', icon: 'layout' },
       { name: 'featured', label: 'مقال مميز (يظهر بارزًا في أعلى صفحة المقالات)', type: 'bool' },
@@ -174,11 +178,22 @@ export const SCHEMAS = {
     ]
   },
   services: {
-    label: 'الخدمات', single: 'خدمة', icon: 'target', ordered: true, titleField: 'title',
+    label: 'المتجر والخدمات', single: 'خدمة', icon: 'target', ordered: true, titleField: 'title',
+    sub: (x) => [x.price || (x.priceAfter ? x.priceAfter + ' ر.س' : ''), SERVICE_AVAIL[x.availability]?.label || ''].filter(Boolean).join(' · '),
+    note: 'الحقول الفارغة لا تظهر للزائر. لا تضع أسعارًا أو خصومات غير حقيقية.',
     fields: [
-      T('title', 'اسم الخدمة', { required: true }),
-      { name: 'description', label: 'الوصف', type: 'textarea', rows: 3, required: true },
-      { name: 'icon', label: 'الأيقونة', type: 'icon', def: 'code' }
+      T('title', 'اسم الخدمة', { required: true, max: 120 }),
+      { name: 'description', label: 'وصف الخدمة', type: 'textarea', rows: 3, max: 600 },
+      { name: 'image', label: 'صورة الخدمة', type: 'image' },
+      { name: 'icon', label: 'الأيقونة (عند عدم وجود صورة)', type: 'icon', def: 'code' },
+      { type: 'section', name: '_price', label: 'السعر والمدة', icon: 'target' },
+      T('price', 'السعر (نص)', { max: 60, hint: 'مثل: حسب الطلب. يظهر عندما لا تحدد سعرًا رقميًا.' }),
+      T('priceBefore', 'السعر قبل الخصم (ر.س)', { max: 12, ltr: true, numeric: true, hint: 'اختياري. يظهر مشطوبًا إذا وُجد سعر بعد الخصم.' }),
+      T('priceAfter', 'السعر بعد الخصم (ر.س)', { max: 12, ltr: true, numeric: true }),
+      T('duration', 'مدة التنفيذ', { max: 80 }),
+      { name: 'includes', label: 'ماذا تشمل الخدمة', type: 'list', hint: 'سطر لكل بند.' },
+      { name: 'availability', label: 'حالة توفر الخدمة', type: 'select', options: [NONE, ...Object.entries(SERVICE_AVAIL).map(([k, v]) => [k, v.label])], def: '' },
+      { name: 'orderable', label: 'إظهار زر «اطلب الخدمة»', type: 'bool', def: true }
     ]
   },
   faq: {
@@ -324,6 +339,23 @@ export const SETTINGS_FORMS = {
       { name: 'contactMode', label: 'طريقة استقبال رسائل النموذج', type: 'select', options: [['mailto', 'فتح تطبيق البريد لدى الزائر'], ['netlify', 'Netlify Forms (تصل الرسائل إلى لوحة التحكم)']], hint: 'لاستخدام Netlify Forms فعّل «Form detection» في إعدادات الموقع على Netlify.' }
     ]
   },
+  shop: {
+    label: 'المتجر والطلبات', fields: [
+      { name: 'shop.whatsapp', label: 'رقم واتساب لاستقبال الطلبات', type: 'text', ltr: true, max: 20, hint: 'مثل 05xxxxxxxx. يُحوَّل تلقائيًا إلى الصيغة الدولية في رابط واتساب.' },
+      { name: 'shop.mode', label: 'طرق الطلب المتاحة للزائر', type: 'select', options: [['both', 'واتساب ونموذج الموقع معًا'], ['whatsapp', 'واتساب فقط'], ['internal', 'نموذج الموقع فقط']], def: 'both', hint: 'طلبات نموذج الموقع تظهر في تبويب «الطلبات» في لوحة التحكم.' }
+    ]
+  },
+  release: {
+    label: 'رسالة التحديث («ما الجديد»)', fields: [
+      { name: 'release.enabled', label: 'إظهار رسالة التحديث', type: 'bool', def: true, hint: 'تظهر مرة واحدة لكل زائر عند دخوله، خلال الفترة المحددة فقط، ومعها شارات «جديد» في القائمة وقسم «ما الجديد» في الرئيسية.' },
+      T('release.id', 'رقم الإصدار في الرسالة', { ltr: true, max: 20, hint: 'غيّره لتظهر الرسالة من جديد لمن شاهد السابقة.' }),
+      T('release.title', 'العنوان', { max: 120 }),
+      { name: 'release.text', label: 'النص', type: 'textarea', rows: 3, max: 500 },
+      { name: 'release.items', label: 'أبرز التحديثات', type: 'list', hint: 'سطر لكل تحديث.' },
+      { name: 'release.from', label: 'تبدأ في', type: 'date' },
+      { name: 'release.until', label: 'تنتهي في (آخر يوم تظهر فيه)', type: 'date' }
+    ]
+  },
   maintenance: {
     label: 'وضع الصيانة', fields: [
       { name: 'maintenance.enabled', label: 'تفعيل وضع الصيانة (يرى الزوار صفحة الصيانة فقط)', type: 'bool' },
@@ -341,7 +373,7 @@ export const HERO_FIELDS = [
 ];
 
 export const HOME_SECTION_LABELS = {
-  about: 'من أنا', interests: 'الاهتمامات', stats: 'الإحصائيات', achievements: 'أبرز الإنجازات', current: 'أعمل عليه حاليًا',
+  release: 'ما الجديد (أثناء فترة رسالة التحديث)', play: 'التفاعل: سؤال اليوم والمسابقات', about: 'من أنا', interests: 'الاهتمامات', stats: 'الإحصائيات', achievements: 'أبرز الإنجازات', current: 'أعمل عليه حاليًا',
   projects: 'أحدث المشاريع', skills: 'أبرز المهارات', posts: 'آخر المقالات', news: 'آخر الأخبار', ambitions: 'طموحاتي',
   updates: 'آخر تحديثات الموقع', social: 'روابط التواصل', cta: 'دعوة للتواصل'
 };

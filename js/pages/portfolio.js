@@ -73,6 +73,12 @@ export const views = {
           if (k) { state.kind = state.kind === k.dataset.kind ? 'all' : k.dataset.kind; draw(); return; }
           const v = e.target.closest('[data-view]');
           if (v) { state.view = v.dataset.view; draw(); return; }
+          const pr = e.target.closest('[data-proof]');
+          if (pr) {
+            const a = all.find((x) => x.id === pr.dataset.proof);
+            if (a) lightbox(a.proofs.map((src, n) => ({ src, title: a.title, caption: `إثبات ${n + 1} من ${a.proofs.length}${a.issuer ? ' · ' + a.issuer : ''}` })), Number(pr.dataset.i) || 0);
+            return;
+          }
           const img = e.target.closest('[data-ach-img],[data-cert-view]');
           if (img) {
             const a = all.find((x) => x.id === (img.dataset.achImg || img.dataset.certView));
@@ -147,6 +153,7 @@ export const views = {
               <li><span>الحالة</span><b>${esc(stage.label)}</b></li>
               <li><span>التصنيف</span><b>${esc(PROJECT_CAT[p.category] || '—')}</b></li>
               ${p.role ? `<li><span>دوري</span><b>${esc(p.role)}</b></li>` : ''}
+              ${(p.team || []).filter(Boolean).length ? `<li class="proj-team"><span>فريق المشروع</span><b>${p.team.filter(Boolean).map((t) => { const [n, r] = String(t).split(/\s+[—–-]\s+/); return `<span class="team-row">${esc(n)}${r ? `<small>${esc(r)}</small>` : ''}</span>`; }).join('')}</b></li>` : ''}
               ${p.startDate ? `<li><span>البداية</span><b>${esc(fmtDate(p.startDate, { month: true }))}</b></li>` : ''}
               ${p.endDate ? `<li><span>الاكتمال</span><b>${esc(fmtDate(p.endDate, { month: true }))}</b></li>` : ''}
             </ul>
@@ -234,7 +241,7 @@ export const views = {
   initiatives() {
     const all = store.visible('initiatives', byOrder);
     return {
-      title: 'مبادراتي',
+      title: 'مبادراتي', noindex: !all.length,
       description: 'مبادرات ومشاركات فهد مبارك الطلابية والتعليمية.',
       html: `${pageHead({ eyebrow: 'المبادرات', title: 'مبادراتي', desc: 'مبادرات شاركت فيها أو أعمل عليها لخدمة الآخرين ونشر المعرفة التقنية.' })}
       <section class="section-tight"><div class="container">
@@ -286,7 +293,7 @@ export const views = {
     const albums = [...new Set(all.map((g) => g.album).filter(Boolean))];
     const state = { album: query.get('album') || 'all' };
     return {
-      title: 'معرض الصور',
+      title: 'معرض الصور', noindex: !all.length,
       description: 'صور توثيقية من المشاريع والمشاركات والأنشطة.',
       html: `${pageHead({ eyebrow: 'المعرض', title: 'معرض الصور', desc: 'صور توثيقية من المشاريع والمشاركات والأنشطة. اضغط على أي صورة لتكبيرها.' })}
       <section class="section-tight"><div class="container">

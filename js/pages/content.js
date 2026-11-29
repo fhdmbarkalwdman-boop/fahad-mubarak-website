@@ -28,7 +28,7 @@ function listing(kind, { query }) {
   const title = isBlog ? 'مدونتي' : 'مقالاتي';
   const desc = isBlog ? 'تجارب شخصية وأفكار وملاحظات قصيرة من رحلتي مع التقنية.' : 'مقالات تقنية وتعليمية في البرمجة والذكاء الاصطناعي والأمن السيبراني، وشروحات أكتبها بنفسي.';
   return {
-    title, description: desc,
+    title, description: desc, noindex: !all.length,
     html: `${pageHead({ eyebrow: isBlog ? 'المدونة' : 'المقالات', title, desc, actions: `${isBlog ? '' : `<a class="btn btn-primary btn-sm" href="/write">${icon('edit')} اكتب مقالًا</a>`}<a class="btn btn-outline btn-sm" href="${isBlog ? '/articles' : '/blog'}">${icon(isBlog ? 'edit' : 'message')} ${isBlog ? 'المقالات' : 'المدونة'}</a>${all.length && !SINGLE && store.settings.articles?.rss !== false ? `<a class="btn btn-ghost btn-sm" href="/feed.xml" data-native target="_blank" rel="noopener" title="تابع الجديد في قارئ الأخبار (RSS)">${icon('bolt')} RSS</a>` : ''}` })}
     <section class="section-tight"><div class="container">
       ${featured && !state.q && !state.tag && state.cat === 'all' ? featuredPost(featured) : ''}

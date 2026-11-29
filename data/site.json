@@ -1,9 +1,9 @@
 {
  "meta": {
   "schema": 3,
-  "version": "2.02",
-  "updatedAt": "2026-11-10T07:00:00.000Z",
-  "generator": "fahad-mubarak-2.02"
+  "version": "2.03",
+  "updatedAt": "2026-11-29T12:00:00.000Z",
+  "generator": "fahad-mubarak-2.03"
  },
  "settings": {
   "siteName": "فهد مبارك",
@@ -32,15 +32,19 @@
    }
   ],
   "contactMode": "mailto",
-  "primary": "#0e9f7e",
+  "shop": {
+   "whatsapp": "0511755816",
+   "mode": "both"
+  },
+  "primary": "#0c8577",
   "defaultTheme": "auto",
   "radius": "normal",
   "hideEmpty": true,
   "siteUrl": "https://alshanar01.sa",
   "seoDescription": "الموقع الشخصي لفهد مبارك الدوسري: مشاريع وإنجازات ومقالات وتجارب في تطوير المواقع والذكاء الاصطناعي والروبوتات والأمن السيبراني.",
   "ogImage": "/media/img/og-image.jpg",
-  "googleVerification": "zcwF5VnyjQbcCp30LYQqi0iDiqMfiDVsqyaATnltOBE",
-  "seoTitle": "",
+  "googleVerification": "38dQUQsetLeiWIazEz3m9YbfayHipxCCRAZ6J0J8JCY zcwF5VnyjQbcCp30LYQqi0iDiqMfiDVsqyaATnltOBE",
+  "seoTitle": "فهد مبارك الدوسري | الويب والذكاء الاصطناعي والروبوتات",
   "seoPages": {},
   "footerText": "مساحة شخصية للأفكار والمشاريع والتجارب الرقمية، صُممت لتشارك ما يستحق المشاركة.",
   "maintenance": {
@@ -48,8 +52,23 @@
    "title": "الموقع قيد الصيانة",
    "message": "أعمل حاليًا على تطوير الموقع لأقدّم تجربة أفضل. سأعود قريبًا بإذن الله."
   },
-  "version": "2.02",
-  "versionDate": "2026-11-10"
+  "version": "2.03",
+  "versionDate": "2026-11-29",
+  "release": {
+   "enabled": true,
+   "id": "2.03",
+   "from": "2026-11-29",
+   "until": "2026-12-01",
+   "title": "الإصدار 2.03: مسابقات وسؤال اليوم ومتجر للخدمات",
+   "text": "أضفت إلى الموقع أقسامًا تفاعلية جديدة، ومتجرًا لخدماتي البرمجية، ومشروعًا جديدًا، مع ألوان وتصميم محدّثين.",
+   "items": [
+    "المسابقات: مسابقات داخلية تشارك فيها بحسابك وتُصحَّح تلقائيًا مع ترتيب المشاركين وإعلان الفائزين، ومسابقات خارجية بروابط المشاركة.",
+    "سؤال اليوم: إجابة واحدة لكل حساب، وبعد الإغلاق تظهر الإجابة الصحيحة والإحصائيات ويُسحب فائز عشوائيًا من أصحاب الإجابات الصحيحة.",
+    "المتجر والخدمات: خمس خدمات برمجية، اطلب أيًّا منها عبر واتساب أو من نموذج الطلب في الموقع وتابع حالة طلبك من حسابك.",
+    "مشروع J.A.R.V.I.S الجديد في قسم المشاريع.",
+    "ألوان وتصميم محدّثان، وتحسينات لظهور الموقع في محركات البحث."
+   ]
+  }
  },
  "menu": [
   {
@@ -57,6 +76,35 @@
    "label": "الرئيسية",
    "path": "/",
    "visible": true
+  },
+  {
+   "id": "g-play",
+   "label": "التفاعل",
+   "visible": true,
+   "isNew": true,
+   "children": [
+    {
+     "id": "contests",
+     "label": "المسابقات",
+     "path": "/contests",
+     "visible": true,
+     "isNew": true
+    },
+    {
+     "id": "daily",
+     "label": "سؤال اليوم",
+     "path": "/daily",
+     "visible": true,
+     "isNew": true
+    }
+   ]
+  },
+  {
+   "id": "services",
+   "label": "المتجر والخدمات",
+   "path": "/services",
+   "visible": true,
+   "isNew": true
   },
   {
    "id": "g-me",
@@ -207,12 +255,6 @@
    ]
   },
   {
-   "id": "services",
-   "label": "خدماتي",
-   "path": "/services",
-   "visible": true
-  },
-  {
    "id": "contact",
    "label": "تواصل معي",
    "path": "/contact",
@@ -221,6 +263,16 @@
  ],
  "home": {
   "sections": [
+   {
+    "id": "release",
+    "visible": true,
+    "title": "ما الجديد"
+   },
+   {
+    "id": "play",
+    "visible": true,
+    "title": "شارك وتفاعل"
+   },
    {
     "id": "projects",
     "visible": true,
@@ -488,7 +540,7 @@
     "id": "html",
     "name": "HTML",
     "category": "dev",
-    "level": "practicing",
+    "level": "",
     "note": "",
     "order": 0
    },
@@ -499,7 +551,7 @@
     "id": "css",
     "name": "CSS",
     "category": "dev",
-    "level": "practicing",
+    "level": "",
     "note": "",
     "order": 1
    },
@@ -510,7 +562,7 @@
     "id": "js",
     "name": "JavaScript",
     "category": "dev",
-    "level": "practicing",
+    "level": "",
     "note": "",
     "order": 2
    },
@@ -521,7 +573,7 @@
     "id": "python",
     "name": "Python",
     "category": "dev",
-    "level": "learning",
+    "level": "beginner",
     "note": "",
     "order": 3
    },
@@ -774,14 +826,16 @@
     "createdAt": "2026-11-10T07:00:00.000Z",
     "updatedAt": "2026-11-10T07:00:00.000Z",
     "id": "robot-bronze",
-    "title": "المركز الثالث والميدالية البرونزية في التصفيات الوطنية للروبوت",
+    "title": "المركز الثالث على مستوى المملكة في مسابقة الروبوت – السومو",
     "description": "حققت مع فريق روبومايند ستارز المركز الثالث والميدالية البرونزية في التصفيات الوطنية، وكانت مشاركتي في الجانب البرمجي للروبوت.",
     "category": "robotics",
     "kind": "achieved",
     "progress": "done",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "/projects/robot",
     "featured": true,
     "award": true,
@@ -792,14 +846,16 @@
     "createdAt": "2026-11-10T07:00:00.000Z",
     "updatedAt": "2026-11-10T07:00:00.000Z",
     "id": "personal-site",
-    "title": "تطوير موقعي الشخصي وإطلاق الإصدار 2.02",
-    "description": "بنيت هذا الموقع بنفسي وأطوّره باستمرار، وصل الآن إلى الإصدار 2.02 بأقسام ولوحة تحكم جديدة.",
+    "title": "تطوير موقعي الشخصي وإطلاق الإصدار 2.03",
+    "description": "بنيت هذا الموقع بنفسي وأطوّره باستمرار، وصل الآن إلى الإصدار 2.03 بأقسام تفاعلية ومتجر للخدمات ولوحة تحكم أشمل.",
     "category": "tech",
     "kind": "achieved",
     "progress": "done",
-    "date": "2026-11-10",
+    "date": "2026-11-29",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "/projects/personal-site",
     "featured": true,
     "award": false,
@@ -816,8 +872,10 @@
     "kind": "experience",
     "progress": "ongoing",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "",
     "featured": true,
     "award": false,
@@ -834,8 +892,10 @@
     "kind": "experience",
     "progress": "ongoing",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "/projects",
     "featured": false,
     "award": false,
@@ -852,8 +912,10 @@
     "kind": "experience",
     "progress": "ongoing",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "",
     "featured": false,
     "award": false,
@@ -870,8 +932,10 @@
     "kind": "experience",
     "progress": "ongoing",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "/projects/rafiq-ai",
     "featured": true,
     "award": false,
@@ -888,8 +952,10 @@
     "kind": "experience",
     "progress": "ongoing",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "",
     "featured": false,
     "award": false,
@@ -906,8 +972,10 @@
     "kind": "experience",
     "progress": "ongoing",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "",
     "featured": false,
     "award": false,
@@ -924,8 +992,10 @@
     "kind": "experience",
     "progress": "ongoing",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "",
     "featured": false,
     "award": false,
@@ -942,8 +1012,10 @@
     "kind": "participation",
     "progress": "ongoing",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "/projects/tayeb-altuyoor",
     "featured": false,
     "award": false,
@@ -960,8 +1032,10 @@
     "kind": "experience",
     "progress": "ongoing",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "",
     "featured": false,
     "award": false,
@@ -978,8 +1052,10 @@
     "kind": "participation",
     "progress": "done",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "",
     "featured": false,
     "award": false,
@@ -996,8 +1072,10 @@
     "kind": "participation",
     "progress": "done",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "/projects/nobles-browser",
     "featured": false,
     "award": false,
@@ -1014,8 +1092,10 @@
     "kind": "participation",
     "progress": "done",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "/initiatives",
     "featured": false,
     "award": false,
@@ -1026,18 +1106,40 @@
     "createdAt": "2026-11-10T07:00:00.000Z",
     "updatedAt": "2026-11-10T07:00:00.000Z",
     "id": "robomind",
-    "title": "المشاركة ضمن فريق روبومايند ستارز",
+    "title": "المشاركة ضمن فريق روبومايند ستارز – متوسطة النبلاء الأهلية بنين",
     "description": "عضو في فريق روبومايند ستارز للروبوت، وأشارك في برمجة الروبوت.",
     "category": "robotics",
     "kind": "participation",
     "progress": "ongoing",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "/projects/robot",
     "featured": false,
     "award": false,
     "order": 14
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "robot-programmer",
+    "title": "مبرمج الروبوت في الفريق",
+    "description": "",
+    "category": "robotics",
+    "kind": "participation",
+    "progress": "",
+    "date": "",
+    "issuer": "",
+    "image": "",
+    "certificate": "",
+    "proofs": [],
+    "link": "/projects/robot",
+    "featured": false,
+    "award": false,
+    "order": 15
    },
    {
     "status": "published",
@@ -1050,12 +1152,14 @@
     "kind": "participation",
     "progress": "done",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "",
     "featured": false,
     "award": false,
-    "order": 15
+    "order": 16
    },
    {
     "status": "published",
@@ -1068,12 +1172,14 @@
     "kind": "experience",
     "progress": "ongoing",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "",
     "featured": false,
     "award": false,
-    "order": 16
+    "order": 17
    },
    {
     "status": "published",
@@ -1086,12 +1192,14 @@
     "kind": "participation",
     "progress": "done",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "",
     "featured": false,
     "award": false,
-    "order": 17
+    "order": 18
    },
    {
     "status": "published",
@@ -1104,12 +1212,14 @@
     "kind": "participation",
     "progress": "done",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "",
     "featured": false,
     "award": false,
-    "order": 18
+    "order": 19
    },
    {
     "status": "published",
@@ -1122,12 +1232,14 @@
     "kind": "goal",
     "progress": "planned",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "/projects/rafiq-ai",
     "featured": false,
     "award": false,
-    "order": 19
+    "order": 20
    },
    {
     "status": "published",
@@ -1140,12 +1252,14 @@
     "kind": "goal",
     "progress": "planned",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "",
     "featured": false,
     "award": false,
-    "order": 20
+    "order": 21
    },
    {
     "status": "published",
@@ -1158,12 +1272,14 @@
     "kind": "goal",
     "progress": "planned",
     "date": "",
+    "issuer": "",
     "image": "",
     "certificate": "",
+    "proofs": [],
     "link": "",
     "featured": false,
     "award": false,
-    "order": 21
+    "order": 22
    }
   ],
   "projects": [
@@ -1176,6 +1292,7 @@
     "category": "ai",
     "stage": "in-progress",
     "role": "فكرة المشروع وتطويره",
+    "team": [],
     "tech": [
      "HTML",
      "CSS",
@@ -1245,6 +1362,7 @@
     "category": "education",
     "stage": "in-progress",
     "role": "تطوير المنصة",
+    "team": [],
     "tech": [
      "HTML",
      "CSS",
@@ -1285,6 +1403,7 @@
     "category": "education",
     "stage": "in-progress",
     "role": "تطوير المشروع",
+    "team": [],
     "tech": [],
     "goals": [
      "تقديم محتوى تعليمي مناسب للأطفال",
@@ -1314,11 +1433,12 @@
     "status": "published",
     "createdAt": "2026-11-10T07:00:00.000Z",
     "updatedAt": "2026-11-10T07:00:00.000Z",
-    "subtitle": "الإصدار 2.02",
-    "description": "الموقع الذي تتصفحه الآن. بنيته وأطوّره بنفسي ليكون مساحة شاملة لأعمالي وإنجازاتي ومشاريعي واهتماماتي، مع لوحة تحكم لإدارة المحتوى. وصل في هذا التحديث إلى الإصدار 2.02.",
+    "subtitle": "الإصدار 2.03",
+    "description": "الموقع الذي تتصفحه الآن. بنيته وأطوّره بنفسي ليكون مساحة شاملة لأعمالي وإنجازاتي ومشاريعي واهتماماتي، مع لوحة تحكم لإدارة المحتوى. وصل في هذا التحديث إلى الإصدار 2.03.",
     "category": "web",
     "stage": "in-progress",
     "role": "التصميم والتطوير والنشر",
+    "team": [],
     "tech": [
      "HTML",
      "CSS",
@@ -1351,6 +1471,11 @@
       "note": "أقسام جديدة ولوحة تحكم وإصلاحات شاملة."
      },
      {
+      "title": "الإصدار 2.03",
+      "state": "done",
+      "note": "المسابقات وسؤال اليوم والمتجر، والنشر من لوحة التحكم."
+     },
+     {
       "title": "التطوير المستمر",
       "state": "current",
       "note": ""
@@ -1378,6 +1503,7 @@
     "category": "ecommerce",
     "stage": "in-progress",
     "role": "المشاركة في التطوير",
+    "team": [],
     "tech": [
      "HTML",
      "CSS",
@@ -1410,6 +1536,7 @@
     "category": "school",
     "stage": "in-progress",
     "role": "المشاركة في المشروع",
+    "team": [],
     "tech": [],
     "goals": [],
     "features": [],
@@ -1437,6 +1564,7 @@
     "category": "robotics",
     "stage": "completed",
     "role": "البرمجة ضمن الفريق",
+    "team": [],
     "tech": [],
     "goals": [],
     "features": [],
@@ -1470,6 +1598,40 @@
     "title": "مشروع الروبوت",
     "summary": "المشاركة البرمجية ضمن فريق روبومايند ستارز للروبوت.",
     "order": 6
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "subtitle": "",
+    "description": "",
+    "category": "ai",
+    "stage": "",
+    "role": "مسؤول في المشروع",
+    "team": [
+     "عبدالله مبارك — المسؤول عن المشروع",
+     "فهد مبارك — مسؤول في المشروع"
+    ],
+    "tech": [
+     "Supabase",
+     "Render"
+    ],
+    "goals": [],
+    "features": [],
+    "functions": [],
+    "stages": [],
+    "images": [],
+    "cover": "",
+    "demoUrl": "https://jarvis-d3qx.onrender.com",
+    "repoUrl": "",
+    "startDate": "",
+    "endDate": "",
+    "featured": false,
+    "id": "jarvis",
+    "slug": "jarvis",
+    "title": "J.A.R.V.I.S",
+    "summary": "مساعد ذكي يهدف إلى تقديم تجربة تفاعلية تعتمد على الذكاء الاصطناعي والتقنيات البرمجية.",
+    "order": 7
    }
   ],
   "works": [
@@ -1484,7 +1646,7 @@
     "date": "2026-11-10",
     "project": "personal-site",
     "id": "w-site",
-    "title": "موقعي الشخصي 2.02",
+    "title": "موقعي الشخصي 2.03",
     "order": 0
    },
    {
@@ -1544,10 +1706,108 @@
     "order": 4
    }
   ],
-  "posts": [],
+  "posts": [
+   {
+    "status": "draft",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "d-journey",
+    "slug": "programming-journey",
+    "title": "رحلتي في عالم البرمجة وتطوير المشاريع",
+    "kind": "article",
+    "category": "",
+    "excerpt": "",
+    "body": "",
+    "cover": "",
+    "tags": [],
+    "sources": [],
+    "publishedAt": "",
+    "author": ""
+   },
+   {
+    "status": "draft",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "d-rafiq",
+    "slug": "how-i-started-rafiq",
+    "title": "كيف بدأت في تطوير رفيق للذكاء الاصطناعي؟",
+    "kind": "article",
+    "category": "",
+    "excerpt": "",
+    "body": "",
+    "cover": "",
+    "tags": [],
+    "sources": [],
+    "publishedAt": "",
+    "author": ""
+   },
+   {
+    "status": "draft",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "d-sumo",
+    "slug": "robotics-and-sumo",
+    "title": "تجربتي في برمجة الروبوتات ومسابقة السومو",
+    "kind": "article",
+    "category": "",
+    "excerpt": "",
+    "body": "",
+    "cover": "",
+    "tags": [],
+    "sources": [],
+    "publishedAt": "",
+    "author": ""
+   },
+   {
+    "status": "draft",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "d-ai",
+    "slug": "ai-in-tech-projects",
+    "title": "الذكاء الاصطناعي ودوره في تطوير المشاريع التقنية",
+    "kind": "article",
+    "category": "",
+    "excerpt": "",
+    "body": "",
+    "cover": "",
+    "tags": [],
+    "sources": [],
+    "publishedAt": "",
+    "author": ""
+   },
+   {
+    "status": "draft",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "d-jarvis",
+    "slug": "building-jarvis",
+    "title": "تجربتي في بناء مساعد ذكي J.A.R.V.I.S",
+    "kind": "article",
+    "category": "",
+    "excerpt": "",
+    "body": "",
+    "cover": "",
+    "tags": [],
+    "sources": [],
+    "publishedAt": "",
+    "author": ""
+   }
+  ],
   "gallery": [],
   "certificates": [],
   "news": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "n-v203",
+    "title": "إطلاق الإصدار 2.03 من موقعي",
+    "category": "site",
+    "date": "2026-11-29",
+    "pinned": true,
+    "body": "أطلقت اليوم الإصدار 2.03 من موقعي: قسم للمسابقات الداخلية والخارجية، وسؤال اليوم مع سحب عادل على فائز من أصحاب الإجابات الصحيحة، ومتجر لخدماتي البرمجية تطلبها عبر واتساب أو من نموذج الطلب في الموقع، ومشروع J.A.R.V.I.S الجديد، مع ألوان وتصميم محدّثين.",
+    "link": "/versions"
+   },
    {
     "status": "published",
     "createdAt": "2026-11-10T07:00:00.000Z",
@@ -1556,7 +1816,7 @@
     "title": "إطلاق الإصدار 2.02 من موقعي",
     "category": "site",
     "date": "2026-11-10",
-    "pinned": true,
+    "pinned": false,
     "body": "أطلقت اليوم الإصدار 2.02 من موقعي الشخصي بهوية وتصميم جديدين بالكامل، ويضم أقسامًا جديدة للإنجازات والمشاريع والمهارات والمقالات والمكتبة الرقمية، مع لوحة تحكم أشمل وإصلاحات كثيرة في التمرير والنماذج والتنقل.",
     "link": "/versions"
    },
@@ -1844,11 +2104,111 @@
     "status": "published",
     "createdAt": "2026-11-10T07:00:00.000Z",
     "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "s2-web",
+    "title": "تصميم وتطوير المواقع الإلكترونية",
+    "icon": "code",
+    "order": 0,
+    "description": "",
+    "price": "حسب الطلب",
+    "priceBefore": "",
+    "priceAfter": "",
+    "duration": "حسب حجم ومتطلبات المشروع",
+    "includes": [
+     "حسب الاتفاق مع العميل"
+    ],
+    "image": "",
+    "availability": "",
+    "orderable": true
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "s2-edu",
+    "title": "تطوير المنصات التعليمية",
+    "icon": "book",
+    "order": 1,
+    "description": "",
+    "price": "حسب الطلب",
+    "priceBefore": "",
+    "priceAfter": "",
+    "duration": "حسب حجم ومتطلبات المشروع",
+    "includes": [
+     "حسب الاتفاق مع العميل"
+    ],
+    "image": "",
+    "availability": "",
+    "orderable": true
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "s2-telegram",
+    "title": "تطوير بوتات Telegram",
+    "icon": "message",
+    "order": 2,
+    "description": "",
+    "price": "حسب الطلب",
+    "priceBefore": "",
+    "priceAfter": "",
+    "duration": "حسب حجم ومتطلبات المشروع",
+    "includes": [
+     "حسب الاتفاق مع العميل"
+    ],
+    "image": "",
+    "availability": "",
+    "orderable": true
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "s2-ai",
+    "title": "تطوير حلول الذكاء الاصطناعي",
+    "icon": "spark",
+    "order": 3,
+    "description": "",
+    "price": "حسب الطلب",
+    "priceBefore": "",
+    "priceAfter": "",
+    "duration": "حسب حجم ومتطلبات المشروع",
+    "includes": [
+     "حسب الاتفاق مع العميل"
+    ],
+    "image": "",
+    "availability": "",
+    "orderable": true
+   },
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "s2-shop",
+    "title": "تصميم وتطوير المتاجر الإلكترونية",
+    "icon": "layout",
+    "order": 4,
+    "description": "",
+    "price": "حسب الطلب",
+    "priceBefore": "",
+    "priceAfter": "",
+    "duration": "حسب حجم ومتطلبات المشروع",
+    "includes": [
+     "حسب الاتفاق مع العميل"
+    ],
+    "image": "",
+    "availability": "",
+    "orderable": true
+   },
+   {
+    "status": "hidden",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
     "id": "s-web",
     "title": "تصميم وتطوير المواقع التعريفية",
     "description": "موقع شخصي أو صفحة تعريفية لمشروعك، سريع ومتوافق مع الجوال.",
     "icon": "code",
-    "order": 0
+    "order": 5
    },
    {
     "status": "published",
@@ -1858,7 +2218,7 @@
     "title": "رفع المواقع ونشرها",
     "description": "المساعدة في رفع موقعك على GitHub ونشره عبر Netlify وربط الإعدادات.",
     "icon": "upload",
-    "order": 1
+    "order": 6
    },
    {
     "status": "published",
@@ -1868,7 +2228,7 @@
     "title": "إعداد محتوى تعليمي رقمي",
     "description": "تحويل الدروس والأفكار إلى محتوى رقمي واضح وتفاعلي.",
     "icon": "book",
-    "order": 2
+    "order": 7
    },
    {
     "status": "published",
@@ -1878,7 +2238,7 @@
     "title": "الاستفادة من أدوات الذكاء الاصطناعي",
     "description": "أفكار عملية لاستخدام أدوات الذكاء الاصطناعي في الدراسة والمشاريع.",
     "icon": "spark",
-    "order": 3
+    "order": 8
    }
   ],
   "faq": [
@@ -2145,6 +2505,25 @@
   ],
   "pages": [],
   "changelog": [
+   {
+    "status": "published",
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "updatedAt": "2026-11-10T07:00:00.000Z",
+    "id": "v-2.03",
+    "version": "2.03",
+    "date": "2026-11-29",
+    "title": "التفاعل والمتجر والنشر بنقرة واحدة",
+    "items": [
+     "قسم المسابقات: مسابقات داخلية بأسئلة متعددة الأنواع (اختيار واحد، اختيار متعدد، صح أو خطأ، إجابة قصيرة)، ودرجة لكل سؤال، ووقت محدد اختياري، وتصحيح تلقائي على الخادم، وترتيب للمشاركين، واعتماد الفائزين، وعرض النتائج بعد الانتهاء.",
+     "مسابقات خارجية برابط مشاركة وزر «المشاركة في المسابقة»، وحالات واضحة: قادمة ونشطة ومنتهية.",
+     "سؤال اليوم: يظهر عند دخول الموقع إذا وُجد سؤال منشور، بإجابة واحدة لكل حساب، ثم الإجابة الصحيحة والإحصائيات بعد الإغلاق، وسحب عشوائي عادل على فائز من أصحاب الإجابات الصحيحة مع سجل للفائزين.",
+     "المتجر والخدمات: خمس خدمات برمجية بالسعر والمدة وما تشمله الخدمة وحالة التوفر، ونموذج طلب بطريقتين: واتساب أو الإرسال من الموقع مع متابعة الحالة من «حسابي».",
+     "مشروع J.A.R.V.I.S في قسم المشاريع، وتحديث المهارات والإنجازات، ومسودات لخمس مقالات قادمة.",
+     "لوحة التحكم: أقسام الطلبات والمسابقات وسؤال اليوم وسجل الفائزين، ورسالة «ما الجديد» وشارات «جديد» في القائمة.",
+     "النشر من لوحة التحكم بنقرة واحدة دون GitHub أو مفاتيح، مع حفظ النسخ السابقة واستعادتها.",
+     "ألوان وتصميم محدّثان، وتحسين الظهور في محركات البحث: خريطة الموقع وملف robots.txt والروابط الأساسية والبيانات المنظمة."
+    ]
+   },
    {
     "status": "published",
     "createdAt": "2026-11-10T07:00:00.000Z",

@@ -1,4 +1,4 @@
-# موقع فهد مبارك — الإصدار 2.02
+# موقع فهد مبارك — الإصدار 2.03
 #
 # طريقتا النشر:
 #  1) من GitHub أو Netlify CLI (موصى بها): تعمل الدوال وقاعدة البيانات (Netlify Blobs): حسابات الأعضاء عبر
@@ -56,6 +56,11 @@
   status = 200
 
 [[redirects]]
+  from = "/contests/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
   from = "/p/*"
   to = "/index.html"
   status = 200
@@ -94,52 +99,91 @@
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' data: blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'"
 
+# لا فهرسة: لوحة التحكم وتسجيل الدخول والحساب والكتابة والبحث والمفضلة (صفحات خاصة أو متغيرة لكل زائر)
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+    Cache-Control = "no-cache"
+
 [[headers]]
   for = "/admin/*"
   [headers.values]
-    X-Robots-Tag = "noindex"
+    X-Robots-Tag = "noindex, follow"
     Cache-Control = "no-cache"
 
 [[headers]]
   for = "/account"
   [headers.values]
-    X-Robots-Tag = "noindex"
+    X-Robots-Tag = "noindex, follow"
     Cache-Control = "no-cache"
 
 [[headers]]
   for = "/account/*"
   [headers.values]
-    X-Robots-Tag = "noindex"
+    X-Robots-Tag = "noindex, follow"
     Cache-Control = "no-cache"
 
 [[headers]]
   for = "/login"
   [headers.values]
-    X-Robots-Tag = "noindex"
+    X-Robots-Tag = "noindex, follow"
     Cache-Control = "no-cache"
 
 [[headers]]
   for = "/login/*"
   [headers.values]
-    X-Robots-Tag = "noindex"
+    X-Robots-Tag = "noindex, follow"
     Cache-Control = "no-cache"
 
 [[headers]]
   for = "/write"
   [headers.values]
-    X-Robots-Tag = "noindex"
+    X-Robots-Tag = "noindex, follow"
     Cache-Control = "no-cache"
 
 [[headers]]
   for = "/write/*"
   [headers.values]
-    X-Robots-Tag = "noindex"
+    X-Robots-Tag = "noindex, follow"
     Cache-Control = "no-cache"
 
+[[headers]]
+  for = "/search"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/search/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/favorites"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/favorites/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+    Cache-Control = "no-cache"
+
+# ملفات البيانات والخلاصة: تُقرأ ولا تظهر في نتائج البحث
 [[headers]]
   for = "/data/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/feed.xml"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Content-Type = "application/rss+xml; charset=utf-8"
 
 [[headers]]
   for = "/js/*"

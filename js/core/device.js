@@ -19,6 +19,11 @@ const DEFAULTS = { signup: true, comments: true, moderation: 'auto', likes: true
 const TYPES = { posts: 'المقالات', news: 'الأخبار', projects: 'المشاريع' };
 const LINK_RE = /https?:\/\/|www\./gi;
 
+import {
+  RuleError, cleanContest, publicContest, contestState, gradeContest, deadlineOf, GRACE_MS, rankEntries, publicQuestion,
+  cleanDaily, dailyState, currentDaily, publicDaily, cleanAnswer, isRight, drawWinner, dailyStats, DAILY_STATUS, cleanOrder, ORDER_STATUSES
+} from './playlogic.js';
+
 export class DeviceError extends Error {
   constructor(status, code, message) { super(message); this.status = status; this.code = code; }
 }
@@ -30,7 +35,10 @@ function db() {
   if (cache) return cache;
   try { cache = JSON.parse(safeLS.get(DB_KEY) || 'null'); } catch { cache = null; }
   if (!cache || typeof cache !== 'object') cache = { users: {}, comments: {}, likes: {}, subs: {}, settings: {}, audit: [] };
-  for (const k of ['users', 'comments', 'likes', 'subs', 'settings']) cache[k] = cache[k] || {};
+  for (const k of ['users', 'comments', 'likes', 'subs', 'settings', 'orders']) cache[k] = cache[k] || {};
+  cache.play = cache.play || {};
+  for (const k of ['contests', 'entries', 'daily', 'dans']) cache.play[k] = cache.play[k] || {};
+  cache.play.winners = cache.play.winners || [];
   cache.audit = cache.audit || [];
   migrateLegacyAdmin(cache);
   return cache;
@@ -394,7 +402,186 @@ export async function deviceApi(path, { method = 'GET', body = {} } = {}) {
       }
       if (what === 'audit' && method === 'GET') { owner(); return { items: d.audit }; }
     }
+    /* ===== contests and the question of the day (same rules as the server: playlogic.js) ===== */
+    if (area === 'play') {
+      try { return await playRoute(); } catch (e) { if (e instanceof RuleError) fail(e.status, e.code, e.message); throw e; }
+    }
+    /* ===== store orders ===== */
+    if (area === 'shop') {
+      try { return shopRoute(); } catch (e) { if (e instanceof RuleError) fail(e.status, e.code, e.message); throw e; }
+    }
     fail(404, 'not_found', 'هذه الميزة غير متاحة في هذه النسخة.');
+  }
+
+  async function playRoute() {
+    const P = d.play;
+    const [what, id, act, sub] = rest;
+    const me = session();
+    const staff = () => requireUser(['owner', 'editor']);
+    const entries = (cid) => P.entries[cid] || (P.entries[cid] = []);
+    const answers = (qid) => P.dans[qid] || (P.dans[qid] = []);
+    const contest = (cid, published = true) => { const c = P.contests[cid]; if (!c || (published && !c.published)) fail(404, 'not_found', 'المسابقة غير موجودة.'); return c; };
+    const daily = (qid) => { const x = P.daily[qid]; if (!x) fail(404, 'not_found', 'السؤال غير موجود.'); return x; };
+    const winner = (w) => { P.winners.unshift({ at: now(), ...w }); P.winners = P.winners.slice(0, 500); };
+    if (what === 'contests') {
+      if (!id && method === 'GET') {
+        const order = { active: 0, upcoming: 1, ended: 2 };
+        const list = Object.values(P.contests).filter((c) => c.published).map((c) => publicContest(c, { entries: c.kind === 'internal' ? entries(c.id) : null, me: me?.id }));
+        list.sort((a, b) => (order[a.state] - order[b.state]) || String(b.startAt || b.updatedAt).localeCompare(String(a.startAt || a.updatedAt)));
+        return { contests: list.map(({ board, questions, winners, ...x }) => x) };
+      }
+      const c = contest(id);
+      if (!act && method === 'GET') return { contest: publicContest(c, { entries: c.kind === 'internal' ? entries(c.id) : null, me: me?.id }) };
+      if (c.kind !== 'internal') fail(400, 'external', 'هذه مسابقة خارجية؛ المشاركة من رابطها.');
+      const u = requireUser();
+      const list = entries(c.id);
+      let e = list.find((x) => x.uid === u.id);
+      if (act === 'start' && method === 'POST') {
+        if (contestState(c) !== 'active') fail(409, 'not_active', contestState(c) === 'upcoming' ? 'المسابقة لم تبدأ بعد.' : 'انتهت المسابقة.');
+        if (!e) { e = { uid: u.id, name: u.name, startedAt: now(), submittedAt: '', score: 0, max: 0, seconds: null, answers: null }; list.push(e); save(); }
+        if (e.submittedAt) fail(409, 'already', 'شاركت في هذه المسابقة من قبل.');
+        const dl = deadlineOf(c, e.startedAt);
+        if (dl && Date.now() > dl + GRACE_MS) fail(409, 'time_up', 'انتهى الوقت المسموح لمحاولتك.');
+        return { startedAt: e.startedAt, deadline: dl ? new Date(dl).toISOString() : '', now: now(), questions: c.questions.map((q) => publicQuestion(q)) };
+      }
+      if (act === 'submit' && method === 'POST') {
+        if (!e) fail(409, 'not_started', 'ابدأ المسابقة أولًا.');
+        if (e.submittedAt) fail(409, 'already', 'أرسلت إجاباتك من قبل.');
+        const dl = deadlineOf(c, e.startedAt);
+        const late = !!dl && Date.now() > dl + GRACE_MS;
+        const g = gradeContest(c, late ? {} : (body.answers || {}));
+        Object.assign(e, { submittedAt: now(), score: g.score, max: g.max, seconds: Math.max(0, Math.round((Date.now() - Date.parse(e.startedAt)) / 1000)), answers: Object.fromEntries(Object.entries(g.detail).map(([k, v]) => [k, v.answer])), late });
+        save();
+        return { ok: true, late, ...(c.showScore ? { score: g.score, max: g.max, right: g.right } : {}), showResultsAfterEnd: !!c.showResults, endAt: c.endAt };
+      }
+    }
+    if (what === 'daily') {
+      if (!id && method === 'GET') {
+        const list = Object.values(P.daily);
+        const cur = currentDaily(list);
+        const closed = list.filter((x) => dailyState(x) === 'closed').sort((a, b) => String(b.closeAt || b.updatedAt).localeCompare(String(a.closeAt || a.updatedAt)))[0];
+        return { current: cur ? publicDaily(cur, { answers: answers(cur.id), me: me?.id }) : null, last: closed ? publicDaily(closed, { answers: answers(closed.id), me: me?.id }) : null };
+      }
+      if (id === 'history' && method === 'GET') return { items: Object.values(P.daily).filter((x) => dailyState(x) === 'closed').sort((a, b) => String(b.publishAt).localeCompare(String(a.publishAt))).slice(0, 30).map((x) => publicDaily(x, { answers: answers(x.id), me: me?.id })) };
+      if (act === 'answer' && method === 'POST') {
+        const u = requireUser();
+        const x = daily(id);
+        if (dailyState(x) !== 'open') fail(409, 'closed', 'هذا السؤال غير متاح للإجابة الآن.');
+        const pick = cleanAnswer(x, body.choice);
+        if (!pick.length) fail(400, 'invalid', 'اختر إجابة.');
+        const list = answers(x.id);
+        if (list.some((a) => a.uid === u.id)) fail(409, 'already', 'أجبت عن هذا السؤال من قبل.');
+        list.push({ uid: u.id, name: u.name, choice: pick, correct: isRight(x, pick), at: now() });
+        save();
+        return { ok: true, choice: pick };
+      }
+    }
+    if (what === 'admin') {
+      const u = staff();
+      const [x, xid, xact, xsub] = [id, act, sub, rest[4]];
+      if (x === 'contests') {
+        if (!xid && method === 'GET') return { contests: Object.values(P.contests).map((c) => ({ ...c, stateNow: contestState(c), entries: entries(c.id).filter((e) => e.submittedAt).length, started: entries(c.id).length })).sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt))) };
+        if (!xid && method === 'POST') {
+          const prev = body.contest?.id ? P.contests[body.contest.id] : null;
+          const c = cleanContest(body.contest || {}, prev);
+          P.contests[c.id] = c; audit(u, prev ? 'تعديل مسابقة' : 'إنشاء مسابقة', c.title); save();
+          return { contest: { ...c, stateNow: contestState(c) } };
+        }
+        const c = contest(xid, false);
+        if (!xact && method === 'DELETE') { delete P.contests[c.id]; delete P.entries[c.id]; audit(u, 'حذف مسابقة', c.title); save(); return { ok: true }; }
+        if (xact === 'entries' && !xsub && method === 'GET') {
+          const ranked = rankEntries(entries(c.id));
+          return {
+            contest: { ...c, stateNow: contestState(c) },
+            entries: ranked.map((e) => ({ uid: e.uid, name: e.name, email: d.users[e.uid]?.email || '', score: e.score, max: e.max, seconds: e.seconds, startedAt: e.startedAt, submittedAt: e.submittedAt, rank: e.rank, late: !!e.late, winner: c.winners.includes(e.uid) })),
+            unfinished: entries(c.id).filter((e) => !e.submittedAt).map((e) => ({ uid: e.uid, name: e.name, startedAt: e.startedAt }))
+          };
+        }
+        if (xact === 'entries' && xsub && method === 'DELETE') { P.entries[c.id] = entries(c.id).filter((e) => e.uid !== xsub); c.winners = c.winners.filter((w) => w !== xsub); audit(u, 'حذف مشاركة من مسابقة', c.title); save(); return { ok: true }; }
+        if (xact === 'winners' && method === 'POST') {
+          const ranked = rankEntries(entries(c.id));
+          const pick = Array.isArray(body.uids) ? [...new Set(body.uids.map(String))].filter((v) => ranked.some((e) => e.uid === v)).slice(0, 50)
+            : ranked.filter((e) => e.rank <= Math.max(0, Math.min(50, Number(body.top) || c.winnersCount || 0)) && e.score > 0).map((e) => e.uid);
+          for (const v of pick.filter((w) => !c.winners.includes(w))) {
+            const e = ranked.find((y) => y.uid === v);
+            winner({ type: 'contest', refId: c.id, title: c.title, uid: v, name: e.name, detail: `المركز ${e.rank} · ${e.score} من ${e.max}`, by: u.name });
+            notify(v, { kind: 'win', text: `مبروك! فزت في مسابقة «${c.title}».`, link: `/contests/${c.id}` });
+          }
+          c.winners = pick; c.updatedAt = now(); audit(u, 'تحديد الفائزين', `${c.title} (${pick.length})`); save();
+          return { winners: c.winners };
+        }
+      }
+      if (x === 'daily') {
+        if (!xid && method === 'GET') return { questions: Object.values(P.daily).map((q) => ({ ...q, stateNow: dailyState(q), stats: dailyStats(q, answers(q.id)) })).sort((a, b) => String(b.publishAt).localeCompare(String(a.publishAt))) };
+        if (!xid && method === 'POST') {
+          const inp = body.question || {};
+          const prev = inp.id ? P.daily[inp.id] : null;
+          if (prev && answers(prev.id).length) {
+            const same = JSON.stringify(prev.options) === JSON.stringify(inp.options || prev.options) && JSON.stringify(prev.correct) === JSON.stringify((inp.correct || prev.correct).map(Number).sort((a, b) => a - b));
+            if (!same) fail(409, 'locked', 'وصلت إجابات على هذا السؤال؛ لا يمكن تغيير الخيارات أو الإجابة الصحيحة الآن.');
+          }
+          const q2 = cleanDaily(inp, prev);
+          P.daily[q2.id] = q2; audit(u, prev ? 'تعديل سؤال اليوم' : 'إضافة سؤال اليوم', q2.text.slice(0, 80)); save();
+          return { question: { ...q2, stateNow: dailyState(q2) } };
+        }
+        const q2 = daily(xid);
+        if (!xact && method === 'DELETE') { delete P.daily[q2.id]; delete P.dans[q2.id]; audit(u, 'حذف سؤال اليوم', q2.text.slice(0, 80)); save(); return { ok: true }; }
+        if (xact === 'answers' && method === 'GET') return { question: { ...q2, stateNow: dailyState(q2) }, answers: answers(q2.id).map((a) => ({ ...a, email: d.users[a.uid]?.email || '' })), stats: dailyStats(q2, answers(q2.id)) };
+        if (xact === 'status' && method === 'POST') {
+          if (!DAILY_STATUS.includes(body.status)) fail(400, 'invalid', 'حالة غير معروفة.');
+          q2.status = body.status; q2.updatedAt = now();
+          if (body.status === 'closed' && !q2.closeAt) q2.closeAt = now();
+          if (body.status === 'active' && q2.closeAt && Date.parse(q2.closeAt) <= Date.now()) q2.closeAt = '';
+          audit(u, 'تغيير حالة سؤال اليوم', body.status); save();
+          return { question: { ...q2, stateNow: dailyState(q2) } };
+        }
+        if (xact === 'draw' && method === 'POST') {
+          if (dailyState(q2) !== 'closed') fail(409, 'open', 'أغلق السؤال أولًا، ثم اسحب الفائز من الإجابات الصحيحة.');
+          if (q2.winner && !body.redraw) fail(409, 'drawn', 'سُحب فائز لهذا السؤال من قبل.');
+          const w = drawWinner(answers(q2.id), (n) => { const b = new Uint32Array(1); const lim = Math.floor(0x100000000 / n) * n; do crypto.getRandomValues(b); while (b[0] >= lim); return b[0] % n; });
+          if (!w) return { winner: null, message: 'لا توجد إجابات صحيحة؛ لا يوجد فائز لهذا السؤال.' };
+          const prevW = q2.winner;
+          q2.winner = { uid: w.uid, name: w.name, at: now(), pool: w.pool, by: u.name };
+          winner({ type: 'daily', refId: q2.id, title: q2.text.slice(0, 140), uid: w.uid, name: w.name, detail: `سحب عشوائي من ${w.pool} إجابة صحيحة${prevW ? ` (إعادة سحب بدل ${prevW.name})` : ''}`, by: u.name });
+          notify(w.uid, { kind: 'win', text: 'مبروك! فزت في سحب سؤال اليوم.', link: '/daily' });
+          audit(u, 'سحب فائز سؤال اليوم', `${w.name} من ${w.pool}`); save();
+          return { winner: q2.winner };
+        }
+      }
+      if (x === 'winners' && method === 'GET') return { items: P.winners };
+    }
+    fail(404, 'not_found', 'غير موجود.');
+  }
+
+  function shopRoute() {
+    const [what, x, xid] = rest;
+    if (what === 'orders' && !x) {
+      if (method === 'POST') {
+        if (body.website) return { ok: true, ref: '—' };
+        const me = session();
+        const o = cleanOrder({ ...body, name: body.name || me?.name });
+        const oid = rid('o');
+        d.orders[oid] = { id: oid, ref: oid.slice(-6).toUpperCase(), ...o, uid: me?.id || '', status: 'new', note: '', at: now(), updatedAt: '' };
+        save();
+        return { ok: true, ref: d.orders[oid].ref, id: oid };
+      }
+      if (method === 'GET') { const u = requireUser(); return { orders: Object.values(d.orders).filter((o) => o.uid === u.id).sort((a, b) => b.at.localeCompare(a.at)).map((o) => ({ id: o.id, ref: o.ref, serviceTitle: o.serviceTitle, status: o.status, at: o.at, updatedAt: o.updatedAt })) }; }
+    }
+    if (what === 'admin' && x === 'orders') {
+      const u = requireUser(['owner']);
+      if (!xid && method === 'GET') return { orders: Object.values(d.orders).sort((a, b) => b.at.localeCompare(a.at)) };
+      const o = d.orders[xid];
+      if (!o) fail(404, 'not_found', 'الطلب غير موجود.');
+      if (method === 'DELETE') { delete d.orders[xid]; audit(u, 'حذف طلب', o.ref); save(); return { ok: true }; }
+      if (method === 'POST') {
+        if (body.status !== undefined && !ORDER_STATUSES.includes(body.status)) fail(400, 'invalid', 'حالة غير معروفة.');
+        if (body.status !== undefined) o.status = body.status;
+        if (body.note !== undefined) o.note = clean(body.note, 1000);
+        o.updatedAt = now(); audit(u, 'تحديث طلب', o.ref); save();
+        return { order: o };
+      }
+    }
+    fail(404, 'not_found', 'غير موجود.');
   }
 }
 

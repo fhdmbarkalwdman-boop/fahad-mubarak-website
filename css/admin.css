@@ -382,3 +382,50 @@ fieldset.field legend{margin-bottom:6px;font-weight:500}
 .copy-list span{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 .copy-list code{overflow-wrap:anywhere;font-size:.85rem}
 .copy-list .btn{flex:none}
+
+/* ================= 2.03: orders, contests, question of the day, winners, one-click publish ================= */
+.chip-xs{min-height:26px;padding:2px 10px;font-size:.72rem}
+.adm-menu-row .chip-xs.is-active{background:var(--play);border-color:var(--play);color:#fff}
+.order-ref{display:inline-grid;place-items:center;min-width:64px;padding:4px 8px;border-radius:10px;background:var(--surface-3);color:var(--ink);font-weight:600;font-size:.8rem;font-variant-numeric:tabular-nums}
+.order-contact{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0}
+.order-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--brand-ink);font-weight:500}
+.order-status select{min-width:150px}
+.adm-thumb{width:46px;height:46px;flex:none;border-radius:12px;overflow:hidden}
+.adm-thumb .media{width:100%;height:100%;border-radius:0}
+.adm-board{min-width:560px}
+.adm-board input[type=checkbox]{width:18px;height:18px;accent-color:var(--sun)}
+.plain-list{list-style:none;display:grid;gap:6px}
+.plain-list li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.daily-admin-stats{list-style:none;display:grid;gap:6px;margin-bottom:10px}
+.daily-admin-stats li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-radius:12px;background:var(--surface-2)}
+.daily-admin-stats li.is-right{background:color-mix(in srgb,var(--success) 12%,var(--surface));color:var(--success)}
+.adm-versions{list-style:none;display:grid;gap:6px;margin:8px 0}
+.adm-versions li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:10px;background:var(--surface-2);font-size:.88rem}
+.adm-oneclick{border-color:color-mix(in srgb,var(--brand) 35%,var(--line));background:linear-gradient(180deg,var(--brand-soft),var(--surface) 60%)}
+/* question builder */
+.qe{display:grid;gap:12px;margin:0 0 14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface-2)}
+.qe legend{display:flex;align-items:center;gap:8px;padding:0 6px;font-weight:600;color:var(--ink)}
+.qe .quiz-n{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:9px;background:var(--play);color:#fff;font-size:.8rem}
+.qe-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qe-tools select{width:auto;min-width:150px}
+.qe-tools select~.icon-btn:first-of-type{margin-inline-start:auto}
+.qe-opts{list-style:none;display:grid;gap:8px;margin:4px 0 6px}
+.qe-opts li{display:flex;align-items:center;gap:8px}
+.qe-opts .input{flex:1}
+.qe-right{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1.5px solid var(--line-strong);border-radius:12px;background:var(--surface);cursor:pointer}
+.qe-right input{width:20px;height:20px;accent-color:var(--success)}
+.qe-right:has(input:checked){border-color:var(--success);background:color-mix(in srgb,var(--success) 12%,var(--surface))}
+.qe-fixed{flex:1;padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.q-img{display:grid;gap:8px}
+.q-img-prev{display:grid;place-items:center;min-height:60px;max-width:360px;padding:6px;border:1.5px dashed var(--line-strong);border-radius:14px;background:var(--surface)}
+.q-img-prev .media{width:100%;border-radius:10px}
+.seg-opt{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500}
+.seg-opt input{accent-color:var(--brand)}
+.seg-opt:has(input:checked){border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+[role=radiogroup].seg{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;background:none}
+.quiz-preview .quiz-bar{position:static}
+@media (max-width:640px){
+  .qe{padding:12px}
+  .qe-tools select{flex:1}
+  .order-status select{min-width:0;width:100%}
+}

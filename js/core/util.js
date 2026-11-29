@@ -42,6 +42,17 @@ const monthFmt = (() => {
   catch { return null; }
 })();
 
+const dtFmt = (() => {
+  try { return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
+  catch { return null; }
+})();
+/** a moment (date and time), e.g. contest start and end */
+export function fmtDateTime(v) {
+  const d = v ? new Date(v) : null;
+  if (!d || isNaN(d)) return '';
+  return dtFmt ? dtFmt.format(d) : d.toISOString().slice(0, 16).replace('T', ' ');
+}
+
 export function parseDate(v) {
   if (!v) return null;
   const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(v) ? v + 'T12:00:00' : v);
