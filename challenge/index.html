@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحدي أساسيات البرمجة | فهد مبارك</title>
+<meta name="description" content="مسابقة من فهد مبارك: عشرة أسئلة في أساسيات HTML وCSS وJavaScript وPython. أرسل إجاباتك، وتُعلن النتائج والفائزون في موقع alshanar01.sa.">
+<meta name="theme-color" content="#0c8577">
+<meta name="google-site-verification" content="38dQUQsetLeiWIazEz3m9YbfayHipxCCRAZ6J0J8JCY" />
+<meta name="google-site-verification" content="zcwF5VnyjQbcCp30LYQqi0iDiqMfiDVsqyaATnltOBE" />
+<link rel="canonical" href="https://alshanar01.sa/challenge/">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="فهد مبارك">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="تحدي أساسيات البرمجة">
+<meta property="og:description" content="عشرة أسئلة في HTML وCSS وJavaScript وPython. شارك وأرسل إجاباتك، وتُعلن النتائج والفائزون في موقع فهد مبارك.">
+<meta property="og:url" content="https://alshanar01.sa/challenge/">
+<meta property="og:image" content="https://alshanar01.sa/challenge/cover.jpg">
+<meta property="og:image:alt" content="تحدي أساسيات البرمجة">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Readex Pro';src:url(/fonts/ReadexPro-var.woff2) format('woff2');font-weight:300 700;font-display:swap}
+:root{
+  --brand:#0c8577;--brand-deep:#075e54;--brand-soft:#e3f3ef;--play:#6c5ce7;--play-soft:#efedfd;--sun:#f5b324;
+  --bg:#f5f3ee;--surface:#fff;--ink:#14211e;--muted:#5d6b67;--line:#e4e1d8;--danger:#c8372d;--success:#178a52;
+  --r:16px;--r-lg:24px;--shadow:0 10px 30px rgba(20,33,30,.08);
+  --grad:linear-gradient(125deg,var(--brand-deep) 0%,var(--brand) 45%,#4f58c9 85%,var(--play) 100%);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1715;--surface:#16211e;--ink:#eef4f2;--muted:#a3b3ae;--line:#26352f;--brand-soft:#123b33;--play-soft:#221f45;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Readex Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+/* header */
+.hero{background:var(--grad);color:#fff;padding:28px 0 92px;position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;top:-220px;left:-160px;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 65%);z-index:-1}
+.hero::after{content:"";position:absolute;width:620px;height:620px;border-radius:50%;bottom:-420px;right:-200px;border:2px solid rgba(255,255,255,.14);z-index:-1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
+.mark{width:40px;height:40px;border-radius:13px;background:#fff;color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:20px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);font-size:.85rem;font-weight:500}
+.pill.sun{background:var(--sun);color:#2b1d00;border:0;font-weight:700}
+.hero h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.2;margin-top:34px;font-weight:700}
+.hero p{color:rgba(255,255,255,.88);margin-top:10px;max-width:600px;font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+/* card */
+main.wrap,#entry{display:flex;flex-direction:column;gap:18px}
+main.wrap{margin-top:-64px;position:relative}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:clamp(18px,4vw,32px);position:relative}
+h2{font-size:1.25rem;margin-bottom:12px}
+.rules{list-style:none;display:grid;gap:10px}
+.rules li{display:flex;gap:10px;align-items:flex-start}
+.rules li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;border-radius:7px;background:var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c8577' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat}
+.prize{margin-top:16px;padding:12px 16px;border-radius:var(--r);background:#fff6df;color:#5a4100}
+@media (prefers-color-scheme:dark){.prize{background:#3a2f12;color:#ffe3a1}}
+.field{display:grid;gap:6px;margin-top:14px}
+.field span{font-size:.92rem;font-weight:500}
+.field small{color:var(--muted);font-size:.8rem}
+.input{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:48px}
+.input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.92rem}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--brand);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;border:0;border-radius:999px;padding:12px 26px;min-height:50px;cursor:pointer;text-decoration:none;transition:transform .15s,background-color .15s,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-deep)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:22px}
+.err{color:var(--danger);font-size:.9rem;min-height:1.2em}
+/* quiz */
+.bar{position:sticky;top:10px;z-index:5;display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:999px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:16px}
+.track{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--play);border-radius:99px;transition:width .3s}
+.count{font-size:.88rem;font-weight:600;white-space:nowrap}
+.q{border:0;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.q legend{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:1.04rem;line-height:1.7;margin-bottom:12px}
+.n{flex:none;display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:10px;background:var(--play);color:#fff;font-size:.85rem;margin-top:1px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background-color .15s}
+.opt input{width:20px;height:20px;accent-color:var(--play);flex:none}
+.opt:has(input:checked){border-color:var(--play);background:var(--play-soft)}
+.opt code,.q code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;unicode-bidi:isolate;background:var(--bg);padding:1px 6px;border-radius:6px;font-size:.92em}
+.q.missing .opts{outline:2px solid var(--danger);outline-offset:4px;border-radius:14px}
+/* states */
+.state{text-align:center;padding:12px 0}
+.state .ic{width:72px;height:72px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;background:var(--brand);color:#fff}
+.state .ic svg{width:36px;height:36px}
+.state.closed .ic{background:var(--muted)}
+.state p{color:var(--muted)}
+.ref{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-weight:600;direction:ltr}
+[hidden]{display:none!important}
+.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:28px 16px 36px}
+footer a{color:var(--brand);font-weight:600;text-decoration:none}
+@media (max-width:480px){.actions .btn{flex:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://alshanar01.sa" rel="noopener"><span class="mark">ف</span>فهد مبارك</a>
+      <span class="pill" id="statePill">مسابقة</span>
+    </div>
+    <h1>تحدي أساسيات البرمجة</h1>
+    <p>عشرة أسئلة قصيرة في HTML وCSS وJavaScript وPython. أجب عنها كلها وأرسل إجاباتك، وتُعلن النتائج والفائزون في موقعي.</p>
+    <div class="meta">
+      <span class="pill sun">١٠ أسئلة</span>
+      <span class="pill">اختيار من متعدد</span>
+      <span class="pill" id="datesPill" hidden></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 1) intro -->
+  <section class="card" id="intro">
+    <h2>قبل أن تبدأ</h2>
+    <ul class="rules">
+      <li>مشاركة واحدة لكل شخص، ويُعتمد أول إرسال فقط.</li>
+      <li>أجب عن الأسئلة العشرة كلها، ثم راجع إجاباتك قبل الإرسال؛ لا يمكن التعديل بعده.</li>
+      <li>الترتيب حسب عدد الإجابات الصحيحة، وعند التعادل يتقدّم الأسبق في الإرسال.</li>
+      <li><span>تُعلن النتائج وأسماء الفائزين في موقع <a href="https://alshanar01.sa/contests" rel="noopener">alshanar01.sa</a> بعد انتهاء المسابقة.</span></li>
+    </ul>
+    <p class="prize" id="prize" hidden></p>
+  </section>
+
+  <!-- closed / not started -->
+  <section class="card" id="closed" hidden>
+    <div class="state closed">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <h2 id="closedTitle">انتهت المسابقة</h2>
+      <p id="closedText">شكرًا لكل من شارك. تجد النتائج في موقعي.</p>
+      <p style="margin-top:14px"><a class="btn btn-primary" href="https://alshanar01.sa/contests" rel="noopener">النتائج في الموقع</a></p>
+    </div>
+  </section>
+
+  <!-- The form must stay in the HTML (not built by script) so Netlify Forms can detect it on deploy. -->
+  <form name="contest-entry" id="entry" method="POST" action="/challenge/" data-netlify="true" netlify-honeypot="website" novalidate>
+    <input type="hidden" name="form-name" value="contest-entry">
+    <input type="hidden" name="contest" value="تحدي أساسيات البرمجة">
+    <input type="hidden" name="seconds" id="seconds" value="">
+    <input type="hidden" name="ref" id="refField" value="">
+    <p class="hp"><label>لا تملأ هذا الحقل <input name="website" tabindex="-1" autocomplete="off"></label></p>
+
+    <!-- 2) who -->
+    <section class="card" id="step-who">
+      <h2>بياناتك</h2>
+      <label class="field"><span>الاسم *</span><input class="input" name="name" id="name" maxlength="60" autocomplete="name" required><small>يظهر في النتائج إن كنت من الفائزين.</small></label>
+      <label class="field"><span>البريد الإلكتروني *</span><input class="input" type="email" name="email" id="email" maxlength="120" autocomplete="email" dir="ltr" required><small>للتواصل معك إن فزت فقط، ولا يُنشر.</small></label>
+      <label class="check"><input type="checkbox" name="consent" id="consent" value="نعم" required><span>أوافق على شروط المسابقة، وعلى ظهور اسمي في النتائج إن فزت.</span></label>
+      <div class="actions"><span class="err" id="errWho" role="alert"></span><button type="button" class="btn btn-primary" id="start">ابدأ التحدي</button></div>
+    </section>
+
+    <!-- 3) questions -->
+    <section class="card" id="step-quiz" hidden>
+      <div class="bar"><div class="track"><i id="progress"></i></div><span class="count"><b id="done">0</b> من 10</span></div>
+
+      <fieldset class="q"><legend><span class="n">1</span>أي لغة تُستخدم لبناء هيكل صفحة الويب؟</legend><div class="opts">
+        <label class="opt"><input type="radio" name="q1" value="CSS">CSS</label>
+        <label class="opt"><input type="radio" name="q1" value="HTML">HTML</label>
+        <label class="opt"><input type="radio" name="q1" value="Python">Python</label>
+        <label class="opt"><input type="radio" name="q1" value="SQL">SQL</label></div></fieldset>
+
+      <fieldset class="q"><legend><span class="n">2</span>أي خاصية في CSS تغيّر لون النص؟</legend><div class="opts">
+        <label class="opt"><input type="radio" name="q2" value="background"><code>background</code></label>
+        <label class="opt"><input type="radio" name="q2" value="font-size"><code>font-size</code></label>
+        <label class="opt"><input type="radio" name="q2" value="color"><code>color</code></label>
+        <label class="opt"><input type="radio" name="q2" value="border"><code>border</code></label></div></fieldset>
+
+      <fieldset class="q"><legend><span class="n">3</span><span>ماذا يطبع الأمر <code>print(2 + 3 * 2)</code> في بايثون؟</span></legend><div class="opts">
+        <label class="opt"><input type="radio" name="q3" value="10">10</label>
+        <label class="opt"><input type="radio" name="q3" value="8">8</label>
+        <label class="opt"><input type="radio" name="q3" value="12">12</label>
+        <label class="opt"><input type="radio" name="q3" value="7">7</label></div></fieldset>
+
+      <fieldset class="q"><legend><span class="n">4</span>أي وسم في HTML يُستخدم لإنشاء رابط؟</legend><div class="opts">
+        <label class="opt"><input type="radio" name="q4" value="link"><code>&lt;link&gt;</code></label>
+        <label class="opt"><input type="radio" name="q4" value="href"><code>&lt;href&gt;</code></label>
+        <label class="opt"><input type="radio" name="q4" value="url"><code>&lt;url&gt;</code></label>
+        <label class="opt"><input type="radio" name="q4" value="a"><code>&lt;a&gt;</code></label></div></fieldset>
+
+      <fieldset class="q"><legend><span class="n">5</span>في JavaScript، أي كلمة تعرّف متغيرًا لا يمكن إعادة إسناد قيمته؟</legend><div class="opts">
+        <label class="opt"><input type="radio" name="q5" value="const"><code>const</code></label>
+        <label class="opt"><input type="radio" name="q5" value="let"><code>let</code></label>
+        <label class="opt"><input type="radio" name="q5" value="var"><code>var</code></label>
+        <label class="opt"><input type="radio" name="q5" value="static"><code>static</code></label></div></fieldset>
+
+      <fieldset class="q"><legend><span class="n">6</span><span>ما ناتج <code>"5" + 3</code> في JavaScript؟</span></legend><div class="opts">
+        <label class="opt"><input type="radio" name="q6" value="8"><code>8</code></label>
+        <label class="opt"><input type="radio" name="q6" value="error">خطأ</label>
+        <label class="opt"><input type="radio" name="q6" value="53"><code>"53"</code></label>
+        <label class="opt"><input type="radio" name="q6" value="undefined"><code>undefined</code></label></div></fieldset>
+
+      <fieldset class="q"><legend><span class="n">7</span><span>في بايثون، ما نوع القيمة <code>[1, 2, 3]</code>؟</span></legend><div class="opts">
+        <label class="opt"><input type="radio" name="q7" value="tuple"><code>tuple</code></label>
+        <label class="opt"><input type="radio" name="q7" value="dict"><code>dict</code></label>
+        <label class="opt"><input type="radio" name="q7" value="set"><code>set</code></label>
+        <label class="opt"><input type="radio" name="q7" value="list"><code>list</code></label></div></fieldset>
+
+      <fieldset class="q"><legend><span class="n">8</span>أي من التالي يكرّر تنفيذ أوامر عددًا محددًا من المرات؟</legend><div class="opts">
+        <label class="opt"><input type="radio" name="q8" value="for">حلقة <code>for</code></label>
+        <label class="opt"><input type="radio" name="q8" value="if">جملة <code>if</code></label>
+        <label class="opt"><input type="radio" name="q8" value="def">الكلمة <code>def</code></label>
+        <label class="opt"><input type="radio" name="q8" value="return">الكلمة <code>return</code></label></div></fieldset>
+
+      <fieldset class="q"><legend><span class="n">9</span>ماذا يعني الاختصار CSS؟</legend><div class="opts">
+        <label class="opt"><input type="radio" name="q9" value="Computer Style System">Computer Style System</label>
+        <label class="opt"><input type="radio" name="q9" value="Cascading Style Sheets">Cascading Style Sheets</label>
+        <label class="opt"><input type="radio" name="q9" value="Creative Style Sheets">Creative Style Sheets</label>
+        <label class="opt"><input type="radio" name="q9" value="Colorful Style Syntax">Colorful Style Syntax</label></div></fieldset>
+
+      <fieldset class="q"><legend><span class="n">10</span><span>في بايثون، ما ناتج <code>len("فهد")</code>؟</span></legend><div class="opts">
+        <label class="opt"><input type="radio" name="q10" value="2">2</label>
+        <label class="opt"><input type="radio" name="q10" value="6">6</label>
+        <label class="opt"><input type="radio" name="q10" value="4">4</label>
+        <label class="opt"><input type="radio" name="q10" value="3">3</label></div></fieldset>
+
+      <div class="actions"><span class="err" id="errQuiz" role="alert"></span><button type="submit" class="btn btn-primary" id="send">إرسال الإجابات</button></div>
+    </section>
+  </form>
+
+  <!-- 4) done -->
+  <section class="card" id="done-card" hidden>
+    <div class="state">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <h2>وصلت إجاباتك</h2>
+      <p>شكرًا لمشاركتك! تُعلن النتائج وأسماء الفائزين في موقعي بعد انتهاء المسابقة.</p>
+      <span class="ref" id="ref"></span>
+      <p style="margin-top:16px"><a class="btn btn-ghost" href="https://alshanar01.sa/contests" rel="noopener">مسابقات أخرى في الموقع</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>من تصميم وتنظيم <a href="https://alshanar01.sa" rel="noopener">فهد مبارك</a></footer>
+
+<script src="/challenge/challenge.js" defer></script>
+</body>
+</html>
