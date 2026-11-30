@@ -1,6 +1,6 @@
 {
  "version": "2.03",
- "generated": "2026-11-29T12:34:28.789Z",
+ "generated": "2026-11-30T11:55:34.281Z",
  "files": [
   "README.md",
   "css/admin.css",
@@ -9,6 +9,7 @@
   "favicon.svg",
   "fonts/LICENSE-ReadexPro-OFL.txt",
   "fonts/ReadexPro-var.woff2",
+  "googleb5733d377d4efe89.html",
   "js/admin/admin.js",
   "js/admin/auth.js",
   "js/admin/extra.js",

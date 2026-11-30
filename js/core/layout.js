@@ -178,7 +178,7 @@ function renderFooter() {
       ${s.email ? `<a class="footer-mail" href="mailto:${esc(s.email)}" dir="ltr">${icon('mail')} ${esc(s.email)}</a>` : ''}
     </div>
     <div class="footer-bottom">
-      <span>© ${new Date().getFullYear()} ${esc(s.fullName || s.siteName)}. جميع الحقوق محفوظة.</span>
+      <span>© ${esc(/^\d{4}$/.test(String(s.copyrightYear || '')) ? s.copyrightYear : new Date().getFullYear())} ${esc(s.fullName || s.siteName)}. جميع الحقوق محفوظة.</span>
       <span><a href="/versions" class="version-pill">الإصدار ${esc(s.version || '2.03')}</a>${s.versionDate ? ` · آخر تحديث ${esc(fmtDate(s.versionDate))}` : ''}</span>
     </div>
   </div>`;

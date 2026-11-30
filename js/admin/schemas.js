@@ -297,7 +297,7 @@ export const SETTINGS_FORMS = {
   identity: {
     label: 'هوية الموقع', fields: [
       T('siteName', 'اسم الموقع', { required: true }), T('fullName', 'الاسم الكامل', { required: true }), T('nameEn', 'الاسم بالإنجليزية', { ltr: true }),
-      T('tagline', 'وصف قصير'), { name: 'footerText', label: 'نص التذييل', type: 'textarea', rows: 2 },
+      T('tagline', 'وصف قصير'), { name: 'footerText', label: 'نص التذييل', type: 'textarea', rows: 2 }, T('copyrightYear', 'سنة الحقوق في التذييل', { ltr: true, max: 4, hint: 'أربعة أرقام مثل 2027. اتركه فارغًا لتظهر السنة الحالية تلقائيًا.' }),
       T('version', 'رقم الإصدار', { ltr: true }), { name: 'versionDate', label: 'تاريخ الإصدار', type: 'date' }
     ]
   },
