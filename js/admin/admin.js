@@ -162,8 +162,62 @@ function navHTML(tab, role) {
 const tabLabel = (tab) => (NAV.flatMap((x) => x.items).find(([id]) => id === tab) || [])[1] || (SCHEMAS[tab]?.label) || 'لوحة التحكم';
 const tabIcon = (tab) => (NAV.flatMap((x) => x.items).find(([id]) => id === tab) || [])[2] || 'grid';
 
+/* ---------- automatic publishing ----------
+ * On the live site (functions + Netlify Blobs) the owner's saves go to visitors by themselves: no
+ * «publish» step, no files to upload, no Netlify deploy (so no deploy credits). It can be switched
+ * off on a device from the Publish tab; then «نشر الآن» does it by hand. */
+const AUTO_KEY = 'fm:autopublish';
+const autoOn = () => safeLS.get(AUTO_KEY) !== 'off';
+let autoMode = '', autoBound = false, autoTimer = 0, autoRunning = false, autoAgain = false;
+let autoState = { status: 'idle', msg: '', at: '' };
+const autoEligible = () => autoMode === 'server' && isOwner() && autoOn();
+function autoHTML() {
+  if (!autoEligible()) return '';
+  const st = autoState.status;
+  if (store.isStale() && st !== 'publishing') return `<div class="adm-strip is-warn adm-autopub">${icon('alert')}<span>نُشرت نسخة أحدث من الموقع من جهاز آخر، فأوقفت النشر التلقائي حتى لا تُستبدل. اختر النسخة المعتمدة من صفحة النشر.</span><a class="btn btn-sm btn-primary" href="/admin/publish">صفحة النشر</a></div>`;
+  if (st === 'error') return `<div class="adm-strip is-warn adm-autopub">${icon('alert')}<span>تعذر النشر التلقائي: ${esc(autoState.msg)}</span><button type="button" class="btn btn-sm btn-primary" data-autopub-retry>${icon('refresh')} إعادة المحاولة</button></div>`;
+  if (st === 'pending' || st === 'publishing' || store.isDirty()) return `<div class="adm-strip adm-autopub is-busy">${icon('upload')}<span>${st === 'publishing' ? 'جارٍ نشر تعديلاتك للزوار…' : 'تعديلاتك محفوظة، وتُنشر للزوار تلقائيًا خلال ثوانٍ…'}</span></div>`;
+  if (st === 'done') return `<div class="adm-strip adm-autopub is-ok">${icon('check')}<span>نُشر للزوار ${esc(relTime(autoState.at))}${autoState.missing ? ` — ${fmtNum(autoState.missing)} صورة غير موجودة على هذا الجهاز فلم تُرفع` : ''}.</span><a class="btn btn-sm btn-ghost" href="/" target="_blank" rel="noopener">${icon('external')} عرض الموقع</a></div>`;
+  return '';
+}
+function paintAuto() {
+  const html = autoHTML();
+  document.querySelectorAll('[data-autopub-slot]').forEach((el) => { el.innerHTML = html; });
+}
+function scheduleAuto(delay = 1500) {
+  if (!autoEligible()) return;
+  clearTimeout(autoTimer);
+  if (autoState.status !== 'publishing') autoState = { status: 'pending', msg: '', at: '' };
+  paintAuto();
+  autoTimer = setTimeout(runAuto, delay);
+}
+async function runAuto() {
+  if (!autoEligible()) return;
+  if (autoRunning) { autoAgain = true; return; }
+  if (store.isStale()) { autoState = { status: 'idle', msg: '', at: '' }; paintAuto(); return; }
+  if (!store.isDirty()) { if (autoState.status === 'pending') autoState = { status: 'idle', msg: '', at: '' }; paintAuto(); return; }
+  autoRunning = true; autoState = { status: 'publishing', msg: '', at: '' }; paintAuto();
+  try {
+    const r = await publishNow(() => {});
+    autoState = { status: 'done', msg: '', at: r.publishedAt || nowISO(), missing: r.missing || 0 };
+  } catch (e) {
+    autoState = { status: 'error', msg: e.status === 409 ? 'نُشرت نسخة أحدث من جهاز آخر؛ حدّث الصفحة ثم عدّل من جديد.' : (e.message || 'خطأ غير معروف'), at: '' };
+  } finally {
+    autoRunning = false; paintAuto();
+    if (autoAgain) { autoAgain = false; scheduleAuto(600); }
+  }
+}
+function bindAuto(mode) {
+  autoMode = mode;
+  if (autoBound) return;
+  autoBound = true;
+  store.on((ev) => { if (ev.type === 'work' && !['init', 'adopt', 'other-tab'].includes(ev.reason)) scheduleAuto(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-autopub-retry]')) scheduleAuto(0); });
+}
+
 function statusStrip() {
   if (!isOwner()) return '';
+  if (autoEligible()) return `<div data-autopub-slot>${autoHTML()}</div>`;
   const dirty = store.isDirty(), stale = store.isStale();
   if (!dirty && !stale && !store.preview) return '';
   return `<div class="adm-strip${stale ? ' is-warn' : ''}">${icon(stale ? 'alert' : 'refresh')}<span>${stale ? 'نُشرت نسخة أحدث من الموقع بعد بدء تعديلاتك على هذا الجهاز. راجع صفحة النشر قبل المتابعة.' : 'لديك تعديلات محفوظة على هذا الجهاز ولم تُنشر للزوار بعد.'}</span>
@@ -204,7 +258,7 @@ const dropDraft = (k) => safeLS.remove(DRAFT(k));
 
 function saveResult(res, okMsg = 'حُفظت التغييرات على هذا الجهاز.') {
   if (res && res.ok === false) { toast(res.error || 'تعذر الحفظ.', 'error'); return false; }
-  toast(okMsg);
+  toast(autoEligible() ? (/أُنشئت/.test(okMsg) ? okMsg : 'حُفظ، ويُنشر للزوار تلقائيًا.') : okMsg);
   return true;
 }
 
@@ -256,7 +310,8 @@ TABS.dashboard = () => {
       <div class="adm-kpis">${counts.map((c) => `<a class="adm-kpi" href="/admin/${c}">${icon(SCHEMAS[c].icon)}<b>${fmtNum(live(c).length)}</b><small>${esc(SCHEMAS[c].label)}</small></a>`).join('')}</div>
       <div class="adm-grid">
         <section class="panel"><h2>${icon('plus')} إضافة سريعة</h2><div class="adm-quick">${quick.map(([c, l, ic]) => `<a class="btn btn-outline" href="/admin/${c}/new">${icon(ic)} ${l}</a>`).join('')}</div></section>
-        ${u.role === 'owner' ? `<section class="panel"><h2>${icon('upload')} حالة النشر</h2>${diff.length ? `<p>لديك تغييرات غير منشورة في: ${diff.map((d) => `<b>${esc(COLLECTION_LABEL[d.collection] || d.collection)}</b>`).join('، ')}.</p><a class="btn btn-primary" href="/admin/publish">مراجعة ونشر</a>` : '<p class="muted">لا توجد تغييرات بانتظار النشر. الموقع المنشور مطابق لنسختك.</p>'}${store.workMeta.lastExportAt ? `<p class="muted small">آخر تجهيز للنشر: ${esc(relTime(store.workMeta.lastExportAt))}</p>` : ''}</section>`
+        ${u.role === 'owner' && autoEligible() ? `<section class="panel"><h2>${icon('upload')} حالة النشر</h2><p>${icon('check')} <b>النشر تلقائي:</b> كل ما تحفظه هنا يظهر للزوار مباشرة من قاعدة بيانات الموقع، بدون رفع ملفات وبدون نشر جديد على Netlify.</p><a class="btn btn-outline btn-sm" href="/admin/publish">${icon('settings')} إعدادات النشر والنسخ السابقة</a></section>`
+          : u.role === 'owner' ? `<section class="panel"><h2>${icon('upload')} حالة النشر</h2>${diff.length ? `<p>لديك تغييرات غير منشورة في: ${diff.map((d) => `<b>${esc(COLLECTION_LABEL[d.collection] || d.collection)}</b>`).join('، ')}.</p><a class="btn btn-primary" href="/admin/publish">مراجعة ونشر</a>` : '<p class="muted">لا توجد تغييرات بانتظار النشر. الموقع المنشور مطابق لنسختك.</p>'}${store.workMeta.lastExportAt ? `<p class="muted small">آخر تجهيز للنشر: ${esc(relTime(store.workMeta.lastExportAt))}</p>` : ''}</section>`
           : `<section class="panel"><h2>${icon('send')} إرسال مساهمتك</h2><p class="muted">بعد إضافة المحتوى، صدّر ملف المساهمة وأرسله للمالك ليراجعه وينشره.</p><button type="button" class="btn btn-primary" data-contrib>${icon('download')} تصدير ملف المساهمة</button></section>`}
       </div>
       ${communityPanel()}
@@ -792,7 +847,7 @@ TABS.publish = (ctx) => {
   const direct = ctx.st.mode === 'server' && ctx.st.features?.publish;
   const oneClick = ctx.st.mode === 'server';
   return {
-    html: `${head('النشر', SINGLE ? 'نزّل نسخة محدّثة من ملف الموقع تتضمن تعديلاتك.' : 'انقل تعديلاتك من هذا الجهاز إلى الموقع المنشور.')}
+    html: `${head('النشر', SINGLE ? 'نزّل نسخة محدّثة من ملف الموقع تتضمن تعديلاتك.' : oneClick ? 'ما تحفظه في لوحة التحكم يُنشر للزوار من قاعدة بيانات الموقع مباشرة، بدون رفع ملفات وبدون نشر جديد على Netlify.' : 'انقل تعديلاتك من هذا الجهاز إلى الموقع المنشور.')}
       ${stale ? `<section class="panel adm-danger"><h2>${icon('alert')} الموقع المنشور تغيّر</h2><p>نُشرت نسخة أحدث من الموقع بعد بدء تعديلاتك (ربما من جهاز آخر). النشر الآن سيستبدلها بنسختك.</p><div class="actions"><button type="button" class="btn btn-outline" data-keep>الإبقاء على نسختي</button><button type="button" class="btn btn-danger" data-adopt>اعتماد النسخة المنشورة (تجاهل تعديلاتي)</button></div></section>` : ''}
       <section class="panel"><h2>${icon('list')} التغييرات غير المنشورة</h2>${diff.length ? `<ul class="adm-diff">${diff.map((d) => `<li><b>${esc(COLLECTION_LABEL[d.collection] || d.collection)}</b>${d.added ? badge(`+${d.added} جديد`, 'success') : ''}${d.changed ? badge(`${d.changed} معدّل`, 'info') : ''}${d.removed ? badge(`${d.removed} محذوف`, 'danger') : ''}</li>`).join('')}</ul>` : '<p class="muted">لا توجد تغييرات. الموقع المنشور مطابق لنسختك.</p>'}
         <div class="actions"><button type="button" class="btn btn-outline" data-preview-toggle>${icon('eye')} ${store.preview ? 'إنهاء المعاينة' : 'معاينة الموقع بتعديلاتي'}</button></div></section>
@@ -805,22 +860,25 @@ TABS.publish = (ctx) => {
             <li>للنشر على الإنترنت: من Netlify › Deploys اسحب مجلدًا فيه الملف باسم <code>index.html</code> وأفلته.</li>
             <li>إن كنت تستخدم النسخة متعددة الملفات من GitHub: استخدم «ملف البيانات فقط» وضعه في <code>data/site.json</code>.</li>
           </ol></details></section>` : ''}
-      ${oneClick ? `<section class="panel adm-publish adm-oneclick"><h2>${icon('upload')} النشر بنقرة واحدة</h2>
-          <p class="muted small">تُحفظ تعديلاتك وصورك في تخزين الموقع نفسه (Netlify Blobs)، وتظهر للزوار فورًا دون GitHub أو مفاتيح. نسخك السابقة محفوظة ويمكن استعادتها.</p>
-          <div class="actions" style="margin-top:12px"><button type="button" class="btn btn-primary btn-lg" data-oneclick${diff.length || stale ? '' : ' disabled'}>${icon('upload')} نشر الآن</button></div>
+      ${oneClick ? `<section class="panel adm-publish adm-oneclick"><h2>${icon('upload')} النشر التلقائي</h2>
+          <p class="muted small">تُحفظ تعديلاتك وصورك في قاعدة بيانات الموقع (Netlify Blobs) وتظهر للزوار خلال ثوانٍ من الحفظ. لا تحتاج رفع ملفات، ولا يُستهلك رصيد نشر في Netlify. نسخك السابقة محفوظة ويمكن استعادتها.</p>
+          <label class="check adm-auto-toggle"><input type="checkbox" data-auto-toggle${autoOn() ? ' checked' : ''}><span><b>انشر تلقائيًا عند كل حفظ</b><small class="muted"> (على هذا الجهاز)</small></span></label>
+          <div class="actions" style="margin-top:12px"><button type="button" class="btn ${autoOn() ? 'btn-outline' : 'btn-primary btn-lg'}" data-oneclick${diff.length || stale ? '' : ' disabled'}>${icon('upload')} نشر الآن</button></div>
           <div data-oneclick-status aria-live="polite"></div>
           <details class="adm-howto" data-versions><summary>النسخ المنشورة السابقة</summary><div data-versions-list><p class="muted small">…</p></div></details></section>` : ''}
+      ${oneClick ? `<details class="panel adm-advanced"><summary>${icon('settings')} خيارات متقدمة: نسخ احتياطية وملفات (لا تحتاجها للنشر)</summary>` : ''}
       ${direct ? `<section class="panel adm-publish"><h2>${icon('upload')} ${oneClick ? 'أو: ' : ''}النشر عبر GitHub</h2><p class="muted small">يحفظ التغييرات في مستودع GitHub، فيعيد Netlify بناء الموقع خلال دقيقة تقريبًا.</p>
           <label class="field"><span>وصف التحديث (اختياري)</span><input class="input" data-msg placeholder="مثال: إضافة مشروع جديد"></label>
           <div class="actions" style="margin-top:12px"><button type="button" class="btn ${oneClick ? 'btn-outline' : 'btn-primary btn-lg'}" data-direct${diff.length ? '' : ' disabled'}>${icon('upload')} نشر الآن</button></div><div data-direct-status aria-live="polite"></div></section>` : ''}
       ${SINGLE ? '' : `<section class="panel"><h2>${icon('download')} ${direct || oneClick ? 'أو: ' : ''}حزمة الموقع الكاملة (ZIP)</h2>
-        <p class="muted small">ملف واحد فيه الموقع كاملًا بتعديلاتك وصورك، جاهز للرفع على Netlify.</p>
+        <p class="muted small">${oneClick ? 'نسخة احتياطية كاملة من الموقع بتعديلاتك وصورك، للاحتفاظ بها أو لنقل الموقع لاستضافة أخرى.' : 'ملف واحد فيه الموقع كاملًا بتعديلاتك وصورك، جاهز للرفع على Netlify.'}</p>
         <div class="actions"><button type="button" class="btn ${direct || oneClick ? 'btn-outline' : 'btn-primary btn-lg'}" data-zip>${icon('download')} تنزيل حزمة الموقع</button><button type="button" class="btn btn-ghost" data-json>${icon('file')} ملف البيانات فقط (site.json)</button></div>
         <div data-zip-status aria-live="polite"></div>
         <details class="adm-howto"><summary>كيف أرفع الحزمة؟</summary><ol>
           <li><b>إذا كان الموقع مربوطًا بـ GitHub:</b> فك الضغط وارفع الملفات المتغيرة (data/site.json ومجلد media/uploads) إلى المستودع، وسينشر Netlify تلقائيًا.</li>
           <li><b>إذا كنت تنشر يدويًا:</b> من Netlify › Deploys اسحب المجلد بعد فك الضغط وأفلته. ملاحظة: الرفع اليدوي لا يشغّل الدوال، فيتوقف تسجيل الدخول عبر Google وGitHub.</li>
-        </ol></details></section>`}`,
+        </ol></details></section>`}
+      ${oneClick ? '</details>' : ''}`,
     mount(root) {
       const vbox = $('[data-versions-list]', root);
       const versions = async () => {
@@ -834,6 +892,12 @@ TABS.publish = (ctx) => {
         } catch (err) { vbox.innerHTML = `<p class="err small">${esc(err.message)}</p>`; }
       };
       $('[data-versions]', root)?.addEventListener('toggle', (e) => { if (e.target.open) versions(); });
+      $('[data-auto-toggle]', root)?.addEventListener('change', (e) => {
+        safeLS.set(AUTO_KEY, e.target.checked ? 'on' : 'off');
+        toast(e.target.checked ? 'النشر التلقائي مفعّل: كل حفظ يُنشر للزوار.' : 'النشر التلقائي متوقف على هذا الجهاز؛ استخدم «نشر الآن».');
+        if (e.target.checked && store.isDirty()) scheduleAuto(300);
+        router.refresh();
+      });
       root.addEventListener('click', async (e) => {
         const oc = e.target.closest('[data-oneclick]');
         if (oc) {
@@ -917,6 +981,7 @@ export const views = {
     if (query.get('signed_in')) { router.replaceURL(router.loc().pathname); setTimeout(() => toast(`أهلًا ${g.st.user?.name || ''}! سُجّل دخولك.`), 50); }
 
     active = null;
+    bindAuto(g.st.mode); // before drawing: the status strip and the save messages depend on it
     const ctx = { params, query, st: g.st, me: me(), helpers: { head, trackForm, draftBanner, saveResult } };
     const t = col ? (params.id ? itemEditor(col, params.id) : collectionList(col, query)) : TABS[tab](ctx);
     const label = col ? SCHEMAS[col].label : (NAV.flatMap((x) => x.items).find(([id]) => id === tab) || [])[1];
@@ -944,6 +1009,7 @@ export const views = {
         sections?.addEventListener('click', (e) => { if (e.target.closest('.adm-link') && matchMedia('(max-width: 980px)').matches) sections.open = false; });
         await t.mount?.(root);
         if (g.st.mode === 'server' || g.st.mode === 'device') navCounts(root, me().role);
+        if (autoEligible() && store.isDirty() && !store.isStale() && autoState.status === 'idle') scheduleAuto(800); // edits left from before
       }
     };
   }

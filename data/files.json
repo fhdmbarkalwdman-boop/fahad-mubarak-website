@@ -1,9 +1,10 @@
 {
  "version": "2.03",
- "generated": "2026-11-30T15:18:49.842Z",
+ "generated": "2026-11-30T20:25:06.938Z",
  "files": [
   "README.md",
   "challenge/challenge.js",
+  "challenge/cover.jpg",
   "css/admin.css",
   "css/base.css",
   "css/site.css",
