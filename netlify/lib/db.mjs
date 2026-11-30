@@ -11,18 +11,17 @@
 import { HttpError } from './errors.mjs';
 
 let getStore = null;
-const opened = new Map();
 
+// A store is opened for every request and never kept between requests: Netlify hands each
+// invocation a short-lived Blobs token, and a store cached in a warm function instance keeps
+// the old token ("Failed to decode token: Token expired" → every request fails).
 async function open(name) {
   if (globalThis.__FM_DB__) return globalThis.__FM_DB__(name);
-  if (opened.has(name)) return opened.get(name);
   if (!getStore) {
     try { ({ getStore } = await import('@netlify/blobs')); }
     catch { throw new HttpError(503, 'db_unavailable', 'قاعدة البيانات غير متاحة في هذا النشر.'); }
   }
-  const s = getStore({ name, consistency: 'strong' });
-  opened.set(name, s);
-  return s;
+  return getStore({ name, consistency: 'strong' });
 }
 
 export async function db(name) {
