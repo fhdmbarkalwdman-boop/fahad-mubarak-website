@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7E2A31">
+<title>استبيان لقاء منصة أتعلم | مدارس النبلاء الأهلية</title>
+<link rel="icon" href="/atallam/icon.png">
+<style>
+@font-face{font-family:'Reem Kufi';src:url(/atallam/fonts/ReemKufi-var.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Readex Pro';src:url(/fonts/ReadexPro-var.woff2) format('woff2');font-weight:160 700;font-display:swap}
+:root{--deep:#2C0C12;--maroon:#7E2A31;--wine:#A0434C;--gold:#D4B85A;--gold-l:#EEDFA8;--gold-d:#7A5F17;--cream:#FBF7EE;--sand:#F3EADA;--card:#FFFDF8;--line:#E5D9C4;--ink:#2B1B1D;--mute:#6A5751;--ok:#2F7A4F}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Readex Pro',Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:17px;line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:'Reem Kufi',Tahoma,Arial,sans-serif;margin:0;line-height:1.25}
+button,input,textarea{font:inherit;color:inherit}
+.bars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bars i{position:absolute;height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(212,184,90,0),rgba(212,184,90,.55));transform:rotate(-38deg);opacity:.35}
+.wrap{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;align-items:center;gap:14px;padding:6px 4px 16px}
+header img{width:48px;height:48px}
+.brand{display:flex;flex-direction:column}
+.brand b{font-family:'Reem Kufi',Tahoma,sans-serif;font-size:20px;color:var(--maroon);line-height:1.2}
+.brand span{font-size:14px;color:var(--mute)}
+.prog{height:8px;border-radius:4px;background:var(--sand);overflow:hidden;margin:2px 4px 6px}
+.prog i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(270deg,var(--gold),var(--maroon));transition:width .6s cubic-bezier(.16,.84,.3,1)}
+.count{font-size:13px;color:var(--mute);margin:0 4px 12px;min-height:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:0 20px 60px rgba(44,12,18,.10);padding:28px 22px 24px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;right:0;left:0;height:6px;background:linear-gradient(270deg,var(--maroon),var(--gold))}
+.step{border:0;margin:0;padding:0;min-width:0}
+.js .step{display:none}
+.js .step.on{display:block;animation:in .55s cubic-bezier(.16,.84,.3,1) both}
+.js .step.on.back{animation-name:inb}
+@keyframes in{from{opacity:0;transform:translateX(-46px);filter:blur(6px)}}
+@keyframes inb{from{opacity:0;transform:translateX(46px);filter:blur(6px)}}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;color:var(--gold-d);background:#F6EDD2;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.step h2{font-size:26px;color:var(--maroon)}
+.sub{color:var(--mute);margin:6px 0 4px;font-size:15px}
+.q{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0;padding-top:4px}
+.qt{display:block;font-weight:600;font-size:18px;margin-bottom:12px}
+.qt .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:var(--maroon);color:var(--gold-l);font-size:14px;margin-left:8px;vertical-align:2px}
+.req{color:var(--wine)}
+.err{display:none;color:#A12A35;font-size:14px;margin-top:8px}
+.q.bad .err{display:block}
+.q.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.sr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+/* stars */
+.stars{display:flex;gap:6px;justify-content:center}
+.stars label{cursor:pointer;padding:4px;border-radius:12px}
+.stars svg{width:44px;height:44px;display:block;transition:transform .2s}
+.stars path{fill:#EADFC9;stroke:#D8C9B1;stroke-width:1.2;transition:fill .2s,stroke .2s}
+.stars label.f path{fill:var(--gold);stroke:var(--gold-d)}
+.stars label:hover svg{transform:scale(1.12)}
+.stars input:focus-visible+svg{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.star-txt{text-align:center;font-size:15px;font-weight:600;color:var(--maroon);min-height:24px;margin-top:6px}
+/* scale */
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale label{cursor:pointer}
+.scale span{display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--cream);font-weight:700;font-size:19px;transition:all .2s}
+.scale input:checked+span{background:var(--maroon);border-color:var(--maroon);color:var(--gold-l);transform:translateY(-2px);box-shadow:0 8px 18px rgba(126,42,49,.25)}
+.scale input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+/* options */
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{cursor:pointer;display:block}
+.opt span{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--cream);font-size:15.5px;line-height:1.4;transition:all .2s;height:100%}
+.opt span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #CDBB98;background:var(--card);transition:all .2s}
+.opt.ck span::before{border-radius:6px}
+.opt input:checked+span{border-color:var(--maroon);background:#FBF1F0;color:var(--maroon);font-weight:600}
+.opt input:checked+span::before{background:var(--maroon);border-color:var(--maroon);box-shadow:inset 0 0 0 3px var(--card)}
+.opt input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+/* text */
+.field{width:100%;border:2px solid var(--line);background:var(--cream);border-radius:14px;padding:13px 14px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.field:focus{border-color:var(--maroon);box-shadow:0 0 0 4px rgba(126,42,49,.10)}
+textarea.field{min-height:170px;resize:vertical;line-height:1.7}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+.vip{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--gold);border-radius:999px;padding:3px 12px;margin-right:6px;vertical-align:3px}
+.vip-box{border:2px solid var(--gold);background:#FFF9E8;border-radius:18px;padding:16px 16px 18px;margin-top:16px}
+/* nav */
+.nav{display:flex;gap:10px;margin-top:26px}
+.btn{flex:1;border:0;border-radius:16px;padding:15px 18px;font-weight:700;font-size:17px;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--maroon);color:var(--cream);box-shadow:0 10px 24px rgba(126,42,49,.25)}
+.btn.pri:hover{background:#6C2229}
+.btn.gho{flex:0 0 auto;background:transparent;color:var(--maroon);border:2px solid var(--line)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.no-js-only{display:none}
+html:not(.js) .no-js-only{display:block}
+html:not(.js) .nav{display:none}
+/* welcome */
+.hero{text-align:center;padding:8px 0 4px}
+.hero img{width:120px;height:auto;margin:4px auto 12px;display:block}
+.hero h1{font-size:32px;color:var(--maroon)}
+.hero h1 b{color:var(--gold-d)}
+.hero p{color:var(--mute);margin:10px 0 0}
+.meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.meta span{font-size:13px;color:var(--maroon);background:var(--sand);border-radius:999px;padding:5px 12px}
+/* done */
+.done{text-align:center;padding:14px 0 6px}
+.tick{width:92px;height:92px;border-radius:50%;background:var(--maroon);display:flex;align-items:center;justify-content:center;margin:6px auto 16px;animation:pop .7s cubic-bezier(.2,.9,.3,1.3) both}
+.tick svg{width:46px;height:46px}
+.tick path{stroke:var(--gold-l);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .35s forwards}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h2{font-size:28px;color:var(--maroon)}
+.done p{color:var(--mute)}
+.linkbtn{background:none;border:0;color:var(--maroon);text-decoration:underline;cursor:pointer;font-size:14px;margin-top:10px}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:12px;height:12px;border-radius:3px;background:var(--gold);transform:rotate(45deg);animation:fall 2.6s ease-in forwards}
+.conf i:nth-child(3n){background:var(--maroon)}
+.conf i:nth-child(4n){background:var(--gold-l)}
+@keyframes fall{to{transform:translateY(105vh) rotate(400deg);opacity:.2}}
+.alert{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:#FBE9EA;color:#8E2430;font-size:14px}
+.alert.on{display:block}
+footer{text-align:center;font-size:13px;color:var(--mute);margin-top:18px}
+.hp{display:none}
+html:not(.js) .step[data-step="7"],html:not(.js) .step[data-step="0"]{display:none}
+@media (min-width:600px){.card{padding:36px 36px 30px}.step h2{font-size:30px}.hero h1{font-size:38px}}
+@media (max-width:380px){.opts.two{grid-template-columns:1fr}.stars svg{width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="/atallam/boot.js"></script>
+</head>
+<body>
+<div class="bars" aria-hidden="true"><i style="width:320px;top:40px;left:-120px"></i><i style="width:420px;top:110px;left:-150px"></i><i style="width:260px;bottom:120px;right:-80px"></i><i style="width:360px;bottom:40px;right:-140px"></i></div>
+<div class="wrap">
+<header>
+<img src="/atallam/icon.png" alt="شعار مدارس النبلاء الأهلية" width="48" height="48">
+<div class="brand"><b>استبيان لقاء منصة أتعلم</b><span>مدارس النبلاء الأهلية</span></div>
+</header>
+<div class="prog" aria-hidden="true"><i id="bar"></i></div>
+<p class="count" id="count" aria-live="polite"></p>
+
+<main class="card">
+<form name="atallam-meeting" id="f" method="POST" action="/atallam/thanks" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<input type="hidden" name="form-name" value="atallam-meeting">
+<input type="hidden" name="subject" value="رد جديد على استبيان لقاء منصة أتعلم">
+<p class="hp"><label>لا تملأ هذا الحقل: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+<section class="step" data-step="0">
+<div class="hero">
+<img src="/atallam/logo.png" alt="" width="120" height="101">
+<h1>رأيكم يصنع <b>أتعلم</b></h1>
+<p>شكرًا لحضوركم لقاء منصة أتعلم. نتشرّف برأيكم في اللقاء وفي المنصة، فهو ما سيصنع نسختها القادمة.</p>
+<div class="meta"><span>4 صفحات تقييم</span><span>ثم الاسم والملاحظات</span><span>دقيقتان تقريبًا</span></div>
+</div>
+</section>
+
+<fieldset class="step" data-step="1">
+<span class="eyebrow">الصفحة 1 · انطباعكم عن اللقاء</span>
+<h2>كيف كان اللقاء؟</h2>
+<div class="q" data-req="r">
+<span class="qt" id="q1"><span class="n">1</span>ما تقييمكم العام للقاء؟ <span class="req">*</span></span>
+<div class="stars" role="radiogroup" aria-labelledby="q1">
+<label><input class="sr" type="radio" name="التقييم العام للقاء" value="1 من 5" aria-label="1 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z"/></svg></label>
+<label><input class="sr" type="radio" name="التقييم العام للقاء" value="2 من 5" aria-label="2 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z"/></svg></label>
+<label><input class="sr" type="radio" name="التقييم العام للقاء" value="3 من 5" aria-label="3 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z"/></svg></label>
+<label><input class="sr" type="radio" name="التقييم العام للقاء" value="4 من 5" aria-label="4 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z"/></svg></label>
+<label><input class="sr" type="radio" name="التقييم العام للقاء" value="5 من 5" aria-label="5 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z"/></svg></label>
+</div>
+<p class="star-txt" aria-live="polite"></p>
+<p class="err">اختر تقييمًا من 1 إلى 5 نجوم.</p>
+</div>
+<div class="q" data-req="r">
+<span class="qt" id="q2"><span class="n">2</span>ما مدى وضوح فكرة منصة أتعلم بعد العرض؟ <span class="req">*</span></span>
+<div class="scale" role="radiogroup" aria-labelledby="q2">
+<label><input class="sr" type="radio" name="وضوح فكرة المنصة" value="1 من 5"><span>1</span></label>
+<label><input class="sr" type="radio" name="وضوح فكرة المنصة" value="2 من 5"><span>2</span></label>
+<label><input class="sr" type="radio" name="وضوح فكرة المنصة" value="3 من 5"><span>3</span></label>
+<label><input class="sr" type="radio" name="وضوح فكرة المنصة" value="4 من 5"><span>4</span></label>
+<label><input class="sr" type="radio" name="وضوح فكرة المنصة" value="5 من 5"><span>5</span></label>
+</div>
+<div class="ends"><span>غير واضحة</span><span>واضحة جدًا</span></div>
+<p class="err">اختر رقمًا من 1 إلى 5.</p>
+</div>
+</fieldset>
+
+<fieldset class="step" data-step="2">
+<span class="eyebrow">الصفحة 2 · منصة أتعلم</span>
+<h2>ماذا رأيتم في المنصة؟</h2>
+<div class="q" data-req="r">
+<span class="qt" id="q3"><span class="n">3</span>ما مدى فائدة المنصة لطلاب ومعلمي مدارس النبلاء؟ <span class="req">*</span></span>
+<div class="scale" role="radiogroup" aria-labelledby="q3">
+<label><input class="sr" type="radio" name="فائدة المنصة للمدرسة" value="1 من 5"><span>1</span></label>
+<label><input class="sr" type="radio" name="فائدة المنصة للمدرسة" value="2 من 5"><span>2</span></label>
+<label><input class="sr" type="radio" name="فائدة المنصة للمدرسة" value="3 من 5"><span>3</span></label>
+<label><input class="sr" type="radio" name="فائدة المنصة للمدرسة" value="4 من 5"><span>4</span></label>
+<label><input class="sr" type="radio" name="فائدة المنصة للمدرسة" value="5 من 5"><span>5</span></label>
+</div>
+<div class="ends"><span>محدودة</span><span>مفيدة جدًا</span></div>
+<p class="err">اختر رقمًا من 1 إلى 5.</p>
+</div>
+<div class="q" data-req="c">
+<span class="qt" id="q4"><span class="n">4</span>أكثر ما أعجبكم في المنصة <span class="req">*</span></span>
+<p class="hint" style="margin:-6px 0 10px">يمكنكم اختيار أكثر من إجابة.</p>
+<div class="opts two" role="group" aria-labelledby="q4">
+<label class="opt ck"><input class="sr" type="checkbox" name="أكثر ما أعجبكم[]" value="الأدوار الثلاثة ولوحات التحكم"><span>الأدوار الثلاثة ولوحات التحكم</span></label>
+<label class="opt ck"><input class="sr" type="checkbox" name="أكثر ما أعجبكم[]" value="الواجبات والاختبارات"><span>الواجبات والاختبارات</span></label>
+<label class="opt ck"><input class="sr" type="checkbox" name="أكثر ما أعجبكم[]" value="منظومة التحفيز والمتجر"><span>منظومة التحفيز والمتجر</span></label>
+<label class="opt ck"><input class="sr" type="checkbox" name="أكثر ما أعجبكم[]" value="جواز المهارات"><span>جواز المهارات</span></label>
+<label class="opt ck"><input class="sr" type="checkbox" name="أكثر ما أعجبكم[]" value="أدوات الإدارة والإنذار المبكر"><span>أدوات الإدارة والإنذار المبكر</span></label>
+<label class="opt ck"><input class="sr" type="checkbox" name="أكثر ما أعجبكم[]" value="التصميم بهوية النبلاء"><span>التصميم بهوية النبلاء</span></label>
+</div>
+<p class="err">اختر إجابة واحدة على الأقل.</p>
+</div>
+</fieldset>
+
+<fieldset class="step" data-step="3">
+<span class="eyebrow">الصفحة 3 · التطبيق في المدرسة</span>
+<h2>هل نبدأ التجربة؟</h2>
+<div class="q" data-req="r">
+<span class="qt" id="q5"><span class="n">5</span>ما رأيكم في تجربة المنصة في فصل أو مادة؟ <span class="req">*</span></span>
+<div class="opts" role="radiogroup" aria-labelledby="q5">
+<label class="opt"><input class="sr" type="radio" name="رأيكم في تجربة المنصة" value="نؤيدها"><span>نؤيدها</span></label>
+<label class="opt"><input class="sr" type="radio" name="رأيكم في تجربة المنصة" value="نؤيدها بشروط"><span>نؤيدها بشروط</span></label>
+<label class="opt"><input class="sr" type="radio" name="رأيكم في تجربة المنصة" value="نحتاج معلومات أكثر"><span>نحتاج معلومات أكثر</span></label>
+<label class="opt"><input class="sr" type="radio" name="رأيكم في تجربة المنصة" value="ليس في الوقت الحالي"><span>ليس في الوقت الحالي</span></label>
+</div>
+<p class="err">اختر إجابة.</p>
+</div>
+<div class="q" data-req="r">
+<span class="qt" id="q6"><span class="n">6</span>ما الوقت المناسب لبدء التجربة؟ <span class="req">*</span></span>
+<div class="opts" role="radiogroup" aria-labelledby="q6">
+<label class="opt"><input class="sr" type="radio" name="الوقت المناسب للبدء" value="الفصل الدراسي الحالي"><span>الفصل الدراسي الحالي</span></label>
+<label class="opt"><input class="sr" type="radio" name="الوقت المناسب للبدء" value="الفصل الدراسي القادم"><span>الفصل الدراسي القادم</span></label>
+<label class="opt"><input class="sr" type="radio" name="الوقت المناسب للبدء" value="العام الدراسي القادم"><span>العام الدراسي القادم</span></label>
+<label class="opt"><input class="sr" type="radio" name="الوقت المناسب للبدء" value="تحدده الإدارة لاحقًا"><span>تحدده الإدارة لاحقًا</span></label>
+</div>
+<p class="err">اختر إجابة.</p>
+</div>
+</fieldset>
+
+<fieldset class="step" data-step="4">
+<span class="eyebrow">الصفحة 4 · العرض والتنظيم</span>
+<h2>وكيف كان التقديم؟</h2>
+<div class="q" data-req="r">
+<span class="qt" id="q7"><span class="n">7</span>تقييمكم لأسلوب العرض والتقديم <span class="req">*</span></span>
+<div class="stars" role="radiogroup" aria-labelledby="q7">
+<label><input class="sr" type="radio" name="أسلوب العرض والتقديم" value="1 من 5" aria-label="1 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z"/></svg></label>
+<label><input class="sr" type="radio" name="أسلوب العرض والتقديم" value="2 من 5" aria-label="2 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z"/></svg></label>
+<label><input class="sr" type="radio" name="أسلوب العرض والتقديم" value="3 من 5" aria-label="3 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z"/></svg></label>
+<label><input class="sr" type="radio" name="أسلوب العرض والتقديم" value="4 من 5" aria-label="4 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z"/></svg></label>
+<label><input class="sr" type="radio" name="أسلوب العرض والتقديم" value="5 من 5" aria-label="5 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z"/></svg></label>
+</div>
+<p class="star-txt" aria-live="polite"></p>
+<p class="err">اختر تقييمًا من 1 إلى 5 نجوم.</p>
+</div>
+<div class="q" data-req="r">
+<span class="qt" id="q8"><span class="n">8</span>هل كانت مدة اللقاء مناسبة؟ <span class="req">*</span></span>
+<div class="opts" role="radiogroup" aria-labelledby="q8">
+<label class="opt"><input class="sr" type="radio" name="مدة اللقاء" value="قصيرة"><span>قصيرة، كنا نتمنى وقتًا أطول</span></label>
+<label class="opt"><input class="sr" type="radio" name="مدة اللقاء" value="مناسبة"><span>مناسبة</span></label>
+<label class="opt"><input class="sr" type="radio" name="مدة اللقاء" value="طويلة"><span>طويلة بعض الشيء</span></label>
+</div>
+<p class="err">اختر إجابة.</p>
+</div>
+</fieldset>
+
+<fieldset class="step" data-step="5">
+<span class="eyebrow">الصفحة 5 · بياناتكم</span>
+<h2>نتشرّف بمعرفتكم</h2>
+<div class="q" data-req="t">
+<label class="qt" for="name"><span class="n">9</span>الاسم <span class="req">*</span></label>
+<input class="field" id="name" type="text" name="الاسم" autocomplete="name" placeholder="اكتب اسمكم الكريم" maxlength="80">
+<p class="err">الرجاء كتابة الاسم.</p>
+</div>
+<div class="q">
+<label class="qt" for="role"><span class="n">10</span>الصفة أو المنصب <span style="font-weight:400;color:var(--mute);font-size:14px">(اختياري)</span></label>
+<input class="field" id="role" type="text" name="الصفة أو المنصب" placeholder="مثال: مدير المدرسة، وكيل، مشرف" maxlength="80">
+</div>
+</fieldset>
+
+<fieldset class="step" data-step="6">
+<span class="eyebrow">الصفحة 6 · الأهم</span>
+<h2>ملاحظاتكم على أتعلم</h2>
+<p class="sub">كل ملاحظة منكم تتحوّل إلى خطوة في تطوير المنصة.</p>
+<div class="q vip-box" data-req="t">
+<label class="qt" for="notes"><span class="n">11</span>ملاحظات أو إضافات على منصة أتعلم <span class="vip">(مهمة جدًا)</span> <span class="req">*</span></label>
+<textarea class="field" id="notes" name="ملاحظات أو إضافات على منصة أتعلم (مهمة جدًا)" placeholder="ما الذي تقترحون إضافته أو تعديله في المنصة؟ وإن لم تكن لديكم ملاحظة فاكتبوا: لا يوجد" maxlength="3000"></textarea>
+<p class="hint">مثال: ميزة تحتاجها المدرسة، أو ملاحظة على التصميم، أو فكرة للتحفيز.</p>
+<p class="err">هذا السؤال مهم جدًا لنا، نرجو كتابة ملاحظة ولو قصيرة.</p>
+</div>
+<button class="btn pri no-js-only" type="submit" style="width:100%;margin-top:20px">إرسال</button>
+<p class="alert" id="alert" role="alert"></p>
+</fieldset>
+
+<section class="step" data-step="7">
+<div class="done">
+<div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2>وصلتنا إجابتكم، شكرًا لكم</h2>
+<p>نقدّر وقتكم وملاحظاتكم، وسنعمل بها في تطوير منصة أتعلم لمدارس النبلاء.</p>
+<p style="font-weight:600;color:var(--maroon)">فهد بن مبارك الدوسري</p>
+<button type="button" class="linkbtn" id="again">إرسال إجابة جديدة</button>
+</div>
+</section>
+
+<div class="nav" id="nav">
+<button type="button" class="btn gho" id="prev">السابق</button>
+<button type="button" class="btn pri" id="next">ابدأ</button>
+</div>
+</form>
+</main>
+<footer>منصة أتعلم · مدارس النبلاء الأهلية</footer>
+</div>
+<div class="conf" id="conf" aria-hidden="true"></div>
+<script src="/atallam/survey.js"></script>
+</body>
+</html>
