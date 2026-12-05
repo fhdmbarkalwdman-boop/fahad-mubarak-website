@@ -209,3 +209,18 @@
   for = "/netlify/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# تطبيق أندرويد: يُنزَّل كملف، ويُعاد التحقق منه عند كل تحميل حتى تصل أحدث نسخة
+[[headers]]
+  for = "/downloads/*"
+  [headers.values]
+    Content-Type = "application/vnd.android.package-archive"
+    Content-Disposition = "attachment"
+    Cache-Control = "public, max-age=0, must-revalidate"
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/.well-known/assetlinks.json"
+  [headers.values]
+    Content-Type = "application/json"
+    Access-Control-Allow-Origin = "*"

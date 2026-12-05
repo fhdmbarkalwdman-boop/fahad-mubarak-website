@@ -1,13 +1,15 @@
 {
  "version": "2.03",
- "generated": "2026-11-30T20:25:06.938Z",
+ "generated": "2026-12-05T17:04:34.172Z",
  "files": [
+  ".well-known/assetlinks.json",
   "README.md",
   "challenge/challenge.js",
   "challenge/cover.jpg",
   "css/admin.css",
   "css/base.css",
   "css/site.css",
+  "downloads/fahad-mubarak.apk",
   "favicon.svg",
   "fonts/LICENSE-ReadexPro-OFL.txt",
   "fonts/ReadexPro-var.woff2",
@@ -44,6 +46,7 @@
   "js/core/ui.js",
   "js/core/util.js",
   "js/pages/content.js",
+  "js/pages/getapp.js",
   "js/pages/home.js",
   "js/pages/members.js",
   "js/pages/misc.js",
@@ -51,9 +54,11 @@
   "js/pages/portfolio.js",
   "js/pages/profile.js",
   "js/pages/topics.js",
+  "media/img/app/icon-256.png",
   "media/img/apple-touch-icon.png",
   "media/img/icon-192.png",
   "media/img/icon-512.png",
+  "media/img/icon-maskable-512.png",
   "media/img/og-image.jpg",
   "netlify.toml"
  ]

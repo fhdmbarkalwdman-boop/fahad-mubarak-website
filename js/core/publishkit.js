@@ -18,9 +18,18 @@ export function generatedFiles(data, template) {
   out['feed.xml'] = feedXML(data, data.meta?.updatedAt);
   out['robots.txt'] = robotsTXT(data);
   out['site.webmanifest'] = JSON.stringify({
-    name: data.settings.siteName, short_name: data.settings.siteName, lang: 'ar', dir: 'rtl', start_url: '/', display: 'standalone',
-    background_color: '#0a0d0c', theme_color: data.settings.primary || '#0c8577', description: data.settings.seoDescription,
-    icons: [{ src: '/media/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/media/img/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }]
+    id: '/', name: data.settings.siteName, short_name: data.settings.siteName, lang: 'ar', dir: 'rtl', start_url: '/', scope: '/', display: 'standalone',
+    background_color: '#0b1714', theme_color: '#0b1714', description: data.settings.seoDescription, categories: ['education', 'personalization'],
+    icons: [
+      { src: '/media/img/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '/media/img/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/media/img/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }
+    ],
+    screenshots: [
+      { src: '/media/img/app/screen-1.webp', sizes: '780x1688', type: 'image/webp', form_factor: 'narrow', label: 'الصفحة الرئيسية' },
+      { src: '/media/img/app/screen-2.webp', sizes: '780x1688', type: 'image/webp', form_factor: 'narrow', label: 'المشاريع' }
+    ]
   }, null, 2);
   return out;
 }

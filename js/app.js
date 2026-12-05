@@ -8,7 +8,7 @@ import { router } from './core/router.js';
 import { layout } from './core/layout.js';
 import { toast, setupImageFallback } from './core/ui.js';
 import { media } from './core/media.js';
-import { SINGLE, here, shareURL, watchLinks } from './core/env.js';
+import { SINGLE, IN_APP, here, shareURL, watchLinks } from './core/env.js';
 import { account, finishSignIn } from './core/account.js';
 
 export const VERSION = '2.03';
@@ -20,6 +20,7 @@ function maintenanceView() {
     <div class="maintenance-card"><span class="brand-mark big" aria-hidden="true"><svg viewBox="0 0 1140 1140"><use href="#i-logo"></use></svg></span>
     <h1>${esc(m.title || 'الموقع قيد الصيانة')}</h1><p>${esc(m.message || '')}</p>
     <p class="muted small">${esc(store.settings.fullName || '')}${store.settings.email ? ` · <a href="mailto:${esc(store.settings.email)}">${esc(store.settings.email)}</a>` : ''}</p>
+    <a class="maintenance-admin" href="/admin">دخول الإدارة</a>
     </div></main>`;
   document.title = (m.title || 'الموقع قيد الصيانة') + ' | ' + store.settings.siteName;
 }
@@ -97,7 +98,11 @@ function dropOldServiceWorkers() {
   try { navigator.serviceWorker?.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {}); } catch { /* ignore */ }
 }
 
+// the browser's install prompt (Chrome / Edge) comes once, early: keep it for the «حمّل التطبيق» page
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.__fmInstallPrompt = e; document.dispatchEvent(new Event('fm:installable')); });
+
 async function boot() {
+  if (IN_APP) document.documentElement.classList.add('in-app');
   setupImageFallback();
   dropOldServiceWorkers();
   watchLinks();

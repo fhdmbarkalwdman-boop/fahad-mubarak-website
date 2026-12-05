@@ -1107,3 +1107,77 @@ a.vm-card:hover{border-color:var(--ink);transform:translateY(-3px)}
 .order-done{display:grid;justify-items:center;gap:6px;text-align:center;padding:8px 0}
 .order-done>.icon{width:56px;height:56px;padding:12px;border-radius:18px;background:var(--success);color:#fff}
 .order-done p{margin:0}
+
+/* ---------- تطبيق الجوال (/app) ---------- */
+html.in-app .hide-in-app{display:none!important}
+.maintenance-admin{margin-top:6px;font-size:.82rem;color:#7d8f88!important;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.18)}
+.maintenance-admin:hover{color:#fff!important}
+.ga-hero-wrap{padding:clamp(16px,3vw,32px) 0 0}
+.ga-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(28px,5vw,64px);border-radius:var(--r-xl);color:#d4e2dc;
+  background:radial-gradient(90% 80% at 88% 8%,rgba(20,184,160,.38),transparent 60%),radial-gradient(60% 60% at 6% 100%,rgba(240,160,32,.14),transparent 70%),linear-gradient(140deg,#163a33 0%,#0d1a17 55%,#080b0a 100%);box-shadow:var(--shadow-lg)}
+.ga-hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.07;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(80% 80% at 20% 30%,#000,transparent 75%)}
+.ga-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e8f3ef;font-size:.85rem;font-weight:500}
+.ga-kicker .icon{width:16px;height:16px;color:var(--sun)}
+.ga-copy h1{margin:18px 0 12px;color:#fff;font-size:clamp(2rem,5.2vw,3.5rem);line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.ga-copy h1 span{color:#5fe0c8}
+.ga-copy>p{max-width:46ch;font-size:clamp(1rem,1.6vw,1.12rem);color:#b9cbc4}
+.ga-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.ga-store{min-height:60px;padding:10px 22px;border-radius:18px;gap:12px}
+.ga-store .icon{width:22px;height:22px}
+.ga-store>span{display:grid;text-align:start;line-height:1.25;font-weight:600;font-size:1rem}
+.ga-store small{font-weight:400;font-size:.72rem;opacity:.75}
+.ga-store.is-soon{cursor:default;opacity:.85}
+.ga-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;font-size:.86rem;color:#9fb5ad}
+.ga-meta li{display:inline-flex;align-items:center;gap:6px}
+.ga-meta .icon{width:15px;height:15px;color:#5fe0c8}
+.ga-inapp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:24px;padding:14px 16px;border-radius:18px;background:rgba(95,224,200,.1);border:1px solid rgba(95,224,200,.25);color:#e6f6f1}
+.ga-inapp>.icon{width:20px;height:20px;color:#5fe0c8}
+.ga-inapp span{flex:1 1 180px}
+.ga-visual{position:relative;min-height:440px;display:grid;place-items:center}
+.ga-phone{position:absolute;width:min(240px,46%);aspect-ratio:780/1688;padding:9px;border-radius:40px;background:linear-gradient(160deg,#2a3330,#0b0f0e);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.12)}
+.ga-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:32px;background:#f4f2ec}
+.ga-phone-front{transform:translateX(-22%) rotate(-4deg);z-index:2}
+.ga-phone-back{transform:translateX(30%) translateY(-6%) rotate(7deg);opacity:.92}
+.ga-appicon{position:absolute;z-index:3;width:clamp(64px,9vw,92px);height:auto;bottom:6%;right:4%;border-radius:24%;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(-8deg)}
+.ga-head{margin-bottom:22px}
+.ga-head h2{font-size:clamp(1.4rem,3vw,2rem);color:var(--ink)}
+.ga-head p{color:var(--muted);margin-top:4px}
+.ga-ic{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:var(--brand-soft);color:var(--brand-ink)}
+.ga-ic .icon{width:22px;height:22px}
+.ga-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ga-feature{padding:22px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.ga-feature:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.ga-feature h3{margin:14px 0 6px;font-size:1.05rem;color:var(--ink)}
+.ga-feature p{color:var(--muted);font-size:.93rem}
+.ga-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ga-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+.ga-card.is-mine{border-color:color-mix(in srgb,var(--brand) 55%,var(--line));box-shadow:0 0 0 3px var(--brand-tint)}
+.ga-card.is-mine::after{content:"جهازك";position:absolute;top:18px;left:18px;padding:3px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:.75rem;font-weight:600}
+:root[data-theme="dark"] .ga-card.is-mine::after{color:#03140e}
+.ga-card header{display:flex;align-items:center;gap:12px}
+.ga-card h3{font-size:1.08rem;color:var(--ink)}
+.ga-card header p{color:var(--muted);font-size:.86rem}
+.ga-card>.btn{align-self:flex-start;margin-top:auto}
+.ga-steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:ga}
+.ga-steps li{position:relative;padding-inline-start:38px;color:var(--text);line-height:1.6;counter-increment:ga}
+.ga-steps li::before{content:counter(ga);position:absolute;inset-inline-start:0;top:0;display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--surface-3);color:var(--ink);font-size:.8rem;font-weight:600}
+.ga-steps .icon{width:16px;height:16px;vertical-align:-3px}
+.ga-note{display:flex;gap:8px;padding:10px 12px;border-radius:12px;background:var(--sun-soft);color:var(--text);font-size:.9rem}
+.ga-note .icon{flex:none;width:18px;height:18px;color:var(--sun-ink);margin-top:3px}
+.ga-hint{color:var(--muted);font-size:.86rem}
+.ga-faq details{margin-bottom:10px;padding:16px 20px}
+.ga-faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.ga-faq details p{margin-top:10px;color:var(--muted)}
+@media (max-width:900px){
+  .ga-hero{grid-template-columns:1fr}
+  .ga-visual{min-height:380px;margin-top:6px}
+  .ga-features{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .ga-features,.ga-cards{grid-template-columns:1fr}
+  .ga-store{flex:1 1 100%}
+  .ga-visual{min-height:330px}
+  .ga-phone{width:min(190px,48%);border-radius:32px;padding:7px}
+  .ga-phone img{border-radius:26px}
+}
+@media (prefers-reduced-motion:reduce){.ga-feature{transition:none}.ga-feature:hover{transform:none}}

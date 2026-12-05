@@ -356,6 +356,13 @@ export const SETTINGS_FORMS = {
       { name: 'release.until', label: 'تنتهي في (آخر يوم تظهر فيه)', type: 'date' }
     ]
   },
+  app: {
+    label: 'تطبيق الجوال', fields: [
+      { name: 'app.appGallery', label: 'رابط التطبيق في AppGallery', type: 'url', hint: 'الصقه بعد ما يقبل متجر هواوي التطبيق، فيظهر زر «حمّله من AppGallery» في صفحة «حمّل التطبيق» (/app).' },
+      { name: 'app.apk', label: 'رابط ملف APK للتحميل المباشر', type: 'url', allowPath: true, hint: 'اتركه فارغًا لاستخدام الملف المرفوع مع الموقع: /downloads/fahad-mubarak.apk' },
+      T('app.version', 'رقم إصدار التطبيق', { ltr: true, max: 12, hint: 'يظهر في صفحة التحميل. اتركه فارغًا ليظهر 1.0.0' })
+    ]
+  },
   maintenance: {
     label: 'وضع الصيانة', fields: [
       { name: 'maintenance.enabled', label: 'تفعيل وضع الصيانة (يرى الزوار صفحة الصيانة فقط)', type: 'bool' },

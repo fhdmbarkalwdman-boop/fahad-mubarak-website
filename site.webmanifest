@@ -1,28 +1,58 @@
 {
+  "id": "/",
   "name": "فهد مبارك",
   "short_name": "فهد مبارك",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0a0d0c",
-  "theme_color": "#0c8577",
+  "background_color": "#0b1714",
+  "theme_color": "#0b1714",
   "description": "الموقع الشخصي لفهد مبارك الدوسري: مشاريع وإنجازات ومقالات وتجارب في تطوير المواقع والذكاء الاصطناعي والروبوتات والأمن السيبراني.",
+  "categories": [
+    "education",
+    "personalization"
+  ],
   "icons": [
     {
       "src": "/media/img/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/media/img/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/media/img/app/screen-1.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "الصفحة الرئيسية"
+    },
+    {
+      "src": "/media/img/app/screen-2.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "المشاريع"
     }
   ]
 }

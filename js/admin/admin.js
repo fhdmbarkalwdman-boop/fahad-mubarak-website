@@ -690,7 +690,7 @@ TABS.settings = () => {
   const s = W().settings;
   const fields = Object.values(SETTINGS_FORMS).flatMap((f) => f.fields);
   return {
-    html: `${head('الإعدادات', 'هوية الموقع، الظهور في البحث، المظهر، المقالات والقراءة، تسجيل الدخول، التواصل ووضع الصيانة.')}
+    html: `${head('الإعدادات', 'هوية الموقع، الظهور في البحث، المظهر، المقالات والقراءة، تسجيل الدخول، التواصل، تطبيق الجوال ووضع الصيانة.')}
       <nav class="set-jump" aria-label="أقسام الإعدادات">${Object.entries(SETTINGS_FORMS).map(([k, sec]) => `<a href="#set-${k}" data-native>${esc(sec.label)}</a>`).join('')}</nav>
       <form class="adm-form" data-form novalidate>
         ${Object.entries(SETTINGS_FORMS).map(([k, sec]) => `<section class="panel" id="set-${k}"><h2>${esc(sec.label)}</h2><div class="form-grid">${renderFields(sec.fields, s)}</div></section>`).join('')}
@@ -707,7 +707,7 @@ TABS.settings = () => {
       trackForm(form, { key: 'settings', label: 'الإعدادات', read: () => readForm(form, fields), onSave: (v) => {
         const errs = validate(fields, v); showErrors(form, errs); if (Object.keys(errs).length) return false;
         if (v.maintenance?.enabled && !s.maintenance?.enabled) toast('عند النشر سيرى الزوار صفحة الصيانة فقط. أنت ستستمر برؤية الموقع.', 'info');
-        const ok = saveResult(store.setSettings({ ...v, maintenance: { ...(s.maintenance || {}), ...(v.maintenance || {}) } }));
+        const ok = saveResult(store.setSettings({ ...v, maintenance: { ...(s.maintenance || {}), ...(v.maintenance || {}) }, app: { ...(s.app || {}), ...(v.app || {}) } }));
         if (ok) import('../core/layout.js').then((m) => m.applySettings());
         return ok;
       } });

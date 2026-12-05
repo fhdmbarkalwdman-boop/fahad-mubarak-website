@@ -152,7 +152,7 @@ function renderDrawer() {
       ${singles.length ? `<div class="launch-row">${singles.map((m) => `<a class="launch-pill${m.isNew && releaseActive() ? ' is-new' : ''}" href="${esc(m.path)}" data-path="${esc(m.path)}" data-drawer-close>${icon(iconFor(m))}${esc(m.label)}${newPill(m)}</a>`).join('')}</div>` : ''}
       ${menu.filter((m) => m.children).map((g) => `<section class="launch-group${g.isNew && releaseActive() ? ' is-new' : ''}"><h2>${icon(iconFor(g))}${esc(g.label)}${newPill(g)}</h2><div class="launch-grid">${g.children.map((c) => `<a class="launch-tile" href="${esc(c.path)}" data-path="${esc(c.path)}" data-drawer-close>${icon(iconFor(c))}<span>${esc(c.label)}</span>${newPill(c)}</a>`).join('')}</div></section>`).join('')}
     </nav>
-    <div class="drawer-foot">${themeSeg()}${socialLinks(s.socials, { size: 'socials-sm' })}<div class="drawer-links"><a href="/faq" data-drawer-close>الأسئلة الشائعة</a><a href="/sitemap" data-drawer-close>خريطة الموقع</a><a href="/privacy" data-drawer-close>الخصوصية</a></div></div>`;
+    <div class="drawer-foot">${themeSeg()}${socialLinks(s.socials, { size: 'socials-sm' })}<div class="drawer-links"><a href="/app" data-drawer-close class="hide-in-app">تطبيق الجوال</a><a href="/faq" data-drawer-close>الأسئلة الشائعة</a><a href="/sitemap" data-drawer-close>خريطة الموقع</a><a href="/privacy" data-drawer-close>الخصوصية</a></div></div>`;
 }
 
 function renderFooter() {
@@ -163,7 +163,7 @@ function renderFooter() {
       <div class="footer-brand">${brand(s)}<p>${esc(s.footerText)}</p></div>
       <ul class="footer-links">
         <li><a href="/about-site">حول الموقع</a></li><li><a href="/versions">إصدارات الموقع</a></li><li><a href="/faq">الأسئلة الشائعة</a></li>
-        <li><a href="/privacy">سياسة الخصوصية</a></li><li><a href="/terms">شروط الاستخدام</a></li><li><a href="/sitemap">خريطة الموقع</a></li><li><a href="/favorites">المفضلة</a></li><li><a href="/write">اكتب مقالًا</a></li>
+        <li class="hide-in-app"><a href="/app">تطبيق الجوال</a></li><li><a href="/privacy">سياسة الخصوصية</a></li><li><a href="/terms">شروط الاستخدام</a></li><li><a href="/sitemap">خريطة الموقع</a></li><li><a href="/favorites">المفضلة</a></li><li><a href="/write">اكتب مقالًا</a></li>
       </ul>
       ${socialLinks(s.socials, { size: 'socials-sm' })}
     </div>

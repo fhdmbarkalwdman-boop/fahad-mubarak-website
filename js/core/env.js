@@ -4,6 +4,8 @@
  *            Routes then live in the URL fragment (#/projects/rafiq-ai), and the content and the
  *            uploaded images are embedded in the page itself (<script type="application/json">). */
 export const SINGLE = typeof window !== 'undefined' && window.__FM_SINGLE__ === true;
+/** opened inside the «فهد مبارك» Android app (its web view adds "FahadMubarakApp" to the user agent) */
+export const IN_APP = typeof navigator !== 'undefined' && /FahadMubarakApp\//.test(navigator.userAgent || '');
 
 const APP_BASE = 'http://app.local';
 

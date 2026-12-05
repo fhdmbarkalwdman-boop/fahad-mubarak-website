@@ -21,7 +21,7 @@ const ROUTES = [
   ['/tech', 'topics', 'tech'], ['/ai', 'topics', 'ai'], ['/cybersecurity', 'topics', 'cyber'],
   ['/services', 'misc', 'services'], ['/contests', 'play', 'contests'], ['/contests/:id', 'play', 'contest'], ['/daily', 'play', 'daily'], ['/contact', 'misc', 'contact'], ['/versions', 'misc', 'versions'], ['/faq', 'misc', 'faq'],
   ['/about-site', 'misc', 'aboutSite'], ['/privacy', 'misc', 'privacy'], ['/terms', 'misc', 'terms'], ['/favorites', 'misc', 'favorites'],
-  ['/search', 'misc', 'search'], ['/sitemap', 'misc', 'sitemap'], ['/p/:slug', 'misc', 'customPage'],
+  ['/app', 'getapp', 'app'], ['/search', 'misc', 'search'], ['/sitemap', 'misc', 'sitemap'], ['/p/:slug', 'misc', 'customPage'],
   ['/login', 'members', 'login'], ['/account', 'members', 'account'], ['/write', 'members', 'write'],
   ['/admin', 'admin', 'admin'], ['/admin/:tab', 'admin', 'admin'], ['/admin/:tab/:id', 'admin', 'admin']
 ].map(([pattern, module, view]) => {
@@ -37,6 +37,7 @@ const LOADERS = {
   content: () => import('../pages/content.js'),
   topics: () => import('../pages/topics.js'),
   misc: () => import('../pages/misc.js'),
+  getapp: () => import('../pages/getapp.js'),
   play: () => import('../pages/play.js'),
   members: () => import('../pages/members.js'),
   admin: () => import('../admin/admin.js')

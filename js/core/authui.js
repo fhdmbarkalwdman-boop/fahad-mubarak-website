@@ -3,6 +3,7 @@
  * this same site). Used by /login, the sign-in pop-up (comments, likes, writing), the account and
  * writing pages and the control panel. */
 import { $, $$, esc, icon } from './util.js';
+import { IN_APP } from './env.js';
 import { account, api } from './account.js';
 import { modal, toast, busy } from './ui.js';
 import { router } from './router.js';
@@ -49,6 +50,7 @@ export function wirePasswordHelpers(root) {
 
 /** the Google / GitHub buttons (only those switched on); wired by mountSocial() */
 export function socialButtons(p = account.providers || {}, { size = '' } = {}) {
+  if (IN_APP) p = { ...p, google: false }; // Google refuses sign-in inside an app's web view
   if ((!p.google && !p.github) || store.settings.auth?.social === false) return '';
   return `<div class="auth-btns${p.google && p.github ? ' is-pair' : ''}">
       ${p.google ? `<button type="button" class="btn ${size} auth-btn auth-google" data-signin="google" aria-label="المتابعة باستخدام Google"><span class="auth-g" aria-hidden="true">G</span><span aria-hidden="true"><span class="auth-pre">المتابعة باستخدام </span>Google</span></button>` : ''}

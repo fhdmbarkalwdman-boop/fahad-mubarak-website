@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "sa.alshanar01.fahadmubarak",
+      "sha256_cert_fingerprints": ["D7:52:C1:F5:D8:D0:E4:15:98:39:86:51:48:35:2A:90:6F:4C:16:7D:AE:F5:49:E7:4C:F7:D0:5A:D2:32:B9:03"]
+    }
+  }
+]
