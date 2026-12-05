@@ -1,0 +1,51 @@
+# Builds the «فهد مبارك» Android app (unsigned). The builds are signed by the owner's key
+# outside GitHub, so no signing key or password is ever stored here.
+name: Android app
+
+on:
+  push:
+    branches: [android-app]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Build APK and App Bundle
+        working-directory: android
+        run: gradle --no-daemon --stacktrace assembleRelease bundleRelease 2>&1 | tee ../build.log
+
+      - name: Publish the unsigned build as a draft release
+        run: |
+          mkdir out
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk out/
+          cp android/app/build/outputs/bundle/release/app-release.aab out/
+          gh release create "android-build-${GITHUB_RUN_NUMBER}" out/* --draft \
+            --title "Android build ${GITHUB_RUN_NUMBER} (unsigned)" --notes "commit ${GITHUB_SHA}"
+
+      - name: Keep the log of a failed build
+        if: failure()
+        run: |
+          (tail -c 60000 build.log 2>/dev/null || echo "no build log") > build-failed.log
+          gh release create "android-build-failed-${GITHUB_RUN_NUMBER}" build-failed.log --draft \
+            --title "Android build ${GITHUB_RUN_NUMBER} failed" --notes "commit ${GITHUB_SHA}"

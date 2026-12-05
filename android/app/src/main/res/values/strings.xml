@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">فهد مبارك</string>
+    <string name="no_app">لا يوجد تطبيق على جهازك يفتح هذا الرابط.</string>
+    <string name="download_in_browser">لتنزيل هذا الملف افتح الموقع في المتصفح.</string>
+    <string name="google_not_in_app">تسجيل الدخول بحساب Google غير متاح داخل التطبيق. استخدم البريد وكلمة المرور أو GitHub.</string>
+</resources>

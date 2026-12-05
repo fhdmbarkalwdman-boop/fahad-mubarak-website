@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1714">
+<title>لا يوجد اتصال</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:grid;place-items:center;padding:28px;background:radial-gradient(120% 70% at 85% 0%,rgba(20,184,160,.22),transparent 60%),#0b1714;color:#c9d6d1;font:16px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;text-align:center}
+.card{display:grid;justify-items:center;gap:14px;max-width:360px}
+.mark{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,#163a33,#0d1a17 60%,#080b0a);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.06);position:relative}
+.mark svg{width:56px;height:56px}
+.mark i{position:absolute;top:18px;left:18px;width:12px;height:12px;border-radius:4px;background:#f0a020}
+h1{color:#fff;font-size:1.35rem;margin-top:6px}
+p{color:#9fb1aa}
+button{margin-top:10px;font:inherit;font-weight:600;color:#fff;background:#0c8577;border:0;border-radius:999px;padding:12px 28px;box-shadow:0 10px 24px rgba(12,133,119,.35)}
+button:active{transform:scale(.97)}
+small{color:#6f817b;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="mark" aria-hidden="true"><i></i><svg viewBox="0 0 1140 1140"><path fill="#fff" d="M319.5 1017.5Q169.5 1017.5 105.0 963.0Q40.5 908.5 40.5 809.5Q40.5 765.5 56.5 708.5Q72.5 651.5 113.5 578.5L231.5 630.5Q215.5 675.5 208.5 707.0Q201.5 738.5 201.5 763.5Q201.5 802.5 218.5 823.5Q235.5 844.5 266.0 852.5Q296.5 860.5 336.5 860.5H699.5L725.5 1017.5ZM555.5 1017.5V860.5H941.5Q942.5 846.5 943.0 835.5Q943.5 824.5 944.0 804.0Q944.5 783.5 944.5 743.5Q944.5 726.5 940.0 698.5Q935.5 670.5 925.5 642.5Q915.5 614.5 897.0 595.5Q878.5 576.5 849.5 576.5Q829.5 576.5 814.5 587.5Q799.5 598.5 792.0 614.5Q784.5 630.5 784.5 647.5Q784.5 662.5 793.5 671.0Q802.5 679.5 819.0 683.5Q835.5 687.5 859.5 687.5Q886.5 687.5 909.0 685.5Q931.5 683.5 950.5 681.5L1042.5 762.5Q999.5 790.5 944.0 804.0Q888.5 817.5 827.5 817.5Q781.5 817.5 744.0 809.0Q706.5 800.5 679.5 783.0Q652.5 765.5 638.0 737.0Q623.5 708.5 623.5 669.5Q623.5 617.5 642.5 572.5Q661.5 527.5 694.5 493.0Q727.5 458.5 770.0 439.0Q812.5 419.5 858.5 419.5Q926.5 419.5 981.0 453.5Q1035.5 487.5 1067.5 559.0Q1099.5 630.5 1099.5 743.5Q1099.5 777.5 1095.0 826.5Q1090.5 875.5 1083.0 926.0Q1075.5 976.5 1065.5 1017.5ZM555.5 860.5H565.5V1017.5H555.5Q525.5 1017.5 525.5 939.5Q525.5 860.5 555.5 860.5ZM849.5 335.5 743.5 229.5 844.5 122.5 949.5 229.5Z"/></svg></div>
+  <h1>لا يوجد اتصال بالإنترنت</h1>
+  <p>تأكد من اتصالك بالشبكة، ثم أعد المحاولة. سنعيدك إلى الصفحة التي كنت تفتحها.</p>
+  <button type="button" id="retry">إعادة المحاولة</button>
+  <small>يمكنك أيضًا سحب الشاشة للأسفل للتحديث.</small>
+</div>
+<script>
+(function () {
+  var target = 'https://alshanar01.sa/';
+  try { var h = decodeURIComponent(location.hash.slice(1)); if (/^https:\/\/(www\.)?alshanar01\.sa\//.test(h)) target = h; } catch (e) {}
+  function go() { location.replace(target); }
+  document.getElementById('retry').addEventListener('click', go);
+  window.addEventListener('online', go);
+})();
+</script>
+</body>
+</html>
